@@ -4,6 +4,10 @@
     {
       "type": "frostbackport:feature_enabled",
       "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "minecraft:waxed_copper_block"
     }
   ],
   "pattern": [
