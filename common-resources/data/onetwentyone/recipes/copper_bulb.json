@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "frostbackport:tag_present",
+      "tag": "forge:storage_blocks/copper"
+    }
+  ],
+  "pattern": [
+    " C ",
+    "CBC",
+    " R "
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:storage_blocks/copper"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:copper_bulb",
+    "count": 4
+  }
+}

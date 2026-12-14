@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:armadillo"
+    }
+  ],
+  "pattern": [
+    "S  ",
+    "SSS",
+    "S S"
+  ],
+  "key": {
+    "S": {
+      "item": "onetwentyone:armadillo_scute"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:wolf_armor"
+  }
+}

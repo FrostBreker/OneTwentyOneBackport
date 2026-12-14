@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "ominous=false,trial_spawner_state=inactive": {
+      "model": "onetwentyone:block/trial_spawner_inactive"
+    },
+    "ominous=false,trial_spawner_state=active": {
+      "model": "onetwentyone:block/trial_spawner_active"
+    },
+    "ominous=false,trial_spawner_state=ejecting_reward": {
+      "model": "onetwentyone:block/trial_spawner_active"
+    },
+    "ominous=false,trial_spawner_state=cooldown": {
+      "model": "onetwentyone:block/trial_spawner_inactive"
+    },
+    "ominous=true,trial_spawner_state=inactive": {
+      "model": "onetwentyone:block/trial_spawner_inactive_ominous"
+    },
+    "ominous=true,trial_spawner_state=active": {
+      "model": "onetwentyone:block/trial_spawner_active_ominous"
+    },
+    "ominous=true,trial_spawner_state=ejecting_reward": {
+      "model": "onetwentyone:block/trial_spawner_active_ominous"
+    },
+    "ominous=true,trial_spawner_state=cooldown": {
+      "model": "onetwentyone:block/trial_spawner_inactive_ominous"
+    }
+  }
+}

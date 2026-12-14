@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:mace"
+    }
+  ],
+  "pattern": [
+    "H",
+    "B"
+  ],
+  "key": {
+    "H": {
+      "item": "onetwentyone:heavy_core"
+    },
+    "B": {
+      "item": "onetwentyone:breeze_rod"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:mace"
+  }
+}

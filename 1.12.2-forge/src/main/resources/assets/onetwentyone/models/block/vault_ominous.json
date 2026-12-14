@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "onetwentyone:block/vault_front_on_ominous",
+    "north": "onetwentyone:block/vault_front_on_ominous",
+    "south": "onetwentyone:block/vault_side_on_ominous",
+    "east": "onetwentyone:block/vault_side_on_ominous",
+    "west": "onetwentyone:block/vault_side_on_ominous",
+    "up": "onetwentyone:block/vault_top_ominous",
+    "down": "onetwentyone:block/vault_bottom_ominous"
+  }
+}

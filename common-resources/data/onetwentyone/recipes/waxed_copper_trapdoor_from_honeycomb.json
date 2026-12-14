@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    }
+  ],
+  "ingredients": [
+    {
+      "item": "onetwentyone:copper_trapdoor"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:waxed_copper_trapdoor"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "type": "forge:ore_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "blockCopper"
+    }
+  ],
+  "pattern": [
+    " C ",
+    "C C",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "blockCopper"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:copper_grate",
+    "count": 4
+  }
+}

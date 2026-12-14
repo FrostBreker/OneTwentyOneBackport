@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:tuff_blocks"
+    },
+    {
+      "type": "frostbackport:tag_present",
+      "tag": "backport:tuff"
+    }
+  ],
+  "pattern": [
+    "T  ",
+    "TT ",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "onetwentyone:polished_tuff"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:polished_tuff_stairs",
+    "count": 4
+  }
+}

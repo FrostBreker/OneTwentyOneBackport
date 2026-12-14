@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "frostbackport:tag_present",
+      "tag": "forge:storage_blocks/copper"
+    }
+  ],
+  "pattern": [
+    " C ",
+    "C C",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "tag": "forge:storage_blocks/copper"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:copper_grate",
+    "count": 4
+  }
+}

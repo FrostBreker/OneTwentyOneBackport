@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:stonecutting",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    }
+  ],
+  "ingredient": {
+    "item": "minecraft:weathered_copper"
+  },
+  "result": "onetwentyone:weathered_chiseled_copper",
+  "count": 4
+}

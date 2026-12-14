@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:tuff_blocks"
+    },
+    {
+      "type": "frostbackport:tag_present",
+      "tag": "backport:tuff"
+    }
+  ],
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "tag": "backport:tuff"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:tuff_slab",
+    "count": 6
+  }
+}

@@ -1,0 +1,39 @@
+package fr.frostbreker.onetwentyone.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.block.WeatheringCopper;
+import net.minecraft.world.level.block.state.BlockState;
+
+import java.util.Optional;
+
+public class WeatheringCopperGrateBlock extends CopperGrateBlock implements WeatheringCopper {
+    private final WeatherState weatherState;
+
+    public WeatheringCopperGrateBlock(WeatherState weatherState, Properties properties) {
+        super(properties);
+        this.weatherState = weatherState;
+    }
+
+    @Override
+    public void randomTick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        this.onRandomTick(state, level, pos, random);
+    }
+
+    @Override
+    public boolean isRandomlyTicking(BlockState state) {
+        return CopperWeatheringHelper.getNextOxidation(state.getBlock()).isPresent();
+    }
+
+    @Override
+    public WeatherState getAge() {
+        return this.weatherState;
+    }
+
+    @Override
+    public Optional<BlockState> getNext(BlockState state) {
+        return CopperWeatheringHelper.getNextOxidation(state.getBlock())
+                .map(next -> next.withPropertiesOf(state));
+    }
+}

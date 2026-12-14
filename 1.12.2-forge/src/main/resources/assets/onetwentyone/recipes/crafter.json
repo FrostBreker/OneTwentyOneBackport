@@ -1,0 +1,32 @@
+{
+  "type": "forge:ore_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:crafter"
+    }
+  ],
+  "pattern": [
+    "III",
+    "ICI",
+    "RDR"
+  ],
+  "key": {
+    "I": {
+      "type": "forge:ore_dict",
+      "ore": "ingotIron"
+    },
+    "C": {
+      "item": "minecraft:crafting_table"
+    },
+    "R": {
+      "item": "minecraft:redstone"
+    },
+    "D": {
+      "item": "minecraft:dropper"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:crafter"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "onetwentyone:copper_bulb",
+    "onetwentyone:waxed_copper_bulb",
+    "onetwentyone:exposed_copper_bulb",
+    "onetwentyone:waxed_exposed_copper_bulb",
+    "onetwentyone:weathered_copper_bulb",
+    "onetwentyone:waxed_weathered_copper_bulb",
+    "onetwentyone:oxidized_copper_bulb",
+    "onetwentyone:waxed_oxidized_copper_bulb"
+  ]
+}

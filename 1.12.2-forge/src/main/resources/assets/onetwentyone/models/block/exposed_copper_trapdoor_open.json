@@ -1,0 +1,6 @@
+{
+  "parent": "block/trapdoor_open",
+  "textures": {
+    "texture": "onetwentyone:block/exposed_copper_trapdoor"
+  }
+}

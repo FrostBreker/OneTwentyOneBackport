@@ -1,0 +1,27 @@
+{
+  "type": "forge:ore_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "ingotCopper"
+    }
+  ],
+  "pattern": [
+    "CC",
+    "CC"
+  ],
+  "key": {
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "ingotCopper"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:copper_trapdoor",
+    "count": 2
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "parent": "block/cube",
+  "textures": {
+    "particle": "onetwentyone:block/crafter_north",
+    "north": "onetwentyone:block/crafter_north",
+    "south": "onetwentyone:block/crafter_south",
+    "east": "onetwentyone:block/crafter_east",
+    "west": "onetwentyone:block/crafter_west",
+    "up": "onetwentyone:block/crafter_top",
+    "down": "onetwentyone:block/crafter_bottom"
+  }
+}

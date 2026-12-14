@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    }
+  ],
+  "pattern": [
+    " C ",
+    "C C",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:weathered_copper"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:weathered_copper_grate",
+    "count": 4
+  }
+}

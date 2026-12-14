@@ -1,0 +1,8 @@
+{
+  "parent": "block/cube_bottom_top",
+  "textures": {
+    "bottom": "onetwentyone:block/trial_spawner_bottom",
+    "side": "onetwentyone:block/trial_spawner_side_active_ominous",
+    "top": "onetwentyone:block/trial_spawner_top_active_ominous"
+  }
+}

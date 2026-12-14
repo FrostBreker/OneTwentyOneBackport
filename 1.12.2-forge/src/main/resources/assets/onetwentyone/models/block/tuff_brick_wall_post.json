@@ -1,0 +1,6 @@
+{
+  "parent": "block/wall_post",
+  "textures": {
+    "wall": "onetwentyone:block/tuff_bricks"
+  }
+}

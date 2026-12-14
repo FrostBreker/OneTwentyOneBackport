@@ -1,0 +1,7 @@
+{
+  "asset_id": "onetwentyone:bolt",
+  "description": {
+    "translate": "trim_pattern.onetwentyone.bolt"
+  },
+  "template_item": "onetwentyone:bolt_armor_trim_smithing_template"
+}

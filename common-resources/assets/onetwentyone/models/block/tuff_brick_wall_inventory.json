@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/wall_inventory",
+  "textures": {
+    "wall": "onetwentyone:block/tuff_bricks"
+  }
+}

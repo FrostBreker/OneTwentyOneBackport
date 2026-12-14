@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "onetwentyone:copper_grate",
+    "onetwentyone:waxed_copper_grate",
+    "onetwentyone:exposed_copper_grate",
+    "onetwentyone:waxed_exposed_copper_grate",
+    "onetwentyone:weathered_copper_grate",
+    "onetwentyone:waxed_weathered_copper_grate",
+    "onetwentyone:oxidized_copper_grate",
+    "onetwentyone:waxed_oxidized_copper_grate"
+  ]
+}

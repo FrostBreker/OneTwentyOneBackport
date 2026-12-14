@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "lit=false,powered=false": {
+      "model": "onetwentyone:waxed_exposed_copper_bulb"
+    },
+    "lit=true,powered=false": {
+      "model": "onetwentyone:waxed_exposed_copper_bulb_lit"
+    },
+    "lit=false,powered=true": {
+      "model": "onetwentyone:waxed_exposed_copper_bulb_powered"
+    },
+    "lit=true,powered=true": {
+      "model": "onetwentyone:waxed_exposed_copper_bulb_lit_powered"
+    }
+  }
+}

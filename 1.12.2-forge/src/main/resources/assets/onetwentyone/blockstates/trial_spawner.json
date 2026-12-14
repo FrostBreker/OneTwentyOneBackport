@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "active=false,ominous=false": {
+      "model": "onetwentyone:trial_spawner_inactive"
+    },
+    "active=true,ominous=false": {
+      "model": "onetwentyone:trial_spawner_active"
+    },
+    "active=false,ominous=true": {
+      "model": "onetwentyone:trial_spawner_inactive_ominous"
+    },
+    "active=true,ominous=true": {
+      "model": "onetwentyone:trial_spawner_active_ominous"
+    }
+  }
+}

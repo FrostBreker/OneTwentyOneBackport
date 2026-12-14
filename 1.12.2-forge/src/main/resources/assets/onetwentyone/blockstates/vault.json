@@ -1,0 +1,36 @@
+{
+  "variants": {
+    "facing=north,ominous=false": {
+      "model": "onetwentyone:vault",
+      "y": 0
+    },
+    "facing=north,ominous=true": {
+      "model": "onetwentyone:vault_ominous",
+      "y": 0
+    },
+    "facing=east,ominous=false": {
+      "model": "onetwentyone:vault",
+      "y": 90
+    },
+    "facing=east,ominous=true": {
+      "model": "onetwentyone:vault_ominous",
+      "y": 90
+    },
+    "facing=south,ominous=false": {
+      "model": "onetwentyone:vault",
+      "y": 180
+    },
+    "facing=south,ominous=true": {
+      "model": "onetwentyone:vault_ominous",
+      "y": 180
+    },
+    "facing=west,ominous=false": {
+      "model": "onetwentyone:vault",
+      "y": 270
+    },
+    "facing=west,ominous=true": {
+      "model": "onetwentyone:vault_ominous",
+      "y": 270
+    }
+  }
+}
