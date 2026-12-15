@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwentyone.worldgen;
 
+import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import com.mojang.serialization.Codec;
 import fr.frostbreker.onetwentyone.init.ModStructures;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -19,6 +20,7 @@ public class TrialChamberStructure extends Structure {
 
     @Override
     public Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
+        if (!BackportCapabilities.isFeatureEnabled("onetwentyone:trial_chambers")) return Optional.empty();
         int x = context.chunkPos().getMinBlockX();
         int z = context.chunkPos().getMinBlockZ();
         int y = -24 + context.random().nextInt(12);

@@ -98,6 +98,11 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
             }
         }
 
+        if (ominous && !players.isEmpty() && world.getTotalWorldTime() % 160 == 0) {
+            EntityPlayer target = players.get(world.rand.nextInt(players.size()));
+            spawnOminousProjectile(ws, target);
+        }
+
         if (spawnedCount >= totalMobsToSpawn && activeMobs.isEmpty()) {
             int count = Math.max(1, detectedPlayers.size());
             for (int i = 0; i < count; i++) {
@@ -117,6 +122,12 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
         if ("breeze".equals(mobKind)) mob = new EntityBreeze(ws);
         else if ("bogged".equals(mobKind)) mob = new EntityBogged(ws);
         else if ("zombie".equals(mobKind)) mob = new EntityZombie(ws);
+        else if ("husk".equals(mobKind)) mob = new net.minecraft.entity.monster.EntityHusk(ws);
+        else if ("stray".equals(mobKind)) mob = new net.minecraft.entity.monster.EntityStray(ws);
+        else if ("spider".equals(mobKind)) mob = new net.minecraft.entity.monster.EntitySpider(ws);
+        else if ("cave_spider".equals(mobKind)) mob = new net.minecraft.entity.monster.EntityCaveSpider(ws);
+        else if ("slime".equals(mobKind)) mob = new net.minecraft.entity.monster.EntitySlime(ws);
+        else if ("silverfish".equals(mobKind)) mob = new net.minecraft.entity.monster.EntitySilverfish(ws);
         else mob = new EntitySkeleton(ws);
 
         double x = pos.getX() + 0.5 + (ws.rand.nextDouble() - 0.5) * 4.0;
@@ -133,6 +144,31 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
         activeMobs.add(mob.getUniqueID());
         ws.spawnParticle(EnumParticleTypes.FLAME, x, y + 0.5, z, 12, 0.3, 0.4, 0.3, 0.05);
         ws.playSound(null, pos, ModSounds.TRIAL_SPAWNER_SPAWN, SoundCategory.BLOCKS, 1.0F, 1.0F);
+    }
+
+    private void spawnOminousProjectile(WorldServer ws, EntityPlayer target) {
+        double px = target.posX + (ws.rand.nextDouble() - 0.5) * 2.0;
+        double py = target.posY + 3.2;
+        double pz = target.posZ + (ws.rand.nextDouble() - 0.5) * 2.0;
+        int pick = ws.rand.nextInt(6);
+        if (pick == 0) {
+            fr.frostbreker.onetwentyone.entity.EntityWindCharge wc = new fr.frostbreker.onetwentyone.entity.EntityWindCharge(ws);
+            wc.setPosition(px, py, pz);
+            wc.motionY = -0.5;
+            ws.spawnEntity(wc);
+        } else {
+            net.minecraft.potion.PotionType pot;
+            if (pick == 1) pot = ModEffects.WIND_CHARGED_POTION;
+            else if (pick == 2) pot = ModEffects.WEAVING_POTION;
+            else if (pick == 3) pot = ModEffects.OOZING_POTION;
+            else if (pick == 4) pot = ModEffects.INFESTED_POTION;
+            else pot = net.minecraft.init.PotionTypes.SLOWNESS;
+            ItemStack potStack = net.minecraft.potion.PotionUtils.addPotionToItemStack(new ItemStack(Items.LINGERING_POTION), pot);
+            net.minecraft.entity.projectile.EntityPotion tp = new net.minecraft.entity.projectile.EntityPotion(ws, px, py, pz, potStack);
+            tp.motionY = -0.35;
+            ws.spawnEntity(tp);
+        }
+        ws.spawnParticle(EnumParticleTypes.FLAME, px, py, pz, 8, 0.25, 0.25, 0.25, 0.02);
     }
 
     private void eject(ItemStack stack) {

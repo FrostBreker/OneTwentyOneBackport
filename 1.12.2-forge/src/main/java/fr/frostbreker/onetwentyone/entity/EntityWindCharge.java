@@ -75,13 +75,13 @@ public class EntityWindCharge extends EntityThrowable {
             IBlockState st = world.getBlockState(p);
             if (st.getBlock() instanceof BlockCopperBulb) {
                 world.setBlockState(p, st.cycleProperty(BlockCopperBulb.LIT), 3);
-            } else if (st.getBlock() instanceof BlockTrapDoor) {
+            } else if (st.getBlock() instanceof BlockTrapDoor && st.getBlock() != net.minecraft.init.Blocks.IRON_TRAPDOOR) {
                 world.setBlockState(p, st.cycleProperty(BlockTrapDoor.OPEN), 3);
             } else if (st.getBlock() instanceof BlockFenceGate) {
                 world.setBlockState(p, st.cycleProperty(BlockFenceGate.OPEN), 3);
             } else if (st.getBlock() instanceof BlockLever) {
                 world.setBlockState(p, st.cycleProperty(BlockLever.POWERED), 3);
-            } else if (st.getBlock() instanceof BlockDoor) {
+            } else if (st.getBlock() instanceof BlockDoor && st.getBlock() != net.minecraft.init.Blocks.IRON_DOOR) {
                 ((BlockDoor) st.getBlock()).toggleDoor(world, p, !st.getValue(BlockDoor.OPEN));
             }
         }

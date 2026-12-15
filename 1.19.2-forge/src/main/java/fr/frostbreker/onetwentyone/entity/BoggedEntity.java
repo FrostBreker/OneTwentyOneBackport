@@ -62,7 +62,8 @@ public class BoggedEntity extends AbstractSkeleton {
             if (!this.level.isClientSide) {
                 this.setSheared(true);
                 this.playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
-                this.spawnAtLocation(this.random.nextBoolean() ? Items.RED_MUSHROOM : Items.BROWN_MUSHROOM, 2);
+                this.spawnAtLocation(Items.RED_MUSHROOM);
+                this.spawnAtLocation(Items.BROWN_MUSHROOM);
                 stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
             }
             return InteractionResult.sidedSuccess(this.level.isClientSide);
@@ -74,7 +75,7 @@ public class BoggedEntity extends AbstractSkeleton {
     protected AbstractArrow getArrow(ItemStack arrowStack, float distanceFactor) {
         AbstractArrow arrow = super.getArrow(arrowStack, distanceFactor);
         if (arrow instanceof Arrow tipped) {
-            tipped.addEffect(new MobEffectInstance(MobEffects.POISON, 80, 0));
+            tipped.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
         }
         return arrow;
     }
@@ -109,5 +110,26 @@ public class BoggedEntity extends AbstractSkeleton {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.BOGGED_DEATH.get();
+    }
+
+    /** Vanilla 1.21: the bogged shoots slower than a skeleton (50 ticks on hard, 70 otherwise). */
+    @Override
+    public void reassessWeaponGoal() {
+        super.reassessWeaponGoal();
+        if (this.level == null || this.level.isClientSide) return;
+        try {
+            for (java.lang.reflect.Field f : net.minecraft.world.entity.monster.AbstractSkeleton.class.getDeclaredFields()) {
+                if (net.minecraft.world.entity.ai.goal.RangedBowAttackGoal.class.isAssignableFrom(f.getType())) {
+                    f.setAccessible(true);
+                    Object g = f.get(this);
+                    if (g != null) {
+                        ((net.minecraft.world.entity.ai.goal.RangedBowAttackGoal<?>) g).setMinAttackInterval(this.level.getDifficulty() == net.minecraft.world.Difficulty.HARD ? 50 : 70);
+                    }
+                    return;
+                }
+            }
+        } catch (ReflectiveOperationException ignored) {
+            // keep the skeleton fire rate if the field cannot be read
+        }
     }
 }

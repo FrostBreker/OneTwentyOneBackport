@@ -39,6 +39,26 @@ public final class ClientSetup {
     private ClientSetup() {
     }
 
+    /**
+     * Sheets builds its banner/shield material maps once from the enum: add the modded patterns
+     * and stitch their textures into the banner and shield atlases.
+     */
+    @SubscribeEvent
+    public static void onTextureStitch(net.minecraftforge.client.event.TextureStitchEvent.Pre event) {
+        for (net.minecraft.world.level.block.entity.BannerPattern p
+                : java.util.List.of(fr.frostbreker.onetwentyone.init.ModBannerPatterns.FLOW, fr.frostbreker.onetwentyone.init.ModBannerPatterns.GUSTER)) {
+            net.minecraft.client.renderer.Sheets.BANNER_MATERIALS.computeIfAbsent(p, k -> new net.minecraft.client.resources.model.Material(
+                    net.minecraft.client.renderer.Sheets.BANNER_SHEET, k.location(true)));
+            net.minecraft.client.renderer.Sheets.SHIELD_MATERIALS.computeIfAbsent(p, k -> new net.minecraft.client.resources.model.Material(
+                    net.minecraft.client.renderer.Sheets.SHIELD_SHEET, k.location(false)));
+            if (event.getAtlas().location().equals(net.minecraft.client.renderer.Sheets.BANNER_SHEET)) {
+                event.addSprite(p.location(true));
+            } else if (event.getAtlas().location().equals(net.minecraft.client.renderer.Sheets.SHIELD_SHEET)) {
+                event.addSprite(p.location(false));
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
@@ -67,6 +87,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.WIND_CHARGE.get(), ThrownItemRenderer::new);
+        event.registerBlockEntityRenderer(fr.frostbreker.onetwentyone.init.ModBlockEntities.VAULT.get(), fr.frostbreker.onetwentyone.client.renderer.VaultRenderer::new);
         event.registerEntityRenderer(ModEntities.BREEZE.get(), BreezeRenderer::new);
         event.registerEntityRenderer(ModEntities.BOGGED.get(), BoggedRenderer::new);
         event.registerEntityRenderer(ModEntities.ARMADILLO.get(), ctx ->

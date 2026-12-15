@@ -51,7 +51,8 @@ public class BoggedEntity extends AbstractSkeletonEntity {
             if (!this.level.isClientSide) {
                 this.setSheared(true);
                 this.playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
-                this.spawnAtLocation(this.random.nextBoolean() ? Items.RED_MUSHROOM : Items.BROWN_MUSHROOM, 2);
+                this.spawnAtLocation(Items.RED_MUSHROOM);
+                this.spawnAtLocation(Items.BROWN_MUSHROOM);
                 stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
             }
             return ActionResultType.sidedSuccess(this.level.isClientSide);
@@ -63,7 +64,7 @@ public class BoggedEntity extends AbstractSkeletonEntity {
     protected AbstractArrowEntity getArrow(ItemStack arrowStack, float distanceFactor) {
         AbstractArrowEntity arrow = super.getArrow(arrowStack, distanceFactor);
         if (arrow instanceof ArrowEntity) {
-            ((ArrowEntity) arrow).addEffect(new EffectInstance(Effects.POISON, 80, 0));
+            ((ArrowEntity) arrow).addEffect(new EffectInstance(Effects.POISON, 100, 0));
         }
         return arrow;
     }
@@ -88,4 +89,25 @@ public class BoggedEntity extends AbstractSkeletonEntity {
     protected SoundEvent getHurtSound(DamageSource source) { return ModSounds.BOGGED_HURT.get(); }
     @Override
     protected SoundEvent getDeathSound() { return ModSounds.BOGGED_DEATH.get(); }
+
+    /** Vanilla 1.21: the bogged shoots slower than a skeleton (50 ticks on hard, 70 otherwise). */
+    @Override
+    public void reassessWeaponGoal() {
+        super.reassessWeaponGoal();
+        if (this.level == null || this.level.isClientSide) return;
+        try {
+            for (java.lang.reflect.Field f : net.minecraft.entity.monster.AbstractSkeletonEntity.class.getDeclaredFields()) {
+                if (net.minecraft.entity.ai.goal.RangedBowAttackGoal.class.isAssignableFrom(f.getType())) {
+                    f.setAccessible(true);
+                    Object g = f.get(this);
+                    if (g != null) {
+                        ((net.minecraft.entity.ai.goal.RangedBowAttackGoal<?>) g).setMinAttackInterval(this.level.getDifficulty() == net.minecraft.world.Difficulty.HARD ? 50 : 70);
+                    }
+                    return;
+                }
+            }
+        } catch (ReflectiveOperationException ignored) {
+            // keep the skeleton fire rate if the field cannot be read
+        }
+    }
 }

@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwentyone.worldgen;
 
+import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import fr.frostbreker.onetwentyone.block.BlockCopperBulb;
 import fr.frostbreker.onetwentyone.block.BlockVault;
 import fr.frostbreker.onetwentyone.block.tile.TileEntityTrialSpawner;
@@ -26,6 +27,7 @@ public class TrialChamberWorldGen implements IWorldGenerator {
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkGenerator chunkGenerator, IChunkProvider chunkProvider) {
         if (world.provider.getDimension() != 0) return;
+        if (!BackportCapabilities.isFeatureEnabled("onetwentyone:trial_chambers")) return;
         if (random.nextInt(180) != 0) return;
 
         BlockPos origin = new BlockPos(chunkX * 16 + 2, 12 + random.nextInt(12), chunkZ * 16 + 2);

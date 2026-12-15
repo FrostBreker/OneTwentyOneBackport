@@ -33,8 +33,8 @@ import net.minecraftforge.oredict.OreDictionary;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = OneTwentyOneMod.MOD_ID, name = "OneTwentyOneBackport", version = "1.0.1-1.12.2",
-        acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:frostbackport")
+@Mod(modid = OneTwentyOneMod.MOD_ID, name = "OneTwentyOneBackport", version = "1.0.2-1.12.2",
+        acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:frostbackport@[1.0.1,)")
 public class OneTwentyOneMod {
     public static final String MOD_ID = "onetwentyone";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
@@ -65,6 +65,10 @@ public class OneTwentyOneMod {
         BackportCapabilities.registerFeature("onetwentyone:breeze");
         BackportCapabilities.registerFeature("onetwentyone:bogged");
         BackportCapabilities.registerFeature("onetwentyone:armadillo");
+        // Disabled mob features stop natural, structure and spawner spawns (handled by FrostBackportLib)
+        BackportCapabilities.bindEntity("onetwentyone:breeze", id("breeze"));
+        BackportCapabilities.bindEntity("onetwentyone:bogged", id("bogged"));
+        BackportCapabilities.bindEntity("onetwentyone:armadillo", id("armadillo"));
         BackportCapabilities.registerFeature("onetwentyone:trims");
         BackportCapabilities.registerFeature("onetwentyone:sherds");
         BackportCapabilities.registerFeature("onetwentyone:music_discs");
@@ -74,10 +78,18 @@ public class OneTwentyOneMod {
     public void init(FMLInitializationEvent event) {
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new ModGuiHandler());
         ModBlocks.initCopperWeathering();
+        fr.frostbreker.onetwentyone.init.ModEffects.registerBrewingRecipes();
         GameRegistry.registerWorldGenerator(new TrialChamberWorldGen(), 10);
 
         ArmorTrimApi.registerPattern(id("bolt"), () -> ModItems.BOLT_TRIM_TEMPLATE);
         ArmorTrimApi.registerPattern(id("flow"), () -> ModItems.FLOW_TRIM_TEMPLATE);
+
+        net.minecraftforge.common.util.EnumHelper.addEnum(net.minecraft.tileentity.BannerPattern.class,
+                "ONETWENTYONE_FLOW", new Class<?>[]{String.class, String.class, ItemStack.class},
+                "onetwentyone_flow", "flw", new ItemStack(ModItems.FLOW_BANNER_PATTERN));
+        net.minecraftforge.common.util.EnumHelper.addEnum(net.minecraft.tileentity.BannerPattern.class,
+                "ONETWENTYONE_GUSTER", new Class<?>[]{String.class, String.class, ItemStack.class},
+                "onetwentyone_guster", "gus", new ItemStack(ModItems.GUSTER_BANNER_PATTERN));
 
         OreDictionary.registerOre("potterySherd", ModItems.FLOW_POTTERY_SHERD);
         OreDictionary.registerOre("potterySherd", ModItems.GUSTER_POTTERY_SHERD);
@@ -85,8 +97,9 @@ public class OneTwentyOneMod {
         OreDictionary.registerOre("trimTemplate", ModItems.BOLT_TRIM_TEMPLATE);
         OreDictionary.registerOre("trimTemplate", ModItems.FLOW_TRIM_TEMPLATE);
 
-        EntityRegistry.addSpawn(EntityArmadillo.class, 10, 2, 3, EnumCreatureType.CREATURE, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU);
-        EntityRegistry.addSpawn(EntityBogged.class, 50, 2, 4, EnumCreatureType.MONSTER, Biomes.SWAMPLAND);
+        EntityRegistry.addSpawn(EntityArmadillo.class, 10, 2, 3, EnumCreatureType.CREATURE, Biomes.SAVANNA, Biomes.SAVANNA_PLATEAU, Biomes.MUTATED_SAVANNA, Biomes.MUTATED_SAVANNA_ROCK);
+        EntityRegistry.addSpawn(EntityArmadillo.class, 6, 1, 2, EnumCreatureType.CREATURE, Biomes.MESA, Biomes.MESA_ROCK, Biomes.MUTATED_MESA);
+        EntityRegistry.addSpawn(EntityBogged.class, 30, 4, 4, EnumCreatureType.MONSTER, Biomes.SWAMPLAND, Biomes.MUTATED_SWAMPLAND);
 
         BlockDispenser.DISPENSE_BEHAVIOR_REGISTRY.putObject(ModItems.WIND_CHARGE, new BehaviorProjectileDispense() {
             @Override

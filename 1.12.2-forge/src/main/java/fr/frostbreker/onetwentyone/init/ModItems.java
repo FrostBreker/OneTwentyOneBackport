@@ -35,6 +35,8 @@ public final class ModItems {
     public static final Item MUSIC_DISC_CREATOR = add(new ItemRecord121("music_disc_creator", ModSounds.MUSIC_DISC_CREATOR));
     public static final Item MUSIC_DISC_CREATOR_MUSIC_BOX = add(new ItemRecord121("music_disc_creator_music_box", ModSounds.MUSIC_DISC_CREATOR_MUSIC_BOX));
     public static final Item MUSIC_DISC_PRECIPICE = add(new ItemRecord121("music_disc_precipice", ModSounds.MUSIC_DISC_PRECIPICE));
+    public static final Item FLOW_BANNER_PATTERN = add(new ItemSimple121("flow_banner_pattern").setMaxStackSize(1));
+    public static final Item GUSTER_BANNER_PATTERN = add(new ItemSimple121("guster_banner_pattern").setMaxStackSize(1));
 
     private ModItems() {}
 

@@ -58,27 +58,9 @@ public class MaceItem extends Item implements Vanishable {
         Level level = attacker.level;
         float fallDistance = attacker.fallDistance;
 
-        // Breach enchantment: bonus armor-piercing damage
-        int breachLevel = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.BREACH.get(), stack);
-        if (breachLevel > 0 && target.getArmorValue() > 0) {
-            float pierceBonus = Math.min(target.getArmorValue() * 0.15F * breachLevel, 10.0F);
-            target.hurt(DamageSource.MAGIC, pierceBonus);
-        }
-
         // Smash attack when falling > 1.5 blocks and not flying with elytra
         if (fallDistance > 1.5F && !attacker.isFallFlying()) {
-            float bonusDamage = calculateSmashDamage(fallDistance);
-
-            int densityLevel = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.DENSITY.get(), stack);
-            if (densityLevel > 0) {
-                bonusDamage += 0.5F * densityLevel * fallDistance;
-            }
-
-            if (attacker instanceof Player player) {
-                target.hurt(DamageSource.playerAttack(player), bonusDamage);
-            } else {
-                target.hurt(DamageSource.mobAttack(attacker), bonusDamage);
-            }
+            // Smash bonus damage is added to this hit by MaceCombatEvents (LivingHurtEvent).
 
             // Reset fall distance so attacker takes no fall damage
             attacker.fallDistance = 0.0F;
@@ -114,6 +96,16 @@ public class MaceItem extends Item implements Vanishable {
         }
 
         return true;
+    }
+
+    /** Vanilla 1.21 smash bonus (fall curve + Density), or 0 when the holder cannot smash. */
+    public static float getSmashBonus(ItemStack stack, float fallDistance) {
+        float bonus = calculateSmashDamage(fallDistance);
+        int densityLevel = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.DENSITY.get(), stack);
+        if (densityLevel > 0) {
+            bonus += 0.5F * densityLevel * fallDistance;
+        }
+        return bonus;
     }
 
     public static float calculateSmashDamage(float fallDistance) {

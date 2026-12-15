@@ -140,6 +140,12 @@ public class TrialSpawnerBlockEntity extends BlockEntity {
                 }
             }
 
+            // Ominous Trial Spawner overhead projectiles (vanilla 1.21: every ~8s above a player)
+            if (ominous && !players.isEmpty() && serverLevel.getGameTime() % 160 == 0) {
+                Player target = players.get(serverLevel.random.nextInt(players.size()));
+                be.spawnOminousProjectile(serverLevel, target);
+            }
+
             // Check completion
             if (be.spawnedCount >= be.totalMobsToSpawn && be.activeMobs.isEmpty()) {
                 be.ejectRewards(serverLevel, pos, ominous);
@@ -156,6 +162,12 @@ public class TrialSpawnerBlockEntity extends BlockEntity {
             case "breeze" -> ModEntities.BREEZE.get();
             case "bogged" -> ModEntities.BOGGED.get();
             case "zombie" -> EntityType.ZOMBIE;
+            case "husk" -> EntityType.HUSK;
+            case "stray" -> EntityType.STRAY;
+            case "spider" -> EntityType.SPIDER;
+            case "cave_spider" -> EntityType.CAVE_SPIDER;
+            case "slime" -> EntityType.SLIME;
+            case "silverfish" -> EntityType.SILVERFISH;
             default -> EntityType.SKELETON;
         };
 
@@ -181,6 +193,33 @@ public class TrialSpawnerBlockEntity extends BlockEntity {
         level.sendParticles(ominous ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME,
                 x, y + 0.5, z, 12, 0.3, 0.4, 0.3, 0.05);
         level.playSound(null, pos, ModSounds.TRIAL_SPAWNER_SPAWN.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+    }
+
+    private void spawnOminousProjectile(ServerLevel level, Player target) {
+        double px = target.getX() + (level.random.nextDouble() - 0.5) * 2.0;
+        double py = target.getY() + 3.2;
+        double pz = target.getZ() + (level.random.nextDouble() - 0.5) * 2.0;
+        int pick = level.random.nextInt(6);
+        if (pick == 0) {
+            fr.frostbreker.onetwentyone.entity.WindChargeProjectile wc = new fr.frostbreker.onetwentyone.entity.WindChargeProjectile(ModEntities.WIND_CHARGE.get(), level);
+            wc.setPos(px, py, pz);
+            wc.setDeltaMovement(0.0, -0.5, 0.0);
+            level.addFreshEntity(wc);
+        } else {
+            net.minecraft.world.item.alchemy.Potion pot = switch (pick) {
+                case 1 -> ModEffects.WIND_CHARGED_POTION.get();
+                case 2 -> ModEffects.WEAVING_POTION.get();
+                case 3 -> ModEffects.OOZING_POTION.get();
+                case 4 -> ModEffects.INFESTED_POTION.get();
+                default -> net.minecraft.world.item.alchemy.Potions.SLOWNESS;
+            };
+            net.minecraft.world.entity.projectile.ThrownPotion tp = new net.minecraft.world.entity.projectile.ThrownPotion(EntityType.POTION, level);
+            tp.setPos(px, py, pz);
+            tp.setItem(net.minecraft.world.item.alchemy.PotionUtils.setPotion(new ItemStack(Items.LINGERING_POTION), pot));
+            tp.setDeltaMovement(0.0, -0.35, 0.0);
+            level.addFreshEntity(tp);
+        }
+        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, px, py, pz, 8, 0.25, 0.25, 0.25, 0.02);
     }
 
     private void ejectRewards(ServerLevel level, BlockPos pos, boolean ominous) {

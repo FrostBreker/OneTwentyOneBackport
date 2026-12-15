@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/door_top_right",
+  "parent": "onetwentyone:block/template_door_top_right",
   "render_type": "minecraft:cutout",
   "textures": {
     "bottom": "onetwentyone:block/weathered_copper_door_bottom",

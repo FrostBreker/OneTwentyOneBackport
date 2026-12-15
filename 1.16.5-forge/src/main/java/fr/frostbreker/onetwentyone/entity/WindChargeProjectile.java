@@ -75,7 +75,6 @@ public class WindChargeProjectile extends ProjectileItemEntity {
         if (hit instanceof LivingEntity && hit != owner) {
             hit.hurt(DamageSource.thrown(this, owner), 1.0F);
         }
-        this.explodeWindBurst(result.getLocation());
     }
 
     @Override
@@ -113,9 +112,9 @@ public class WindChargeProjectile extends ProjectileItemEntity {
         BlockPos origin = new BlockPos(center);
         for (BlockPos pos : BlockPos.betweenClosed(origin.offset(-1, -1, -1), origin.offset(1, 1, 1))) {
             BlockState state = serverLevel.getBlockState(pos);
-            if (state.getBlock() instanceof DoorBlock) {
+            if (state.getBlock() instanceof DoorBlock && state.getBlock() != net.minecraft.block.Blocks.IRON_DOOR) {
                 ((DoorBlock) state.getBlock()).setOpen(serverLevel, state, pos, !state.getValue(DoorBlock.OPEN));
-            } else if (state.getBlock() instanceof TrapDoorBlock) {
+            } else if (state.getBlock() instanceof TrapDoorBlock && state.getBlock() != net.minecraft.block.Blocks.IRON_TRAPDOOR) {
                 serverLevel.setBlock(pos, state.cycle(TrapDoorBlock.OPEN), 3);
             } else if (state.getBlock() instanceof FenceGateBlock) {
                 serverLevel.setBlock(pos, state.cycle(FenceGateBlock.OPEN), 3);

@@ -41,7 +41,7 @@ public class EntityArmadillo extends EntityAnimal {
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
         this.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(12.0);
-        this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.18);
+        this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.14);
     }
 
     @Override
@@ -56,10 +56,10 @@ public class EntityArmadillo extends EntityAnimal {
     @Override
     protected void initEntityAI() {
         this.tasks.addTask(0, new EntityAISwimming(this));
-        this.tasks.addTask(1, new EntityAIPanic(this, 1.4));
+        this.tasks.addTask(1, new EntityAIPanic(this, 2.0));
         this.tasks.addTask(2, new EntityAIMate(this, 1.0));
-        this.tasks.addTask(3, new EntityAITempt(this, 1.1, Items.SPIDER_EYE, false));
-        this.tasks.addTask(4, new EntityAIFollowParent(this, 1.1));
+        this.tasks.addTask(3, new EntityAITempt(this, 1.25, Items.SPIDER_EYE, false));
+        this.tasks.addTask(4, new EntityAIFollowParent(this, 1.25));
         this.tasks.addTask(5, new EntityAIWanderAvoidWater(this, 1.0));
         this.tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 6.0F));
         this.tasks.addTask(7, new EntityAILookIdle(this));
@@ -74,18 +74,39 @@ public class EntityArmadillo extends EntityAnimal {
                 this.playSound(ModSounds.ARMADILLO_SCUTE_DROP, 1.0F, 1.0F);
                 scuteTimer = 6000 + rand.nextInt(6000);
             }
+            if (this.ticksExisted % 10 == 0 && isThreatened()) {
+                // Vanilla: stay rolled up while a threat is within 7 blocks
+                if (!isRolledUp()) {
+                    setRolledUp(true);
+                    playSound(ModSounds.ARMADILLO_ROLL, 1.0F, 1.0F);
+                } else {
+                    unrollTimer = 80;
+                }
+            }
+            if (isRolledUp()) this.getNavigator().clearPath();
             if (isRolledUp() && --unrollTimer <= 0) setRolledUp(false);
         }
+    }
+
+    /** Vanilla armadillo threats: undead mobs, and players that sprint or ride, within 7 blocks. */
+    private boolean isThreatened() {
+        return !world.getEntitiesWithinAABB(net.minecraft.entity.EntityLivingBase.class, this.getEntityBoundingBox().grow(7.0D), e -> {
+            if (e == this || e == null || !e.isEntityAlive()) return false;
+            if (e.isEntityUndead()) return true;
+            if (e instanceof EntityPlayer) {
+                EntityPlayer pl = (EntityPlayer) e;
+                return !pl.isSpectator() && !pl.isCreative() && (pl.isSprinting() || pl.isRiding());
+            }
+            return false;
+        }).isEmpty();
     }
 
     @Override
     public boolean attackEntityFrom(DamageSource source, float amount) {
         if (isRolledUp()) {
             amount = Math.max(0.0F, (amount - 1.0F) * 0.5F);
-        } else {
-            setRolledUp(true);
-            playSound(ModSounds.ARMADILLO_ROLL, 1.0F, 1.0F);
         }
+        // Vanilla: a hurt armadillo that is not rolled up panics (EntityAIPanic) instead of rolling up
         return super.attackEntityFrom(source, amount);
     }
 

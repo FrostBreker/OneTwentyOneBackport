@@ -180,11 +180,12 @@ public final class ModBlocks {
 
     public static final RegistryObject<Block> TRIAL_SPAWNER = registerBlock("trial_spawner",
             () -> new TrialSpawnerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(50.0F, 50.0F).sound(SoundType.METAL).noOcclusion()
-                    .lightLevel(state -> state.getValue(TrialSpawnerBlock.TRIAL_STATE) == TrialSpawnerBlock.TrialState.ACTIVE ? 8 : 4)));
+                    .lightLevel(state -> { TrialSpawnerBlock.TrialState s = state.getValue(TrialSpawnerBlock.TRIAL_STATE); return s == TrialSpawnerBlock.TrialState.COOLDOWN ? 0 : s == TrialSpawnerBlock.TrialState.INACTIVE ? 4 : 8; })));
 
     public static final RegistryObject<Block> VAULT = registerBlock("vault",
-            () -> new VaultBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(50.0F, 50.0F).sound(SoundType.METAL).noOcclusion()
-                    .lightLevel(state -> state.getValue(VaultBlock.OMINOUS) ? 10 : 6)));
+            () -> new VaultBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(50.0F, 50.0F).sound(new net.minecraftforge.common.util.ForgeSoundType(1.0F, 1.0F,
+                    ModSounds.VAULT_BREAK, ModSounds.VAULT_STEP, ModSounds.VAULT_PLACE, ModSounds.VAULT_STEP, ModSounds.VAULT_STEP)).noOcclusion()
+                    .lightLevel(VaultBlock::lightLevel)));
 
     private ModBlocks() {
     }
@@ -197,8 +198,13 @@ public final class ModBlocks {
         return copperProps(color).lightLevel(state -> state.getValue(CopperBulbBlock.LIT) ? litLight : 0);
     }
 
+    /** Vanilla 1.21 copper grate sound set (block.copper_grate.*). */
+    public static final net.minecraft.world.level.block.SoundType COPPER_GRATE_SOUND = new net.minecraftforge.common.util.ForgeSoundType(1.0F, 1.0F,
+            ModSounds.COPPER_GRATE_BREAK, ModSounds.COPPER_GRATE_STEP, ModSounds.COPPER_GRATE_PLACE,
+            ModSounds.COPPER_GRATE_HIT, ModSounds.COPPER_GRATE_FALL);
+
     private static BlockBehaviour.Properties copperGrateProps(MapColor color) {
-        return copperProps(color).noOcclusion().isValidSpawn((s, l, p, e) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false);
+        return copperProps(color).sound(COPPER_GRATE_SOUND).noOcclusion().isValidSpawn((s, l, p, e) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false);
     }
 
     private static BlockBehaviour.Properties copperDoorProps(MapColor color) {

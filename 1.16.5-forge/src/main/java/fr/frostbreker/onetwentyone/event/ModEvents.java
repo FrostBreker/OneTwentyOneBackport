@@ -203,9 +203,14 @@ public final class ModEvents {
                 event.getSpawns().getSpawner(EntityClassification.CREATURE)
                         .add(new MobSpawnInfo.Spawners(ModEntities.ARMADILLO.get(), 10, 2, 3));
             }
+            if (cat == Biome.Category.MESA) {
+                // Vanilla 1.21: badlands, eroded badlands and wooded badlands spawn armadillos (weight 6, 1-2)
+                event.getSpawns().getSpawner(EntityClassification.CREATURE)
+                        .add(new MobSpawnInfo.Spawners(ModEntities.ARMADILLO.get(), 6, 1, 2));
+            }
             if (cat == Biome.Category.SWAMP) {
                 event.getSpawns().getSpawner(EntityClassification.MONSTER)
-                        .add(new MobSpawnInfo.Spawners(ModEntities.BOGGED.get(), 50, 2, 4));
+                        .add(new MobSpawnInfo.Spawners(ModEntities.BOGGED.get(), 30, 4, 4));
             }
             if (cat != Biome.Category.NETHER && cat != Biome.Category.THEEND && cat != Biome.Category.NONE) {
                 if (ModStructures.TRIAL_CHAMBER_CONFIGURED != null) {

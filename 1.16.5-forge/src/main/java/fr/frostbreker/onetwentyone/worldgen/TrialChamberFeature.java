@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwentyone.worldgen;
 
+import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import com.mojang.serialization.Codec;
 import fr.frostbreker.onetwentyone.block.CopperBulbBlock;
 import fr.frostbreker.onetwentyone.block.VaultBlock;
@@ -35,6 +36,7 @@ public class TrialChamberFeature extends Feature<NoFeatureConfig> {
 
     @Override
     public boolean place(ISeedReader level, ChunkGenerator generator, Random random, BlockPos pos, NoFeatureConfig config) {
+        if (!BackportCapabilities.isFeatureEnabled("onetwentyone:trial_chambers")) return false;
         BlockPos origin = new BlockPos(pos.getX(), 12 + random.nextInt(12), pos.getZ());
 
         BlockState tuffBricks = ModBlocks.TUFF_BRICKS.get().defaultBlockState();

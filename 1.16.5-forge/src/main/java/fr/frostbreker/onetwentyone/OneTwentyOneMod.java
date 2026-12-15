@@ -62,6 +62,10 @@ public class OneTwentyOneMod {
         BackportCapabilities.registerFeature("onetwentyone:breeze");
         BackportCapabilities.registerFeature("onetwentyone:bogged");
         BackportCapabilities.registerFeature("onetwentyone:armadillo");
+        // Disabled mob features stop natural, structure and spawner spawns (handled by FrostBackportLib)
+        BackportCapabilities.bindEntity("onetwentyone:breeze", id("breeze"));
+        BackportCapabilities.bindEntity("onetwentyone:bogged", id("bogged"));
+        BackportCapabilities.bindEntity("onetwentyone:armadillo", id("armadillo"));
         BackportCapabilities.registerFeature("onetwentyone:trims");
         BackportCapabilities.registerFeature("onetwentyone:sherds");
         BackportCapabilities.registerFeature("onetwentyone:music_discs");
@@ -71,6 +75,7 @@ public class OneTwentyOneMod {
         event.enqueueWork(() -> {
             ModNetwork.register();
             ModBlocks.initCopperWeathering();
+            ModEffects.registerBrewingRecipes();
             ModStructures.initConfiguredFeatures();
             ArmorTrimApi.registerPattern(id("bolt"), ModItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE);
             ArmorTrimApi.registerPattern(id("flow"), ModItems.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE);

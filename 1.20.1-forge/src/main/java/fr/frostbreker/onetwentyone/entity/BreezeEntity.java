@@ -38,7 +38,7 @@ public class BreezeEntity extends Monster implements RangedAttackMob {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(Attributes.MAX_HEALTH, 30.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.34)
+                .add(Attributes.MOVEMENT_SPEED, 0.63)
                 .add(Attributes.FOLLOW_RANGE, 24.0)
                 .add(Attributes.ATTACK_DAMAGE, 3.0);
     }
@@ -46,8 +46,8 @@ public class BreezeEntity extends Monster implements RangedAttackMob {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(1, new FloatGoal(this));
-        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 1.0, 35, 16.0F));
-        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.9));
+        this.goalSelector.addGoal(2, new RangedAttackGoal(this, 0.6, 35, 16.0F));
+        this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.6));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
 
@@ -96,12 +96,6 @@ public class BreezeEntity extends Monster implements RangedAttackMob {
         this.level().addFreshEntity(projectile);
     }
 
-    @Override
-    protected void dropCustomDeathLoot(DamageSource source, int looting, boolean recentlyHit) {
-        super.dropCustomDeathLoot(source, looting, recentlyHit);
-        int count = 1 + this.random.nextInt(2 + looting);
-        this.spawnAtLocation(ModItems.BREEZE_ROD.get(), count);
-    }
 
     @Override
     protected SoundEvent getAmbientSound() {

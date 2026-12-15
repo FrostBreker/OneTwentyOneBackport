@@ -25,7 +25,7 @@ public class BlockCopperGrate extends Block {
         this.setCreativeTab(OneTwentyOneMod.TAB);
         this.setHardness(3.0F);
         this.setResistance(6.0F);
-        this.setSoundType(SoundType.METAL);
+        this.setSoundType(fr.frostbreker.onetwentyone.init.ModSounds.COPPER_GRATE_SOUND);
         this.setHarvestLevel("pickaxe", 1);
         this.setTickRandomly(canOxidize);
     }

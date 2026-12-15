@@ -140,6 +140,11 @@ public class TrialSpawnerBlockEntity extends TileEntity implements ITickableTile
                 }
             }
 
+            if (ominous && !players.isEmpty() && serverLevel.getGameTime() % 160 == 0) {
+                PlayerEntity target = players.get(serverLevel.random.nextInt(players.size()));
+                spawnOminousProjectile(serverLevel, target);
+            }
+
             if (spawnedCount >= totalMobsToSpawn && activeMobs.isEmpty()) {
                 ejectRewards(serverLevel, pos, ominous);
                 cooldownTicks = COOLDOWN_TICKS;
@@ -155,6 +160,12 @@ public class TrialSpawnerBlockEntity extends TileEntity implements ITickableTile
         if ("breeze".equals(mobKind)) type = ModEntities.BREEZE.get();
         else if ("bogged".equals(mobKind)) type = ModEntities.BOGGED.get();
         else if ("zombie".equals(mobKind)) type = EntityType.ZOMBIE;
+        else if ("husk".equals(mobKind)) type = EntityType.HUSK;
+        else if ("stray".equals(mobKind)) type = EntityType.STRAY;
+        else if ("spider".equals(mobKind)) type = EntityType.SPIDER;
+        else if ("cave_spider".equals(mobKind)) type = EntityType.CAVE_SPIDER;
+        else if ("slime".equals(mobKind)) type = EntityType.SLIME;
+        else if ("silverfish".equals(mobKind)) type = EntityType.SILVERFISH;
         else type = EntityType.SKELETON;
 
         MobEntity mob = type.create(level);
@@ -176,6 +187,32 @@ public class TrialSpawnerBlockEntity extends TileEntity implements ITickableTile
         activeMobs.add(mob.getUUID());
         level.sendParticles(ominous ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, x, y + 0.5, z, 12, 0.3, 0.4, 0.3, 0.05);
         level.playSound(null, pos, ModSounds.TRIAL_SPAWNER_SPAWN.get(), SoundCategory.BLOCKS, 1.0F, 1.0F);
+    }
+
+    private void spawnOminousProjectile(ServerWorld level, PlayerEntity target) {
+        double px = target.getX() + (level.random.nextDouble() - 0.5) * 2.0;
+        double py = target.getY() + 3.2;
+        double pz = target.getZ() + (level.random.nextDouble() - 0.5) * 2.0;
+        int pick = level.random.nextInt(6);
+        if (pick == 0) {
+            fr.frostbreker.onetwentyone.entity.WindChargeProjectile wc = new fr.frostbreker.onetwentyone.entity.WindChargeProjectile(ModEntities.WIND_CHARGE.get(), level);
+            wc.setPos(px, py, pz);
+            wc.setDeltaMovement(0.0, -0.5, 0.0);
+            level.addFreshEntity(wc);
+        } else {
+            net.minecraft.potion.Potion pot;
+            if (pick == 1) pot = ModEffects.WIND_CHARGED_POTION.get();
+            else if (pick == 2) pot = ModEffects.WEAVING_POTION.get();
+            else if (pick == 3) pot = ModEffects.OOZING_POTION.get();
+            else if (pick == 4) pot = ModEffects.INFESTED_POTION.get();
+            else pot = net.minecraft.potion.Potions.SLOWNESS;
+            net.minecraft.entity.projectile.PotionEntity tp = new net.minecraft.entity.projectile.PotionEntity(EntityType.POTION, level);
+            tp.setPos(px, py, pz);
+            tp.setItem(net.minecraft.potion.PotionUtils.setPotion(new ItemStack(Items.LINGERING_POTION), pot));
+            tp.setDeltaMovement(0.0, -0.35, 0.0);
+            level.addFreshEntity(tp);
+        }
+        level.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, px, py, pz, 8, 0.25, 0.25, 0.25, 0.02);
     }
 
     private void ejectRewards(ServerWorld level, BlockPos pos, boolean ominous) {

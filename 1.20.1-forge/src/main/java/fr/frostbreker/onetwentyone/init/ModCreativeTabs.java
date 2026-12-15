@@ -41,6 +41,8 @@ public final class ModCreativeTabs {
                         // Trims, Sherds, Music Discs
                         CreativeVisibilityHelper.acceptIfFeatureEnabled(output, ModItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE.get(), "onetwentyone:trims");
                         CreativeVisibilityHelper.acceptIfFeatureEnabled(output, ModItems.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE.get(), "onetwentyone:trims");
+                        output.accept(ModItems.FLOW_BANNER_PATTERN.get());
+                        output.accept(ModItems.GUSTER_BANNER_PATTERN.get());
                         CreativeVisibilityHelper.acceptIfFeatureEnabled(output, ModItems.FLOW_POTTERY_SHERD.get(), "onetwentyone:sherds");
                         CreativeVisibilityHelper.acceptIfFeatureEnabled(output, ModItems.GUSTER_POTTERY_SHERD.get(), "onetwentyone:sherds");
                         CreativeVisibilityHelper.acceptIfFeatureEnabled(output, ModItems.SCRAPE_POTTERY_SHERD.get(), "onetwentyone:sherds");

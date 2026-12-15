@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "front": "onetwentyone:block/vault_front_ejecting_ominous",
+    "side": "onetwentyone:block/vault_side_on_ominous",
+    "top": "onetwentyone:block/vault_top_ejecting_ominous",
+    "bottom": "onetwentyone:block/vault_bottom_ominous",
+    "particle": "onetwentyone:block/vault_side_off_ominous"
+  }
+}

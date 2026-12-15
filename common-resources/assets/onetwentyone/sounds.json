@@ -1,12 +1,27 @@
 {
   "music_disc.creator": {
-    "sounds": [{ "name": "onetwentyone:records/creator", "stream": true }]
+    "sounds": [
+      {
+        "name": "onetwentyone:records/creator",
+        "stream": true
+      }
+    ]
   },
   "music_disc.creator_music_box": {
-    "sounds": [{ "name": "onetwentyone:records/creator_music_box", "stream": true }]
+    "sounds": [
+      {
+        "name": "onetwentyone:records/creator_music_box",
+        "stream": true
+      }
+    ]
   },
   "music_disc.precipice": {
-    "sounds": [{ "name": "onetwentyone:records/precipice", "stream": true }]
+    "sounds": [
+      {
+        "name": "onetwentyone:records/precipice",
+        "stream": true
+      }
+    ]
   },
   "item.mace.smash_ground": {
     "sounds": [
@@ -17,7 +32,9 @@
     ]
   },
   "item.mace.smash_ground_heavy": {
-    "sounds": ["onetwentyone:item/mace/smash_ground_heavy"]
+    "sounds": [
+      "onetwentyone:item/mace/smash_ground_heavy"
+    ]
   },
   "entity.wind_charge.wind_burst": {
     "sounds": [
@@ -48,7 +65,9 @@
     ]
   },
   "entity.breeze.shoot": {
-    "sounds": ["onetwentyone:mob/breeze/shoot"]
+    "sounds": [
+      "onetwentyone:mob/breeze/shoot"
+    ]
   },
   "entity.breeze.jump": {
     "sounds": [
@@ -80,7 +99,9 @@
     ]
   },
   "entity.bogged.death": {
-    "sounds": ["onetwentyone:mob/bogged/death"]
+    "sounds": [
+      "onetwentyone:mob/bogged/death"
+    ]
   },
   "entity.bogged.step": {
     "sounds": [
@@ -135,13 +156,19 @@
     ]
   },
   "block.crafter.craft": {
-    "sounds": ["onetwentyone:block/crafter/craft"]
+    "sounds": [
+      "onetwentyone:block/crafter/craft"
+    ]
   },
   "block.crafter.fail": {
-    "sounds": ["onetwentyone:block/crafter/fail"]
+    "sounds": [
+      "onetwentyone:block/crafter/fail"
+    ]
   },
   "block.copper_bulb.toggle": {
-    "sounds": ["onetwentyone:block/copper_bulb/toggle"]
+    "sounds": [
+      "onetwentyone:block/copper_bulb/toggle"
+    ]
   },
   "block.trial_spawner.spawn_mob": {
     "sounds": [
@@ -152,22 +179,148 @@
     ]
   },
   "block.trial_spawner.eject_item": {
-    "sounds": ["onetwentyone:block/trial_spawner/eject_item1"]
+    "sounds": [
+      "onetwentyone:block/trial_spawner/eject_item1"
+    ]
   },
   "block.trial_spawner.ominous_activate": {
-    "sounds": ["onetwentyone:block/trial_spawner/ominous_activate"]
+    "sounds": [
+      "onetwentyone:block/trial_spawner/ominous_activate"
+    ]
   },
   "block.vault.open_shutter": {
-    "sounds": ["onetwentyone:block/vault/open_shutter"]
+    "sounds": [
+      "onetwentyone:block/vault/open_shutter"
+    ],
+    "subtitle": "subtitles.block.vault.open_shutter"
   },
   "block.vault.eject_item": {
     "sounds": [
       "onetwentyone:block/vault/eject1",
       "onetwentyone:block/vault/eject2",
       "onetwentyone:block/vault/eject3"
-    ]
+    ],
+    "subtitle": "subtitles.block.vault.eject_item"
   },
   "block.vault.reject_rewarded_player": {
-    "sounds": ["onetwentyone:block/vault/reject_rewarded_player"]
+    "sounds": [
+      "onetwentyone:block/vault/reject_rewarded_player"
+    ],
+    "subtitle": "subtitles.block.vault.reject_rewarded_player"
+  },
+  "block.copper_grate.break": {
+    "sounds": [
+      "onetwentyone:block/copper_grate/break1",
+      "onetwentyone:block/copper_grate/break2",
+      "onetwentyone:block/copper_grate/break3",
+      "onetwentyone:block/copper_grate/break4"
+    ]
+  },
+  "block.copper_grate.place": {
+    "sounds": [
+      "onetwentyone:block/copper_grate/break1",
+      "onetwentyone:block/copper_grate/break2",
+      "onetwentyone:block/copper_grate/break3",
+      "onetwentyone:block/copper_grate/break4"
+    ]
+  },
+  "block.copper_grate.step": {
+    "sounds": [
+      "onetwentyone:block/copper_grate/step1",
+      "onetwentyone:block/copper_grate/step2",
+      "onetwentyone:block/copper_grate/step3",
+      "onetwentyone:block/copper_grate/step4",
+      "onetwentyone:block/copper_grate/step5",
+      "onetwentyone:block/copper_grate/step6"
+    ]
+  },
+  "block.copper_grate.hit": {
+    "sounds": [
+      "onetwentyone:block/copper_grate/step1",
+      "onetwentyone:block/copper_grate/step2",
+      "onetwentyone:block/copper_grate/step3",
+      "onetwentyone:block/copper_grate/step4",
+      "onetwentyone:block/copper_grate/step5",
+      "onetwentyone:block/copper_grate/step6"
+    ]
+  },
+  "block.copper_grate.fall": {
+    "sounds": [
+      "onetwentyone:block/copper_grate/step1",
+      "onetwentyone:block/copper_grate/step2",
+      "onetwentyone:block/copper_grate/step3",
+      "onetwentyone:block/copper_grate/step4",
+      "onetwentyone:block/copper_grate/step5",
+      "onetwentyone:block/copper_grate/step6"
+    ]
+  },
+  "block.vault.activate": {
+    "sounds": [
+      "onetwentyone:block/vault/activate"
+    ],
+    "subtitle": "subtitles.block.vault.activate"
+  },
+  "block.vault.ambient": {
+    "sounds": [
+      "onetwentyone:block/vault/ambient1",
+      "onetwentyone:block/vault/ambient2",
+      "onetwentyone:block/vault/ambient3"
+    ],
+    "subtitle": "subtitles.block.vault.ambient"
+  },
+  "block.vault.close_shutter": {
+    "sounds": [
+      "onetwentyone:block/vault/open_shutter"
+    ],
+    "subtitle": "subtitles.block.vault.close_shutter"
+  },
+  "block.vault.deactivate": {
+    "sounds": [
+      "onetwentyone:block/vault/deactivate"
+    ],
+    "subtitle": "subtitles.block.vault.deactivate"
+  },
+  "block.vault.insert_item": {
+    "sounds": [
+      "onetwentyone:block/vault/insert"
+    ],
+    "subtitle": "subtitles.block.vault.insert_item"
+  },
+  "block.vault.insert_item_fail": {
+    "sounds": [
+      "onetwentyone:block/vault/insert_fail"
+    ],
+    "subtitle": "subtitles.block.vault.insert_item_fail"
+  },
+  "block.vault.break": {
+    "sounds": [
+      "onetwentyone:block/vault/break1",
+      "onetwentyone:block/vault/break2",
+      "onetwentyone:block/vault/break3",
+      "onetwentyone:block/vault/break4"
+    ],
+    "subtitle": "subtitles.block.generic.break"
+  },
+  "block.vault.place": {
+    "sounds": [
+      "onetwentyone:block/vault/place1",
+      "onetwentyone:block/vault/place2",
+      "onetwentyone:block/vault/place3",
+      "onetwentyone:block/vault/place4"
+    ],
+    "subtitle": "subtitles.block.generic.place"
+  },
+  "block.vault.step": {
+    "sounds": [
+      "onetwentyone:block/vault/step1",
+      "onetwentyone:block/vault/step2",
+      "onetwentyone:block/vault/step3",
+      "onetwentyone:block/vault/step4",
+      "onetwentyone:block/vault/step5",
+      "onetwentyone:block/vault/step6",
+      "onetwentyone:block/vault/step7",
+      "onetwentyone:block/vault/step8"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
   }
 }

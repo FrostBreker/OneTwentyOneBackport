@@ -42,6 +42,11 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> CRAFTER_CRAFT = registerSound("block.crafter.craft");
     public static final RegistryObject<SoundEvent> CRAFTER_FAIL = registerSound("block.crafter.fail");
     public static final RegistryObject<SoundEvent> COPPER_BULB_TOGGLE = registerSound("block.copper_bulb.toggle");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_BREAK = registerSound("block.copper_grate.break");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_STEP = registerSound("block.copper_grate.step");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_PLACE = registerSound("block.copper_grate.place");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_HIT = registerSound("block.copper_grate.hit");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_FALL = registerSound("block.copper_grate.fall");
 
     public static final RegistryObject<SoundEvent> TRIAL_SPAWNER_SPAWN = registerSound("block.trial_spawner.spawn_mob");
     public static final RegistryObject<SoundEvent> TRIAL_SPAWNER_EJECT = registerSound("block.trial_spawner.eject_item");
@@ -50,6 +55,15 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> VAULT_OPEN = registerSound("block.vault.open_shutter");
     public static final RegistryObject<SoundEvent> VAULT_EJECT = registerSound("block.vault.eject_item");
     public static final RegistryObject<SoundEvent> VAULT_REJECT = registerSound("block.vault.reject_rewarded_player");
+    public static final RegistryObject<SoundEvent> VAULT_ACTIVATE = registerSound("block.vault.activate");
+    public static final RegistryObject<SoundEvent> VAULT_AMBIENT = registerSound("block.vault.ambient");
+    public static final RegistryObject<SoundEvent> VAULT_CLOSE_SHUTTER = registerSound("block.vault.close_shutter");
+    public static final RegistryObject<SoundEvent> VAULT_DEACTIVATE = registerSound("block.vault.deactivate");
+    public static final RegistryObject<SoundEvent> VAULT_INSERT_ITEM = registerSound("block.vault.insert_item");
+    public static final RegistryObject<SoundEvent> VAULT_INSERT_ITEM_FAIL = registerSound("block.vault.insert_item_fail");
+    public static final RegistryObject<SoundEvent> VAULT_BREAK = registerSound("block.vault.break");
+    public static final RegistryObject<SoundEvent> VAULT_PLACE = registerSound("block.vault.place");
+    public static final RegistryObject<SoundEvent> VAULT_STEP = registerSound("block.vault.step");
 
     private ModSounds() {
     }

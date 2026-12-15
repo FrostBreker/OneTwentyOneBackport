@@ -37,12 +37,26 @@ public final class ModSounds {
     public static final RegistryObject<SoundEvent> CRAFTER_CRAFT = reg("block.crafter.craft");
     public static final RegistryObject<SoundEvent> CRAFTER_FAIL = reg("block.crafter.fail");
     public static final RegistryObject<SoundEvent> COPPER_BULB_TOGGLE = reg("block.copper_bulb.toggle");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_BREAK = reg("block.copper_grate.break");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_STEP = reg("block.copper_grate.step");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_PLACE = reg("block.copper_grate.place");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_HIT = reg("block.copper_grate.hit");
+    public static final RegistryObject<SoundEvent> COPPER_GRATE_FALL = reg("block.copper_grate.fall");
     public static final RegistryObject<SoundEvent> TRIAL_SPAWNER_SPAWN = reg("block.trial_spawner.spawn_mob");
     public static final RegistryObject<SoundEvent> TRIAL_SPAWNER_EJECT = reg("block.trial_spawner.eject_item");
     public static final RegistryObject<SoundEvent> TRIAL_SPAWNER_OMINOUS_ACTIVATE = reg("block.trial_spawner.ominous_activate");
     public static final RegistryObject<SoundEvent> VAULT_OPEN = reg("block.vault.open_shutter");
     public static final RegistryObject<SoundEvent> VAULT_EJECT = reg("block.vault.eject_item");
     public static final RegistryObject<SoundEvent> VAULT_REJECT = reg("block.vault.reject_rewarded_player");
+    public static final RegistryObject<SoundEvent> VAULT_ACTIVATE = reg("block.vault.activate");
+    public static final RegistryObject<SoundEvent> VAULT_AMBIENT = reg("block.vault.ambient");
+    public static final RegistryObject<SoundEvent> VAULT_CLOSE_SHUTTER = reg("block.vault.close_shutter");
+    public static final RegistryObject<SoundEvent> VAULT_DEACTIVATE = reg("block.vault.deactivate");
+    public static final RegistryObject<SoundEvent> VAULT_INSERT_ITEM = reg("block.vault.insert_item");
+    public static final RegistryObject<SoundEvent> VAULT_INSERT_ITEM_FAIL = reg("block.vault.insert_item_fail");
+    public static final RegistryObject<SoundEvent> VAULT_BREAK = reg("block.vault.break");
+    public static final RegistryObject<SoundEvent> VAULT_PLACE = reg("block.vault.place");
+    public static final RegistryObject<SoundEvent> VAULT_STEP = reg("block.vault.step");
 
     private ModSounds() {}
 

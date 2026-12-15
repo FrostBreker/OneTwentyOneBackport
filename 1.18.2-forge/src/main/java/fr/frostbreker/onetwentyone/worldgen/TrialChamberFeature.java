@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwentyone.worldgen;
 
+import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import com.mojang.serialization.Codec;
 import fr.frostbreker.onetwentyone.block.CopperBulbBlock;
 import fr.frostbreker.onetwentyone.block.VaultBlock;
@@ -33,6 +34,7 @@ public class TrialChamberFeature extends Feature<NoneFeatureConfiguration> {
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
+        if (!BackportCapabilities.isFeatureEnabled("onetwentyone:trial_chambers")) return false;
         WorldGenLevel level = ctx.level();
         BlockPos origin = new BlockPos(ctx.origin().getX(), -24 + ctx.random().nextInt(12), ctx.origin().getZ());
 

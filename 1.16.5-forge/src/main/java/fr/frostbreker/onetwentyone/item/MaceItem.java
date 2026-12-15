@@ -49,22 +49,8 @@ public class MaceItem extends Item implements IVanishable {
         World level = attacker.level;
         float fallDistance = attacker.fallDistance;
 
-        int breachLevel = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.BREACH.get(), stack);
-        if (breachLevel > 0 && target.getArmorValue() > 0) {
-            float pierceBonus = Math.min(target.getArmorValue() * 0.15F * breachLevel, 10.0F);
-            target.hurt(DamageSource.MAGIC, pierceBonus);
-        }
-
         if (fallDistance > 1.5F && !attacker.isFallFlying()) {
-            float bonusDamage = calculateSmashDamage(fallDistance);
-            int densityLevel = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.DENSITY.get(), stack);
-            if (densityLevel > 0) bonusDamage += 0.5F * densityLevel * fallDistance;
-
-            if (attacker instanceof PlayerEntity) {
-                target.hurt(DamageSource.playerAttack((PlayerEntity) attacker), bonusDamage);
-            } else {
-                target.hurt(DamageSource.mobAttack(attacker), bonusDamage);
-            }
+            // Smash bonus damage is added to this hit by MaceCombatEvents (LivingHurtEvent).
 
             attacker.fallDistance = 0.0F;
             Vector3d vel = attacker.getDeltaMovement();
@@ -95,6 +81,16 @@ public class MaceItem extends Item implements IVanishable {
             }
         }
         return true;
+    }
+
+    /** Vanilla 1.21 smash bonus (fall curve + Density), or 0 when the holder cannot smash. */
+    public static float getSmashBonus(ItemStack stack, float fallDistance) {
+        float bonus = calculateSmashDamage(fallDistance);
+        int densityLevel = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.DENSITY.get(), stack);
+        if (densityLevel > 0) {
+            bonus += 0.5F * densityLevel * fallDistance;
+        }
+        return bonus;
     }
 
     public static float calculateSmashDamage(float fallDistance) {

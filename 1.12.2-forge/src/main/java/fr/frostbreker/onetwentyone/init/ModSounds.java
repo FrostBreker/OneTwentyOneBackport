@@ -15,6 +15,14 @@ public final class ModSounds {
     private static final List<SoundEvent> ALL = new ArrayList<>();
 
     public static final SoundEvent MUSIC_DISC_CREATOR = make("music_disc.creator");
+    public static final SoundEvent COPPER_GRATE_BREAK = make("block.copper_grate.break");
+    public static final SoundEvent COPPER_GRATE_STEP = make("block.copper_grate.step");
+    public static final SoundEvent COPPER_GRATE_PLACE = make("block.copper_grate.place");
+    public static final SoundEvent COPPER_GRATE_HIT = make("block.copper_grate.hit");
+    public static final SoundEvent COPPER_GRATE_FALL = make("block.copper_grate.fall");
+    /** Vanilla 1.21 copper grate sound set. */
+    public static final net.minecraft.block.SoundType COPPER_GRATE_SOUND = new net.minecraft.block.SoundType(1.0F, 1.0F,
+            COPPER_GRATE_BREAK, COPPER_GRATE_STEP, COPPER_GRATE_PLACE, COPPER_GRATE_HIT, COPPER_GRATE_FALL);
     public static final SoundEvent MUSIC_DISC_CREATOR_MUSIC_BOX = make("music_disc.creator_music_box");
     public static final SoundEvent MUSIC_DISC_PRECIPICE = make("music_disc.precipice");
     public static final SoundEvent MACE_SMASH_GROUND = make("item.mace.smash_ground");
@@ -42,8 +50,14 @@ public final class ModSounds {
     public static final SoundEvent TRIAL_SPAWNER_EJECT = make("block.trial_spawner.eject_item");
     public static final SoundEvent TRIAL_SPAWNER_OMINOUS_ACTIVATE = make("block.trial_spawner.ominous_activate");
     public static final SoundEvent VAULT_OPEN = make("block.vault.open_shutter");
+    public static final SoundEvent VAULT_CLOSE_SHUTTER = make("block.vault.close_shutter");
     public static final SoundEvent VAULT_EJECT = make("block.vault.eject_item");
     public static final SoundEvent VAULT_REJECT = make("block.vault.reject_rewarded_player");
+    public static final SoundEvent VAULT_ACTIVATE = make("block.vault.activate");
+    public static final SoundEvent VAULT_DEACTIVATE = make("block.vault.deactivate");
+    public static final SoundEvent VAULT_AMBIENT = make("block.vault.ambient");
+    public static final SoundEvent VAULT_INSERT_ITEM = make("block.vault.insert_item");
+    public static final SoundEvent VAULT_INSERT_ITEM_FAIL = make("block.vault.insert_item_fail");
 
     private ModSounds() {}
 

@@ -44,23 +44,24 @@ public class ItemMace extends Item {
         return repair.getItem() == ModItems.BREEZE_ROD || super.getIsRepairable(toRepair, repair);
     }
 
+    /** Vanilla 1.21 smash bonus (fall curve + Density). */
+    public static float getSmashBonus(ItemStack stack, float fallDistance) {
+        float bonus = fallDistance <= 3.0F ? 4.0F * fallDistance
+                : (fallDistance <= 8.0F ? 12.0F + 2.0F * (fallDistance - 3.0F) : 22.0F + (fallDistance - 8.0F));
+        int density = EnchantmentHelper.getEnchantmentLevel(ModEnchantments.DENSITY, stack);
+        if (density > 0) bonus += 0.5F * density * fallDistance;
+        return bonus;
+    }
+
     @Override
     public boolean hitEntity(ItemStack stack, EntityLivingBase target, EntityLivingBase attacker) {
         stack.damageItem(1, attacker);
         World world = attacker.world;
         float fallDistance = attacker.fallDistance;
 
-        int breach = EnchantmentHelper.getEnchantmentLevel(ModEnchantments.BREACH, stack);
-        if (breach > 0 && target.getTotalArmorValue() > 0) {
-            target.attackEntityFrom(DamageSource.MAGIC, Math.min(target.getTotalArmorValue() * 0.15F * breach, 10.0F));
-        }
 
         if (fallDistance > 1.5F && !attacker.isElytraFlying()) {
-            float bonus = fallDistance <= 3.0F ? 4.0F * fallDistance : (fallDistance <= 8.0F ? 12.0F + 2.0F * (fallDistance - 3.0F) : 22.0F + (fallDistance - 8.0F));
-            int density = EnchantmentHelper.getEnchantmentLevel(ModEnchantments.DENSITY, stack);
-            if (density > 0) bonus += 0.5F * density * fallDistance;
-
-            target.attackEntityFrom(attacker instanceof EntityPlayer ? DamageSource.causePlayerDamage((EntityPlayer) attacker) : DamageSource.causeMobDamage(attacker), bonus);
+            // Smash bonus damage is added to this hit by MaceCombatEvents (LivingHurtEvent).
             attacker.fallDistance = 0.0F;
             if (attacker.motionY < 0) attacker.motionY = 0;
 

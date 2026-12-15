@@ -36,6 +36,22 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> MenuScreens.register(ModMenuTypes.CRAFTER.get(), CrafterScreen::new));
+        event.enqueueWork(ClientSetup::registerBannerMaterials);
+    }
+
+    /**
+     * Sheets builds its banner/shield material maps once from the registry; add the modded patterns
+     * in case the class was loaded before they were registered.
+     */
+    private static void registerBannerMaterials() {
+        for (net.minecraftforge.registries.RegistryObject<net.minecraft.world.level.block.entity.BannerPattern> p
+                : java.util.List.of(fr.frostbreker.onetwentyone.init.ModBannerPatterns.FLOW, fr.frostbreker.onetwentyone.init.ModBannerPatterns.GUSTER)) {
+            net.minecraft.resources.ResourceKey<net.minecraft.world.level.block.entity.BannerPattern> key = p.getKey();
+            net.minecraft.client.renderer.Sheets.BANNER_MATERIALS.computeIfAbsent(key, k -> new net.minecraft.client.resources.model.Material(
+                    net.minecraft.client.renderer.Sheets.BANNER_SHEET, net.minecraft.world.level.block.entity.BannerPattern.location(k, true)));
+            net.minecraft.client.renderer.Sheets.SHIELD_MATERIALS.computeIfAbsent(key, k -> new net.minecraft.client.resources.model.Material(
+                    net.minecraft.client.renderer.Sheets.SHIELD_SHEET, net.minecraft.world.level.block.entity.BannerPattern.location(k, false)));
+        }
     }
 
     @SubscribeEvent
@@ -48,6 +64,7 @@ public final class ClientSetup {
     @SubscribeEvent
     public static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.WIND_CHARGE.get(), ThrownItemRenderer::new);
+        event.registerBlockEntityRenderer(fr.frostbreker.onetwentyone.init.ModBlockEntities.VAULT.get(), fr.frostbreker.onetwentyone.client.renderer.VaultRenderer::new);
         event.registerEntityRenderer(ModEntities.BREEZE.get(), BreezeRenderer::new);
         event.registerEntityRenderer(ModEntities.BOGGED.get(), BoggedRenderer::new);
         event.registerEntityRenderer(ModEntities.ARMADILLO.get(), ctx ->

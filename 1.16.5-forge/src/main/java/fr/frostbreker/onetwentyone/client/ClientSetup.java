@@ -42,6 +42,19 @@ public final class ClientSetup {
     private ClientSetup() {}
 
     @SuppressWarnings("unchecked")
+    /** Stitch the modded banner pattern textures into the banner and shield atlases. */
+    @SubscribeEvent
+    public static void onTextureStitch(net.minecraftforge.client.event.TextureStitchEvent.Pre event) {
+        for (net.minecraft.tileentity.BannerPattern p : new net.minecraft.tileentity.BannerPattern[]{
+                fr.frostbreker.onetwentyone.init.ModBannerPatterns.FLOW, fr.frostbreker.onetwentyone.init.ModBannerPatterns.GUSTER}) {
+            if (event.getMap().location().equals(net.minecraft.client.renderer.Atlases.BANNER_SHEET)) {
+                event.addSprite(p.location(true));
+            } else if (event.getMap().location().equals(net.minecraft.client.renderer.Atlases.SHIELD_SHEET)) {
+                event.addSprite(p.location(false));
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
@@ -59,6 +72,8 @@ public final class ClientSetup {
                 RenderTypeLookup.setRenderLayer(b.get(), RenderType.cutout());
             }
 
+            net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntityRenderer(fr.frostbreker.onetwentyone.init.ModBlockEntities.VAULT.get(),
+                    fr.frostbreker.onetwentyone.client.renderer.VaultRenderer::new);
             RenderingRegistry.registerEntityRenderingHandler(ModEntities.WIND_CHARGE.get(),
                     manager -> new SpriteRenderer<>(manager, Minecraft.getInstance().getItemRenderer()));
 

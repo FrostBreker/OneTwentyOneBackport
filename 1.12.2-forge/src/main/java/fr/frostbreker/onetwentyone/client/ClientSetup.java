@@ -54,5 +54,7 @@ public final class ClientSetup {
                 manager -> new RenderLiving<EntityArmadillo>(manager, new ModelArmadillo(), 0.45F) {
                     @Override protected ResourceLocation getEntityTexture(EntityArmadillo entity) { return ARMADILLO_TEX; }
                 });
+        net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(
+                fr.frostbreker.onetwentyone.block.tile.TileEntityVault.class, new TileEntityVaultRenderer());
     }
 }

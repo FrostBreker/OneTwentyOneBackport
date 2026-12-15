@@ -23,6 +23,8 @@ public final class ModItems {
     public static final RegistryObject<Item> MACE = ITEMS.register("mace", () -> new MaceItem(props().durability(500).rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> TRIAL_KEY = ITEMS.register("trial_key", () -> new Item(props()));
     public static final RegistryObject<Item> OMINOUS_TRIAL_KEY = ITEMS.register("ominous_trial_key", () -> new Item(props().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> FLOW_BANNER_PATTERN = ITEMS.register("flow_banner_pattern", () -> new net.minecraft.item.BannerPatternItem(ModBannerPatterns.FLOW, props().stacksTo(1).rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> GUSTER_BANNER_PATTERN = ITEMS.register("guster_banner_pattern", () -> new net.minecraft.item.BannerPatternItem(ModBannerPatterns.GUSTER, props().stacksTo(1).rarity(Rarity.RARE)));
     public static final RegistryObject<Item> OMINOUS_BOTTLE = ITEMS.register("ominous_bottle", () -> new OminousBottleItem(props().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> ARMADILLO_SCUTE = ITEMS.register("armadillo_scute", () -> new Item(props()));
     public static final RegistryObject<Item> WOLF_ARMOR = ITEMS.register("wolf_armor", () -> new WolfArmorItem(props().durability(64)));

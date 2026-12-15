@@ -1,35 +1,123 @@
 {
   "variants": {
-    "facing=north,ominous=false": {
-      "model": "onetwentyone:block/vault",
-      "y": 0
+    "facing=north,ominous=false,vault_state=inactive": {
+      "model": "onetwentyone:block/vault"
     },
-    "facing=north,ominous=true": {
-      "model": "onetwentyone:block/vault_ominous",
-      "y": 0
+    "facing=north,ominous=true,vault_state=inactive": {
+      "model": "onetwentyone:block/vault_ominous"
     },
-    "facing=east,ominous=false": {
+    "facing=north,ominous=false,vault_state=active": {
+      "model": "onetwentyone:block/vault_active"
+    },
+    "facing=north,ominous=true,vault_state=active": {
+      "model": "onetwentyone:block/vault_active_ominous"
+    },
+    "facing=north,ominous=false,vault_state=unlocking": {
+      "model": "onetwentyone:block/vault_unlocking"
+    },
+    "facing=north,ominous=true,vault_state=unlocking": {
+      "model": "onetwentyone:block/vault_unlocking_ominous"
+    },
+    "facing=north,ominous=false,vault_state=ejecting": {
+      "model": "onetwentyone:block/vault_ejecting"
+    },
+    "facing=north,ominous=true,vault_state=ejecting": {
+      "model": "onetwentyone:block/vault_ejecting_ominous"
+    },
+    "facing=east,ominous=false,vault_state=inactive": {
       "model": "onetwentyone:block/vault",
       "y": 90
     },
-    "facing=east,ominous=true": {
+    "facing=east,ominous=true,vault_state=inactive": {
       "model": "onetwentyone:block/vault_ominous",
       "y": 90
     },
-    "facing=south,ominous=false": {
+    "facing=east,ominous=false,vault_state=active": {
+      "model": "onetwentyone:block/vault_active",
+      "y": 90
+    },
+    "facing=east,ominous=true,vault_state=active": {
+      "model": "onetwentyone:block/vault_active_ominous",
+      "y": 90
+    },
+    "facing=east,ominous=false,vault_state=unlocking": {
+      "model": "onetwentyone:block/vault_unlocking",
+      "y": 90
+    },
+    "facing=east,ominous=true,vault_state=unlocking": {
+      "model": "onetwentyone:block/vault_unlocking_ominous",
+      "y": 90
+    },
+    "facing=east,ominous=false,vault_state=ejecting": {
+      "model": "onetwentyone:block/vault_ejecting",
+      "y": 90
+    },
+    "facing=east,ominous=true,vault_state=ejecting": {
+      "model": "onetwentyone:block/vault_ejecting_ominous",
+      "y": 90
+    },
+    "facing=south,ominous=false,vault_state=inactive": {
       "model": "onetwentyone:block/vault",
       "y": 180
     },
-    "facing=south,ominous=true": {
+    "facing=south,ominous=true,vault_state=inactive": {
       "model": "onetwentyone:block/vault_ominous",
       "y": 180
     },
-    "facing=west,ominous=false": {
+    "facing=south,ominous=false,vault_state=active": {
+      "model": "onetwentyone:block/vault_active",
+      "y": 180
+    },
+    "facing=south,ominous=true,vault_state=active": {
+      "model": "onetwentyone:block/vault_active_ominous",
+      "y": 180
+    },
+    "facing=south,ominous=false,vault_state=unlocking": {
+      "model": "onetwentyone:block/vault_unlocking",
+      "y": 180
+    },
+    "facing=south,ominous=true,vault_state=unlocking": {
+      "model": "onetwentyone:block/vault_unlocking_ominous",
+      "y": 180
+    },
+    "facing=south,ominous=false,vault_state=ejecting": {
+      "model": "onetwentyone:block/vault_ejecting",
+      "y": 180
+    },
+    "facing=south,ominous=true,vault_state=ejecting": {
+      "model": "onetwentyone:block/vault_ejecting_ominous",
+      "y": 180
+    },
+    "facing=west,ominous=false,vault_state=inactive": {
       "model": "onetwentyone:block/vault",
       "y": 270
     },
-    "facing=west,ominous=true": {
+    "facing=west,ominous=true,vault_state=inactive": {
       "model": "onetwentyone:block/vault_ominous",
+      "y": 270
+    },
+    "facing=west,ominous=false,vault_state=active": {
+      "model": "onetwentyone:block/vault_active",
+      "y": 270
+    },
+    "facing=west,ominous=true,vault_state=active": {
+      "model": "onetwentyone:block/vault_active_ominous",
+      "y": 270
+    },
+    "facing=west,ominous=false,vault_state=unlocking": {
+      "model": "onetwentyone:block/vault_unlocking",
+      "y": 270
+    },
+    "facing=west,ominous=true,vault_state=unlocking": {
+      "model": "onetwentyone:block/vault_unlocking_ominous",
+      "y": 270
+    },
+    "facing=west,ominous=false,vault_state=ejecting": {
+      "model": "onetwentyone:block/vault_ejecting",
+      "y": 270
+    },
+    "facing=west,ominous=true,vault_state=ejecting": {
+      "model": "onetwentyone:block/vault_ejecting_ominous",
       "y": 270
     }
   }

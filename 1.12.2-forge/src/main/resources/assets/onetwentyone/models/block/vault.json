@@ -1,11 +1,11 @@
 {
   "parent": "block/cube",
   "textures": {
-    "particle": "onetwentyone:block/vault_front_on",
-    "north": "onetwentyone:block/vault_front_on",
-    "south": "onetwentyone:block/vault_side_on",
-    "east": "onetwentyone:block/vault_side_on",
-    "west": "onetwentyone:block/vault_side_on",
+    "particle": "onetwentyone:block/vault_side_off",
+    "north": "onetwentyone:block/vault_front_off",
+    "south": "onetwentyone:block/vault_side_off",
+    "east": "onetwentyone:block/vault_side_off",
+    "west": "onetwentyone:block/vault_side_off",
     "up": "onetwentyone:block/vault_top",
     "down": "onetwentyone:block/vault_bottom"
   }

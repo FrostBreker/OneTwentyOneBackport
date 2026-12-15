@@ -53,7 +53,7 @@ public class ArmadilloEntity extends Animal {
     public static AttributeSupplier.Builder createAttributes() {
         return Animal.createMobAttributes()
                 .add(Attributes.MAX_HEALTH, 12.0)
-                .add(Attributes.MOVEMENT_SPEED, 0.16);
+                .add(Attributes.MOVEMENT_SPEED, 0.14);
     }
 
     @Override
@@ -76,10 +76,10 @@ public class ArmadilloEntity extends Animal {
     @Override
     protected void registerGoals() {
         this.goalSelector.addGoal(0, new FloatGoal(this));
-        this.goalSelector.addGoal(1, new PanicGoal(this, 1.4));
+        this.goalSelector.addGoal(1, new PanicGoal(this, 2.0));
         this.goalSelector.addGoal(2, new BreedGoal(this, 1.0));
-        this.goalSelector.addGoal(3, new TemptGoal(this, 1.1, Ingredient.of(Items.SPIDER_EYE), false));
-        this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.1));
+        this.goalSelector.addGoal(3, new TemptGoal(this, 1.25, Ingredient.of(Items.SPIDER_EYE), false));
+        this.goalSelector.addGoal(4, new FollowParentGoal(this, 1.25));
         this.goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 1.0));
         this.goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -94,20 +94,43 @@ public class ArmadilloEntity extends Animal {
                 this.playSound(ModSounds.ARMADILLO_SCUTE_DROP.get(), 1.0F, 1.0F);
                 this.scuteDropTimer = 6000 + this.random.nextInt(6000);
             }
+            if (this.tickCount % 10 == 0 && this.isThreatened()) {
+                // Vanilla: stay rolled up while a threat is within 7 blocks
+                if (!this.isRolledUp()) {
+                    this.setRolledUp(true);
+                    this.playSound(ModSounds.ARMADILLO_ROLL.get(), 1.0F, 1.0F);
+                } else {
+                    this.unrollTimer = 80;
+                }
+            }
+            if (this.isRolledUp()) {
+                this.getNavigation().stop();
+            }
             if (this.isRolledUp() && --this.unrollTimer <= 0) {
                 this.setRolledUp(false);
             }
         }
     }
 
+    /** Vanilla armadillo threats: undead mobs, and players that sprint or ride, within 7 blocks. */
+    private boolean isThreatened() {
+        return !this.level().getEntitiesOfClass(net.minecraft.world.entity.LivingEntity.class, this.getBoundingBox().inflate(7.0D), e -> {
+            if (e == this || !e.isAlive()) return false;
+            if (e.getMobType() == net.minecraft.world.entity.MobType.UNDEAD) return true;
+            if (e instanceof net.minecraft.world.entity.player.Player) {
+                net.minecraft.world.entity.player.Player pl = (net.minecraft.world.entity.player.Player) e;
+                return !pl.isSpectator() && !pl.isCreative() && (pl.isSprinting() || pl.isPassenger());
+            }
+            return false;
+        }).isEmpty();
+    }
+
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (this.isRolledUp()) {
             amount = Math.max(0.0F, (amount - 1.0F) * 0.5F);
-        } else {
-            this.setRolledUp(true);
-            this.playSound(ModSounds.ARMADILLO_ROLL.get(), 1.0F, 1.0F);
         }
+        // Vanilla: a hurt armadillo that is not rolled up panics (PanicGoal) instead of rolling up
         return super.hurt(source, amount);
     }
 

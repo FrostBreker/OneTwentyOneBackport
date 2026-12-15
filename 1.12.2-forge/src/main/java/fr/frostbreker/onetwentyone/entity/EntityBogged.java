@@ -49,7 +49,8 @@ public class EntityBogged extends EntitySkeleton {
             if (!world.isRemote) {
                 setSheared(true);
                 playSound(SoundEvents.ENTITY_SHEEP_SHEAR, 1.0F, 1.0F);
-                dropItem(Item.getItemFromBlock(rand.nextBoolean() ? Blocks.RED_MUSHROOM : Blocks.BROWN_MUSHROOM), 2);
+                dropItem(Item.getItemFromBlock(Blocks.RED_MUSHROOM), 1);
+                dropItem(Item.getItemFromBlock(Blocks.BROWN_MUSHROOM), 1);
                 stack.damageItem(1, player);
             }
             return true;
@@ -61,9 +62,16 @@ public class EntityBogged extends EntitySkeleton {
     protected EntityArrow getArrow(float distanceFactor) {
         EntityArrow arrow = super.getArrow(distanceFactor);
         if (arrow instanceof EntityTippedArrow) {
-            ((EntityTippedArrow) arrow).addEffect(new PotionEffect(MobEffects.POISON, 80, 0));
+            ((EntityTippedArrow) arrow).addEffect(new PotionEffect(MobEffects.POISON, 100, 0));
         }
         return arrow;
+    }
+
+    /** Vanilla drops: arrows, bones and a Poison tipped arrow (player kill). */
+    @Override
+    @javax.annotation.Nullable
+    protected net.minecraft.util.ResourceLocation getLootTable() {
+        return new net.minecraft.util.ResourceLocation(fr.frostbreker.onetwentyone.OneTwentyOneMod.MOD_ID, "entities/bogged");
     }
 
     @Override public void writeEntityToNBT(NBTTagCompound tag) { super.writeEntityToNBT(tag); tag.setBoolean("sheared", isSheared()); }
@@ -73,4 +81,26 @@ public class EntityBogged extends EntitySkeleton {
     @Override protected SoundEvent getHurtSound(DamageSource source) { return ModSounds.BOGGED_HURT; }
     @Override protected SoundEvent getDeathSound() { return ModSounds.BOGGED_DEATH; }
     @Override protected SoundEvent getStepSound() { return ModSounds.BOGGED_STEP; }
+
+    /** Vanilla 1.21: the bogged shoots slower than a skeleton (50 ticks on hard, 70 otherwise). */
+    @Override
+    public void setCombatTask() {
+        super.setCombatTask();
+        if (this.world == null || this.world.isRemote) return;
+        try {
+            for (java.lang.reflect.Field f : net.minecraft.entity.monster.AbstractSkeleton.class.getDeclaredFields()) {
+                if (net.minecraft.entity.ai.EntityAIAttackRangedBow.class.isAssignableFrom(f.getType())) {
+                    f.setAccessible(true);
+                    Object g = f.get(this);
+                    if (g != null) {
+                        ((net.minecraft.entity.ai.EntityAIAttackRangedBow<?>) g).setAttackCooldown(
+                                this.world.getDifficulty() == net.minecraft.world.EnumDifficulty.HARD ? 50 : 70);
+                    }
+                    return;
+                }
+            }
+        } catch (ReflectiveOperationException ignored) {
+            // keep the skeleton fire rate if the field cannot be read
+        }
+    }
 }

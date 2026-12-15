@@ -34,6 +34,12 @@ public final class ModItems {
     public static final RegistryObject<Item> OMINOUS_TRIAL_KEY = ITEMS.register("ominous_trial_key",
             () -> new Item(new Item.Properties().tab(ModCreativeTabs.ONE_TWENTY_ONE_TAB).rarity(Rarity.UNCOMMON)));
 
+    public static final RegistryObject<Item> FLOW_BANNER_PATTERN = ITEMS.register("flow_banner_pattern",
+            () -> new net.minecraft.world.item.BannerPatternItem(ModBannerPatterns.FLOW, new Item.Properties().tab(ModCreativeTabs.ONE_TWENTY_ONE_TAB).stacksTo(1).rarity(Rarity.RARE)));
+
+    public static final RegistryObject<Item> GUSTER_BANNER_PATTERN = ITEMS.register("guster_banner_pattern",
+            () -> new net.minecraft.world.item.BannerPatternItem(ModBannerPatterns.GUSTER, new Item.Properties().tab(ModCreativeTabs.ONE_TWENTY_ONE_TAB).stacksTo(1).rarity(Rarity.RARE)));
+
     public static final RegistryObject<Item> OMINOUS_BOTTLE = ITEMS.register("ominous_bottle",
             () -> new OminousBottleItem(new Item.Properties().tab(ModCreativeTabs.ONE_TWENTY_ONE_TAB).rarity(Rarity.UNCOMMON)));
 

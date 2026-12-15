@@ -33,15 +33,15 @@ public class EntityBreeze extends EntityMob implements IRangedAttackMob {
     protected void applyEntityAttributes() {
         super.applyEntityAttributes();
         this.getEntityAttribute(SharedMonsterAttributes.MAX_HEALTH).setBaseValue(30.0);
-        this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.34);
+        this.getEntityAttribute(SharedMonsterAttributes.MOVEMENT_SPEED).setBaseValue(0.63);
         this.getEntityAttribute(SharedMonsterAttributes.FOLLOW_RANGE).setBaseValue(24.0);
     }
 
     @Override
     protected void initEntityAI() {
         this.tasks.addTask(1, new EntityAISwimming(this));
-        this.tasks.addTask(2, new EntityAIAttackRanged(this, 1.0, 35, 16.0F));
-        this.tasks.addTask(5, new EntityAIWanderAvoidWater(this, 0.9));
+        this.tasks.addTask(2, new EntityAIAttackRanged(this, 0.6, 35, 16.0F));
+        this.tasks.addTask(5, new EntityAIWanderAvoidWater(this, 0.6));
         this.tasks.addTask(6, new EntityAIWatchClosest(this, EntityPlayer.class, 12.0F));
         this.tasks.addTask(7, new EntityAILookIdle(this));
         this.targetTasks.addTask(1, new EntityAIHurtByTarget(this, false));
@@ -88,9 +88,11 @@ public class EntityBreeze extends EntityMob implements IRangedAttackMob {
 
     @Override public void setSwingingArms(boolean swingingArms) {}
 
+    /** Vanilla drops: 1-2 breeze rods (+1-2 per Looting level), only when killed by a player. */
     @Override
-    protected void dropFewItems(boolean wasRecentlyHit, int lootingModifier) {
-        this.dropItem(ModItems.BREEZE_ROD, 1 + this.rand.nextInt(2 + lootingModifier));
+    @javax.annotation.Nullable
+    protected net.minecraft.util.ResourceLocation getLootTable() {
+        return new net.minecraft.util.ResourceLocation(fr.frostbreker.onetwentyone.OneTwentyOneMod.MOD_ID, "entities/breeze");
     }
 
     @Override protected SoundEvent getAmbientSound() { return ModSounds.BREEZE_IDLE; }
