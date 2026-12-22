@@ -10,18 +10,18 @@ import fr.frostbreker.onetwentyone.block.TrialSpawnerBlock;
 import fr.frostbreker.onetwentyone.block.VaultBlock;
 import fr.frostbreker.onetwentyone.block.WeatheringChiseledCopperBlock;
 import fr.frostbreker.onetwentyone.block.WeatheringCopperBulbBlock;
+import fr.frostbreker.onetwentyone.block.CopperDoorBlock;
 import fr.frostbreker.onetwentyone.block.WeatheringCopperDoorBlock;
 import fr.frostbreker.onetwentyone.block.WeatheringCopperGrateBlock;
+import fr.frostbreker.onetwentyone.block.CopperTrapdoorBlock;
 import fr.frostbreker.onetwentyone.block.WeatheringCopperTrapdoorBlock;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -106,13 +106,13 @@ public final class ModBlocks {
             () -> new WeatheringCopperDoorBlock(WeatherState.OXIDIZED, copperDoorProps(MaterialColor.WARPED_NYLIUM)));
 
     public static final RegistryObject<Block> WAXED_COPPER_DOOR = registerBlock("waxed_copper_door",
-            () -> new DoorBlock(copperDoorProps(MaterialColor.COLOR_ORANGE)));
+            () -> new CopperDoorBlock(copperDoorProps(MaterialColor.COLOR_ORANGE)));
     public static final RegistryObject<Block> WAXED_EXPOSED_COPPER_DOOR = registerBlock("waxed_exposed_copper_door",
-            () -> new DoorBlock(copperDoorProps(MaterialColor.TERRACOTTA_LIGHT_GRAY)));
+            () -> new CopperDoorBlock(copperDoorProps(MaterialColor.TERRACOTTA_LIGHT_GRAY)));
     public static final RegistryObject<Block> WAXED_WEATHERED_COPPER_DOOR = registerBlock("waxed_weathered_copper_door",
-            () -> new DoorBlock(copperDoorProps(MaterialColor.WARPED_STEM)));
+            () -> new CopperDoorBlock(copperDoorProps(MaterialColor.WARPED_STEM)));
     public static final RegistryObject<Block> WAXED_OXIDIZED_COPPER_DOOR = registerBlock("waxed_oxidized_copper_door",
-            () -> new DoorBlock(copperDoorProps(MaterialColor.WARPED_NYLIUM)));
+            () -> new CopperDoorBlock(copperDoorProps(MaterialColor.WARPED_NYLIUM)));
 
     // --- Copper Trapdoors (4 + 4 waxed) ---
     public static final RegistryObject<Block> COPPER_TRAPDOOR = registerBlock("copper_trapdoor",
@@ -125,13 +125,13 @@ public final class ModBlocks {
             () -> new WeatheringCopperTrapdoorBlock(WeatherState.OXIDIZED, copperDoorProps(MaterialColor.WARPED_NYLIUM)));
 
     public static final RegistryObject<Block> WAXED_COPPER_TRAPDOOR = registerBlock("waxed_copper_trapdoor",
-            () -> new TrapDoorBlock(copperDoorProps(MaterialColor.COLOR_ORANGE)));
+            () -> new CopperTrapdoorBlock(copperDoorProps(MaterialColor.COLOR_ORANGE)));
     public static final RegistryObject<Block> WAXED_EXPOSED_COPPER_TRAPDOOR = registerBlock("waxed_exposed_copper_trapdoor",
-            () -> new TrapDoorBlock(copperDoorProps(MaterialColor.TERRACOTTA_LIGHT_GRAY)));
+            () -> new CopperTrapdoorBlock(copperDoorProps(MaterialColor.TERRACOTTA_LIGHT_GRAY)));
     public static final RegistryObject<Block> WAXED_WEATHERED_COPPER_TRAPDOOR = registerBlock("waxed_weathered_copper_trapdoor",
-            () -> new TrapDoorBlock(copperDoorProps(MaterialColor.WARPED_STEM)));
+            () -> new CopperTrapdoorBlock(copperDoorProps(MaterialColor.WARPED_STEM)));
     public static final RegistryObject<Block> WAXED_OXIDIZED_COPPER_TRAPDOOR = registerBlock("waxed_oxidized_copper_trapdoor",
-            () -> new TrapDoorBlock(copperDoorProps(MaterialColor.WARPED_NYLIUM)));
+            () -> new CopperTrapdoorBlock(copperDoorProps(MaterialColor.WARPED_NYLIUM)));
 
     // --- Tuff family (13 blocks) ---
     public static final RegistryObject<Block> TUFF_STAIRS = registerBlock("tuff_stairs",

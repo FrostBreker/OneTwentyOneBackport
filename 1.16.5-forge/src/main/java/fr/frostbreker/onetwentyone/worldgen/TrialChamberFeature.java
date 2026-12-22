@@ -37,7 +37,7 @@ public class TrialChamberFeature extends Feature<NoFeatureConfig> {
     @Override
     public boolean place(ISeedReader level, ChunkGenerator generator, Random random, BlockPos pos, NoFeatureConfig config) {
         if (!BackportCapabilities.isFeatureEnabled("onetwentyone:trial_chambers")) return false;
-        BlockPos origin = new BlockPos(pos.getX(), 12 + random.nextInt(12), pos.getZ());
+        BlockPos origin = new BlockPos(fit(pos.getX(), WIDTH), 12 + random.nextInt(12), fit(pos.getZ(), DEPTH));
 
         BlockState tuffBricks = ModBlocks.TUFF_BRICKS.get().defaultBlockState();
         BlockState polishedTuff = ModBlocks.POLISHED_TUFF.get().defaultBlockState();
@@ -104,6 +104,11 @@ public class TrialChamberFeature extends Feature<NoFeatureConfig> {
         }
 
         return true;
+    }
+
+    /** A feature may only write to its own chunk and the direct neighbours: keep the far wall in there. */
+    private static int fit(int coordinate, int size) {
+        return (coordinate & ~15) + Math.min(coordinate & 15, 32 - size);
     }
 
     private void placeSpawner(ISeedReader level, BlockPos pos, String kind) {

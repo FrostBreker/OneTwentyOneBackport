@@ -3,7 +3,13 @@ package fr.frostbreker.onetwentyone.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.TrapDoorBlock;
+import net.minecraft.fluid.Fluids;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 
 import java.util.Optional;
@@ -15,6 +21,18 @@ public class CopperTrapdoorBlock extends TrapDoorBlock {
     public CopperTrapdoorBlock(Properties properties, boolean canOxidize) {
         super(properties);
         this.canOxidize = canOxidize;
+    }
+
+    /** Copper is metal, but it opens by hand. */
+    @Override
+    public ActionResultType use(BlockState state, World level, BlockPos pos, PlayerEntity player, Hand hand, BlockRayTraceResult hit) {
+        BlockState toggled = state.cycle(OPEN);
+        level.setBlock(pos, toggled, 2);
+        if (toggled.getValue(WATERLOGGED)) {
+            level.getLiquidTicks().scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+        }
+        this.playSound(player, level, pos, toggled.getValue(OPEN));
+        return ActionResultType.sidedSuccess(level.isClientSide);
     }
 
     @Override

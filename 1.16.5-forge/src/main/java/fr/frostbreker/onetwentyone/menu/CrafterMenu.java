@@ -83,6 +83,14 @@ public class CrafterMenu extends Container {
         resultContainer.setItem(0, preview);
     }
 
+    /**
+     * The preview grid built by {@link #refreshResultPreview()} reports every change to this menu. The default
+     * reaction refreshes the menu, which builds the preview again and never ends.
+     */
+    @Override
+    public void slotsChanged(IInventory changed) {
+    }
+
     public boolean isSlotDisabled(int slot) {
         return slot >= 0 && slot < CrafterBlockEntity.SLOT_COUNT && data.get(slot) != 0;
     }

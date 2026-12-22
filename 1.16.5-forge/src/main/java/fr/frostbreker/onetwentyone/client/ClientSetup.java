@@ -57,6 +57,30 @@ public final class ClientSetup {
 
     @SubscribeEvent
     public static void onClientSetup(FMLClientSetupEvent event) {
+        // The renderers must be known before the entity renderer manager loads them, so not in enqueueWork.
+        net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntityRenderer(fr.frostbreker.onetwentyone.init.ModBlockEntities.VAULT.get(),
+                fr.frostbreker.onetwentyone.client.renderer.VaultRenderer::new);
+        RenderingRegistry.registerEntityRenderingHandler(ModEntities.WIND_CHARGE.get(),
+                manager -> new SpriteRenderer<>(manager, Minecraft.getInstance().getItemRenderer()));
+
+        RenderingRegistry.registerEntityRenderingHandler(ModEntities.BREEZE.get(),
+                manager -> new MobRenderer<BreezeEntity, BreezeModel>(manager, new BreezeModel(), 0.5F) {
+                    @Override
+                    public ResourceLocation getTextureLocation(BreezeEntity entity) { return BREEZE_TEX; }
+                });
+
+        RenderingRegistry.registerEntityRenderingHandler(ModEntities.BOGGED.get(),
+                manager -> new SkeletonRenderer(manager) {
+                    @Override
+                    public ResourceLocation getTextureLocation(AbstractSkeletonEntity entity) { return BOGGED_TEX; }
+                });
+
+        RenderingRegistry.registerEntityRenderingHandler(ModEntities.ARMADILLO.get(),
+                manager -> new MobRenderer<ArmadilloEntity, ArmadilloModel>(manager, new ArmadilloModel(), 0.45F) {
+                    @Override
+                    public ResourceLocation getTextureLocation(ArmadilloEntity entity) { return ARMADILLO_TEX; }
+                });
+
         event.enqueueWork(() -> {
             ScreenManager.register(ModMenuTypes.CRAFTER.get(), CrafterScreen::new);
 
@@ -71,29 +95,6 @@ public final class ClientSetup {
             }) {
                 RenderTypeLookup.setRenderLayer(b.get(), RenderType.cutout());
             }
-
-            net.minecraftforge.fml.client.registry.ClientRegistry.bindTileEntityRenderer(fr.frostbreker.onetwentyone.init.ModBlockEntities.VAULT.get(),
-                    fr.frostbreker.onetwentyone.client.renderer.VaultRenderer::new);
-            RenderingRegistry.registerEntityRenderingHandler(ModEntities.WIND_CHARGE.get(),
-                    manager -> new SpriteRenderer<>(manager, Minecraft.getInstance().getItemRenderer()));
-
-            RenderingRegistry.registerEntityRenderingHandler(ModEntities.BREEZE.get(),
-                    manager -> new MobRenderer<BreezeEntity, BreezeModel>(manager, new BreezeModel(), 0.5F) {
-                        @Override
-                        public ResourceLocation getTextureLocation(BreezeEntity entity) { return BREEZE_TEX; }
-                    });
-
-            RenderingRegistry.registerEntityRenderingHandler(ModEntities.BOGGED.get(),
-                    manager -> new SkeletonRenderer(manager) {
-                        @Override
-                        public ResourceLocation getTextureLocation(AbstractSkeletonEntity entity) { return BOGGED_TEX; }
-                    });
-
-            RenderingRegistry.registerEntityRenderingHandler(ModEntities.ARMADILLO.get(),
-                    manager -> new MobRenderer<ArmadilloEntity, ArmadilloModel>(manager, new ArmadilloModel(), 0.45F) {
-                        @Override
-                        public ResourceLocation getTextureLocation(ArmadilloEntity entity) { return ARMADILLO_TEX; }
-                    });
 
             EntityRenderer<?> wolfRenderer = Minecraft.getInstance().getEntityRenderDispatcher().renderers.get(EntityType.WOLF);
             if (wolfRenderer instanceof WolfRenderer) {

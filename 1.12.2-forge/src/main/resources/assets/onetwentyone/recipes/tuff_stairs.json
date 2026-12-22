@@ -1,0 +1,28 @@
+{
+  "type": "forge:ore_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:tuff_blocks"
+    },
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "stoneTuff"
+    }
+  ],
+  "pattern": [
+    "T  ",
+    "TT ",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "type": "forge:ore_dict",
+      "ore": "stoneTuff"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:tuff_stairs",
+    "count": 4
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:tuff_blocks"
+    }
+  ],
+  "pattern": [
+    "T",
+    "T"
+  ],
+  "key": {
+    "T": {
+      "item": "onetwentyone:tuff_bricks"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:chiseled_tuff_bricks",
+    "count": 2
+  }
+}

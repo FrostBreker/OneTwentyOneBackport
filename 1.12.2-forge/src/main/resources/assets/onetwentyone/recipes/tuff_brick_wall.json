@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:tuff_blocks"
+    }
+  ],
+  "pattern": [
+    "TTT",
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "onetwentyone:tuff_bricks"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:tuff_brick_wall",
+    "count": 6
+  }
+}

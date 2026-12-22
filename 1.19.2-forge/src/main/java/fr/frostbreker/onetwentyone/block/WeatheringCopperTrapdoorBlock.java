@@ -3,13 +3,12 @@ package fr.frostbreker.onetwentyone.block;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.block.WeatheringCopper;
 import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Optional;
 
-public class WeatheringCopperTrapdoorBlock extends TrapDoorBlock implements WeatheringCopper {
+public class WeatheringCopperTrapdoorBlock extends CopperTrapdoorBlock implements WeatheringCopper {
     private final WeatherState weatherState;
 
     public WeatheringCopperTrapdoorBlock(WeatherState weatherState, Properties properties) {

@@ -4,7 +4,12 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.DoorBlock;
 import net.minecraft.state.properties.DoubleBlockHalf;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.util.ActionResultType;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.BlockRayTraceResult;
+import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 
 import java.util.Optional;
@@ -16,6 +21,15 @@ public class CopperDoorBlock extends DoorBlock {
     public CopperDoorBlock(Properties properties, boolean canOxidize) {
         super(properties);
         this.canOxidize = canOxidize;
+    }
+
+    /** Copper is metal, but it opens by hand. */
+    @Override
+    public ActionResultType use(BlockState state, World level, BlockPos pos, PlayerEntity player, Hand hand, BlockRayTraceResult hit) {
+        BlockState toggled = state.cycle(OPEN);
+        level.setBlock(pos, toggled, 10);
+        level.levelEvent(player, toggled.getValue(OPEN) ? 1005 : 1011, pos, 0);
+        return ActionResultType.sidedSuccess(level.isClientSide);
     }
 
     @Override

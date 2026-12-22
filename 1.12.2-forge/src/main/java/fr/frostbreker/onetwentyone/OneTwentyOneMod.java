@@ -33,7 +33,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = OneTwentyOneMod.MOD_ID, name = "OneTwentyOneBackport", version = "1.0.2-1.12.2",
+@Mod(modid = OneTwentyOneMod.MOD_ID, name = "OneTwentyOneBackport", version = "1.0.3-1.12.2",
         acceptedMinecraftVersions = "[1.12.2]", dependencies = "required-after:frostbackport@[1.0.1,)")
 public class OneTwentyOneMod {
     public static final String MOD_ID = "onetwentyone";

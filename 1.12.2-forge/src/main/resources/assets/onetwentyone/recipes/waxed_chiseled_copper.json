@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "cavesandcliffs:waxed_cut_copper_slab"
+    }
+  ],
+  "pattern": [
+    "C",
+    "C"
+  ],
+  "key": {
+    "C": {
+      "item": "cavesandcliffs:waxed_cut_copper_slab"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:waxed_chiseled_copper",
+    "count": 1
+  }
+}

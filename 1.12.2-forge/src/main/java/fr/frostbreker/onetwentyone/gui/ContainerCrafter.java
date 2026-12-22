@@ -5,6 +5,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.IContainerListener;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.InventoryCraftResult;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.inventory.Slot;
@@ -62,6 +63,13 @@ public class ContainerCrafter extends Container {
         IRecipe recipe = CraftingManager.findMatchingRecipe(tmp, world);
         resultInv.setInventorySlotContents(0, recipe != null ? recipe.getCraftingResult(tmp) : ItemStack.EMPTY);
     }
+
+    /**
+     * The preview grid built by {@link #refreshPreview()} reports every change to this menu. The default
+     * reaction refreshes the menu, which builds the preview again and never ends.
+     */
+    @Override
+    public void onCraftMatrixChanged(IInventory changed) {}
 
     @Override
     public void detectAndSendChanges() {

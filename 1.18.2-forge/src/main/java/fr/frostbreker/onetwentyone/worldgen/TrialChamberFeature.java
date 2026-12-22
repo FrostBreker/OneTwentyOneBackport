@@ -36,7 +36,8 @@ public class TrialChamberFeature extends Feature<NoneFeatureConfiguration> {
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         if (!BackportCapabilities.isFeatureEnabled("onetwentyone:trial_chambers")) return false;
         WorldGenLevel level = ctx.level();
-        BlockPos origin = new BlockPos(ctx.origin().getX(), -24 + ctx.random().nextInt(12), ctx.origin().getZ());
+        BlockPos origin = new BlockPos(fit(ctx.origin().getX(), WIDTH), -24 + ctx.random().nextInt(12),
+                fit(ctx.origin().getZ(), DEPTH));
 
         BlockState tuffBricks = ModBlocks.TUFF_BRICKS.get().defaultBlockState();
         BlockState polishedTuff = ModBlocks.POLISHED_TUFF.get().defaultBlockState();
@@ -117,6 +118,11 @@ public class TrialChamberFeature extends Feature<NoneFeatureConfiguration> {
         }
 
         return true;
+    }
+
+    /** A feature may only write to its own chunk and the direct neighbours: keep the far wall in there. */
+    private static int fit(int coordinate, int size) {
+        return (coordinate & ~15) + Math.min(coordinate & 15, 32 - size);
     }
 
     private void placeSpawner(WorldGenLevel level, BlockPos pos, String kind) {

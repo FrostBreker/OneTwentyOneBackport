@@ -132,6 +132,12 @@ public class TileEntityCrafter extends TileEntity implements ISidedInventory {
     @Override public boolean canInsertItem(int index, ItemStack stack, EnumFacing direction) { return !isSlotDisabled(index); }
     @Override public boolean canExtractItem(int index, ItemStack stack, EnumFacing direction) { return true; }
 
+    /** Keep the content when only a property of the block changes. */
+    @Override
+    public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
+        return oldState.getBlock() != newState.getBlock();
+    }
+
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);

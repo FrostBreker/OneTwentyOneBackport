@@ -19,6 +19,8 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.math.BlockPos;
+import net.minecraft.world.World;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.ITickable;
 import net.minecraft.util.SoundCategory;
@@ -185,6 +187,12 @@ public class TileEntityTrialSpawner extends TileEntity implements ITickable {
         tag.setString("mob_kind", mobKind);
         tag.setInteger("cooldown", cooldownTicks);
         return tag;
+    }
+
+    /** Keep the content when only a property of the block changes. */
+    @Override
+    public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
+        return oldState.getBlock() != newState.getBlock();
     }
 
     @Override

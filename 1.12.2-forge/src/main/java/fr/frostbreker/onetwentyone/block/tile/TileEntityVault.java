@@ -14,6 +14,7 @@ import net.minecraft.nbt.NBTTagString;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.play.server.SPacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.EnumParticleTypes;
 import net.minecraft.util.ITickable;
@@ -227,6 +228,12 @@ public class TileEntityVault extends TileEntity implements ITickable {
         tag.setLong("state_updating_resumes_at", stateUpdatingResumesAt);
         tag.setTag("display_item", displayItem.writeToNBT(new NBTTagCompound()));
         return tag;
+    }
+
+    /** Keep the content when only a property of the block changes. */
+    @Override
+    public boolean shouldRefresh(World world, BlockPos pos, IBlockState oldState, IBlockState newState) {
+        return oldState.getBlock() != newState.getBlock();
     }
 
     @Override

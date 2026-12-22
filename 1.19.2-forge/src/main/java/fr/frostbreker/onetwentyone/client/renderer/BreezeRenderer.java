@@ -25,8 +25,7 @@ public class BreezeRenderer extends MobRenderer<BreezeEntity, BreezeModel> {
             public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, BreezeEntity entity,
                                float limbSwing, float limbSwingAmount, float partialTicks, float ageInTicks,
                                float netHeadYaw, float headPitch) {
-                float uOffset = (entity.tickCount + partialTicks) * 0.03F;
-                VertexConsumer consumer = buffer.getBuffer(RenderType.energySwirl(WIND_TEXTURE, uOffset % 1.0F, 0.0F));
+                VertexConsumer consumer = buffer.getBuffer(RenderType.entityTranslucent(WIND_TEXTURE));
                 windModel.setupAnim(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
                 windModel.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 0.85F);
             }
