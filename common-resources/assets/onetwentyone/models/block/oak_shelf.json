@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_shelf_body",
+  "textures": {
+    "all": "onetwentyone:block/oak_shelf",
+    "particle": "minecraft:block/stripped_oak_log"
+  }
+}

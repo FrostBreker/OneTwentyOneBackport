@@ -1,0 +1,8 @@
+{
+  "parent": "onetwentyone:block/template_bars_side",
+  "textures": {
+    "bars": "onetwentyone:block/weathered_copper_bars",
+    "edge": "onetwentyone:block/weathered_copper_bars"
+  },
+  "render_type": "minecraft:cutout"
+}

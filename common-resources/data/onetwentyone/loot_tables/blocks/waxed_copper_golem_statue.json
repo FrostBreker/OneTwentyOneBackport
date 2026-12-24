@@ -1,0 +1,32 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "functions": [
+            {
+              "function": "minecraft:copy_name",
+              "source": "block_entity"
+            },
+            {
+              "block": "onetwentyone:waxed_copper_golem_statue",
+              "function": "minecraft:copy_state",
+              "properties": [
+                "copper_golem_pose"
+              ]
+            }
+          ],
+          "name": "onetwentyone:waxed_copper_golem_statue"
+        }
+      ],
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        }
+      ]
+    }
+  ]
+}

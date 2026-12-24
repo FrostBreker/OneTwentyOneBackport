@@ -75,6 +75,30 @@
     {
       "id": "onetwentyone:chiseled_resin_bricks",
       "required": false
+    },
+    {
+      "id": "#onetwentyone:copper_chests",
+      "required": false
+    },
+    {
+      "id": "#onetwentyone:copper_golem_statues",
+      "required": false
+    },
+    {
+      "id": "#onetwentyone:lightning_rods",
+      "required": false
+    },
+    {
+      "id": "#onetwentyone:lanterns",
+      "required": false
+    },
+    {
+      "id": "#onetwentyone:chains",
+      "required": false
+    },
+    {
+      "id": "#onetwentyone:bars",
+      "required": false
     }
   ]
 }

@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:acacia_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:bamboo_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:birch_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:cherry_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:crimson_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:dark_oak_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:jungle_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:mangrove_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:oak_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:pale_oak_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:spruce_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:warped_shelf",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_copper_chain",
+  "ingredients": [
+    {
+      "item": "onetwentyone:weathered_copper_chain"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:waxed_weathered_copper_chain"
+  }
+}

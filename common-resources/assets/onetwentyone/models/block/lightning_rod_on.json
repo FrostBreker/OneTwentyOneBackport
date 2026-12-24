@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_lightning_rod",
+  "textures": {
+    "texture": "onetwentyone:block/lightning_rod_on"
+  },
+  "render_type": "minecraft:cutout"
+}

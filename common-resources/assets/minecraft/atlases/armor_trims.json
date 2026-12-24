@@ -23,7 +23,8 @@
         "iron_darker": "minecraft:trims/color_palettes/iron_darker",
         "gold_darker": "minecraft:trims/color_palettes/gold_darker",
         "diamond_darker": "minecraft:trims/color_palettes/diamond_darker",
-        "netherite_darker": "minecraft:trims/color_palettes/netherite_darker"
+        "netherite_darker": "minecraft:trims/color_palettes/netherite_darker",
+        "copper_darker": "onetwentyone:trims/color_palettes/copper_darker"
       }
     },
     {
@@ -68,7 +69,8 @@
       ],
       "palette_key": "minecraft:trims/color_palettes/trim_palette",
       "permutations": {
-        "resin": "onetwentyone:trims/color_palettes/resin"
+        "resin": "onetwentyone:trims/color_palettes/resin",
+        "copper_darker": "onetwentyone:trims/color_palettes/copper_darker"
       }
     }
   ]

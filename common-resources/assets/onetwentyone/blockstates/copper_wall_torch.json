@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "onetwentyone:block/copper_wall_torch"
+    },
+    "facing=north": {
+      "model": "onetwentyone:block/copper_wall_torch",
+      "y": 270
+    },
+    "facing=south": {
+      "model": "onetwentyone:block/copper_wall_torch",
+      "y": 90
+    },
+    "facing=west": {
+      "model": "onetwentyone:block/copper_wall_torch",
+      "y": 180
+    }
+  }
+}

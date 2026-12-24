@@ -4,6 +4,10 @@
     {
       "id": "onetwentyone:creaking_heart",
       "required": false
+    },
+    {
+      "id": "#onetwentyone:wooden_shelves",
+      "required": false
     }
   ]
 }

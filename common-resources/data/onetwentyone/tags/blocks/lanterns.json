@@ -1,0 +1,45 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:lantern",
+      "required": false
+    },
+    {
+      "id": "minecraft:soul_lantern",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:copper_lantern",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:exposed_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_exposed_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:weathered_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_weathered_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:oxidized_copper_lantern",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_oxidized_copper_lantern",
+      "required": false
+    }
+  ]
+}

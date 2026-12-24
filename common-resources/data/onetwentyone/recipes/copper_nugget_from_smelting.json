@@ -1,0 +1,45 @@
+{
+  "type": "minecraft:smelting",
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ],
+  "category": "misc",
+  "cookingtime": 200,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "onetwentyone:copper_pickaxe"
+    },
+    {
+      "item": "onetwentyone:copper_shovel"
+    },
+    {
+      "item": "onetwentyone:copper_axe"
+    },
+    {
+      "item": "onetwentyone:copper_hoe"
+    },
+    {
+      "item": "onetwentyone:copper_sword"
+    },
+    {
+      "item": "onetwentyone:copper_helmet"
+    },
+    {
+      "item": "onetwentyone:copper_chestplate"
+    },
+    {
+      "item": "onetwentyone:copper_leggings"
+    },
+    {
+      "item": "onetwentyone:copper_boots"
+    },
+    {
+      "item": "onetwentyone:copper_horse_armor"
+    }
+  ],
+  "result": "onetwentyone:copper_nugget"
+}

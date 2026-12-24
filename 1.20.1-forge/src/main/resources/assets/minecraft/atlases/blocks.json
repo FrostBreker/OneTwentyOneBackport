@@ -10,7 +10,8 @@
       ],
       "palette_key": "minecraft:trims/color_palettes/trim_palette",
       "permutations": {
-        "resin": "onetwentyone:trims/color_palettes/resin"
+        "resin": "onetwentyone:trims/color_palettes/resin",
+        "copper_darker": "onetwentyone:trims/color_palettes/copper_darker"
       }
     }
   ]

@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:iron_bars",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:copper_bars",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_copper_bars",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:exposed_copper_bars",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_exposed_copper_bars",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:weathered_copper_bars",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_weathered_copper_bars",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:oxidized_copper_bars",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_oxidized_copper_bars",
+      "required": false
+    }
+  ]
+}

@@ -3,6 +3,7 @@ package fr.frostbreker.onetwentyone;
 import com.mojang.logging.LogUtils;
 import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.frostbackport.api.BackportCapabilities;
+import fr.frostbreker.onetwentyone.copper.CopperAge;
 import fr.frostbreker.onetwentyone.garden.PaleGarden;
 import fr.frostbreker.onetwentyone.ghast.ChaseTheSkies;
 import fr.frostbreker.onetwentyone.init.ModBlockEntities;
@@ -61,6 +62,7 @@ public class OneTwentyOneMod {
         PaleGarden.register(modEventBus);
         SpringToLife.register(modEventBus);
         ChaseTheSkies.register();
+        CopperAge.register();
         LocatorBar.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
@@ -90,6 +92,8 @@ public class OneTwentyOneMod {
         BackportCapabilities.registerFeature(SpringToLife.FEATURE);
         BackportCapabilities.registerFeature(ChaseTheSkies.FEATURE);
         BackportCapabilities.registerFeature(LocatorBar.FEATURE);
+        BackportCapabilities.registerFeature(CopperAge.FEATURE);
+        BackportCapabilities.bindEntity(CopperAge.FEATURE, id("copper_golem"));
         BackportCapabilities.bindEntity(ChaseTheSkies.FEATURE, id("happy_ghast"));
     }
 
@@ -106,6 +110,7 @@ public class OneTwentyOneMod {
             PaleGarden.setup();
             SpringToLife.setup();
             ChaseTheSkies.setup();
+            CopperAge.setup();
             ArmorTrimApi.registerMaterial(id("resin"), ItemTags.create(id("trim_resin")), 0xFC7812);
             ParrotAccessor.getMobSounds().put(ModEntities.BOGGED.get(), ModSounds.PARROT_IMITATE_BOGGED.get());
             ParrotAccessor.getMobSounds().put(ModEntities.BREEZE.get(), ModSounds.PARROT_IMITATE_BREEZE.get());

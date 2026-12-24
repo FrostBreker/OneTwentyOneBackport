@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:warped_shelf",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:crimson_shelf",
+      "required": false
+    }
+  ]
+}

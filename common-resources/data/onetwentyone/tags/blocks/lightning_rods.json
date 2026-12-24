@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:lightning_rod",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:exposed_lightning_rod",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:weathered_lightning_rod",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:oxidized_lightning_rod",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_lightning_rod",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_exposed_lightning_rod",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_weathered_lightning_rod",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_oxidized_lightning_rod",
+      "required": false
+    }
+  ]
+}

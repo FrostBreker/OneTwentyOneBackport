@@ -1,0 +1,41 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:chain",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:copper_chain",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_copper_chain",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:exposed_copper_chain",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_exposed_copper_chain",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:weathered_copper_chain",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_weathered_copper_chain",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:oxidized_copper_chain",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_oxidized_copper_chain",
+      "required": false
+    }
+  ]
+}

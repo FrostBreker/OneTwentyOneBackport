@@ -4,6 +4,10 @@
     {
       "id": "onetwentyone:happy_ghast",
       "required": false
+    },
+    {
+      "id": "onetwentyone:copper_golem",
+      "required": false
     }
   ]
 }

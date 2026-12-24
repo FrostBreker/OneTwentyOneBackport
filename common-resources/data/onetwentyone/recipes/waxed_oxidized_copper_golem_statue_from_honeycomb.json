@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_copper_golem_statue",
+  "ingredients": [
+    {
+      "item": "onetwentyone:oxidized_copper_golem_statue"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:waxed_oxidized_copper_golem_statue"
+  }
+}

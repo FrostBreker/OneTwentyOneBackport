@@ -2,6 +2,7 @@ package fr.frostbreker.onetwentyone.advancement;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import net.minecraft.advancements.Advancement;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 
@@ -16,8 +17,17 @@ public final class Progress {
     }
 
     public static void grant(Player player, String advancement, String criterion) {
+        grant(player, OneTwentyOneMod.id(advancement), criterion);
+    }
+
+    /** The same for an advancement of the game, whose condition does not know the blocks of the mod. */
+    public static void grantVanilla(Player player, String advancement) {
+        grant(player, new ResourceLocation(advancement), advancement.substring(advancement.indexOf('/') + 1));
+    }
+
+    private static void grant(Player player, ResourceLocation advancement, String criterion) {
         if (player instanceof ServerPlayer serverPlayer) {
-            Advancement found = serverPlayer.server.getAdvancements().getAdvancement(OneTwentyOneMod.id(advancement));
+            Advancement found = serverPlayer.server.getAdvancements().getAdvancement(advancement);
             if (found != null) {
                 serverPlayer.getAdvancements().award(found, criterion);
             }

@@ -36,6 +36,9 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> FIREFLY = simple("firefly", false);
     public static final RegistryObject<SimpleParticleType> TINTED_LEAVES = simple("tinted_leaves", false);
 
+    // 1.21.9
+    public static final RegistryObject<SimpleParticleType> COPPER_FIRE_FLAME = simple("copper_fire_flame", false);
+
     // 1.21.4
     public static final RegistryObject<SimpleParticleType> PALE_OAK_LEAVES = simple("pale_oak_leaves", false);
     public static final RegistryObject<ParticleType<BlockParticleOption>> BLOCK_CRUMBLE = block("block_crumble");

@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:copper_golem_statue",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:exposed_copper_golem_statue",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:weathered_copper_golem_statue",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:oxidized_copper_golem_statue",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_copper_golem_statue",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_exposed_copper_golem_statue",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_weathered_copper_golem_statue",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:waxed_oxidized_copper_golem_statue",
+      "required": false
+    }
+  ]
+}

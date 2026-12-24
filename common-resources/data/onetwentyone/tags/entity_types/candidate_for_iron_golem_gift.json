@@ -1,0 +1,7 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:villager",
+    "#onetwentyone:accepts_iron_golem_gift"
+  ]
+}

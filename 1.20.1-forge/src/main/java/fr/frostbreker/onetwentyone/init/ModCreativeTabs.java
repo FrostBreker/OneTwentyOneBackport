@@ -3,6 +3,7 @@ package fr.frostbreker.onetwentyone.init;
 import fr.frostbreker.frostbackport.api.BackportTags;
 import fr.frostbreker.frostbackport.api.CreativeVisibilityHelper;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import fr.frostbreker.onetwentyone.copper.CopperAge;
 import fr.frostbreker.onetwentyone.garden.PaleGarden;
 import fr.frostbreker.onetwentyone.ghast.ChaseTheSkies;
 import fr.frostbreker.onetwentyone.spring.SpringToLife;
@@ -98,6 +99,9 @@ public final class ModCreativeTabs {
                         }
                         for (ItemLike item : ChaseTheSkies.creativeItems()) {
                             CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), ChaseTheSkies.FEATURE);
+                        }
+                        for (ItemLike item : CopperAge.creativeItems()) {
+                            CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), CopperAge.FEATURE);
                         }
                     })
                     .build());

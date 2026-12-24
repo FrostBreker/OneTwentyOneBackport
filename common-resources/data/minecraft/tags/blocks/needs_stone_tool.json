@@ -40,6 +40,14 @@
     "onetwentyone:waxed_oxidized_copper_grate",
     "onetwentyone:waxed_oxidized_chiseled_copper",
     "onetwentyone:waxed_oxidized_copper_door",
-    "onetwentyone:waxed_oxidized_copper_trapdoor"
+    "onetwentyone:waxed_oxidized_copper_trapdoor",
+    {
+      "id": "#onetwentyone:copper_chests",
+      "required": false
+    },
+    {
+      "id": "#onetwentyone:lightning_rods",
+      "required": false
+    }
   ]
 }
