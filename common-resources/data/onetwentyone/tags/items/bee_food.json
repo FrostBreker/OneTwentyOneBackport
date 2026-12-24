@@ -62,6 +62,10 @@
       "required": false
     },
     {
+      "id": "onetwenty:torchflower",
+      "required": false
+    },
+    {
       "id": "minecraft:sunflower",
       "required": false
     },
@@ -82,7 +86,15 @@
       "required": false
     },
     {
+      "id": "onetwenty:pitcher_plant",
+      "required": false
+    },
+    {
       "id": "minecraft:flowering_azalea_leaves",
+      "required": false
+    },
+    {
+      "id": "cavesandcliffs:flowering_azalea_leaves",
       "required": false
     },
     {
@@ -90,7 +102,15 @@
       "required": false
     },
     {
+      "id": "cavesandcliffs:flowering_azalea",
+      "required": false
+    },
+    {
       "id": "minecraft:mangrove_propagule",
+      "required": false
+    },
+    {
+      "id": "wildupdate:mangrove_propagule",
       "required": false
     },
     {
@@ -98,7 +118,15 @@
       "required": false
     },
     {
+      "id": "onetwenty:cherry_leaves",
+      "required": false
+    },
+    {
       "id": "minecraft:pink_petals",
+      "required": false
+    },
+    {
+      "id": "onetwenty:pink_petals",
       "required": false
     },
     {
@@ -111,6 +139,10 @@
     },
     {
       "id": "minecraft:spore_blossom",
+      "required": false
+    },
+    {
+      "id": "cavesandcliffs:spore_blossom",
       "required": false
     },
     {

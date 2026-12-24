@@ -1,5 +1,6 @@
 {
   "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
   "textures": {
     "all": "onetwentyone:block/heavy_core",
     "particle": "onetwentyone:block/heavy_core"

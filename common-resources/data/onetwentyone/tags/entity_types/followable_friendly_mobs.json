@@ -10,6 +10,10 @@
       "id": "minecraft:camel",
       "required": false
     },
+    {
+      "id": "onetwenty:camel",
+      "required": false
+    },
     "minecraft:cat",
     "minecraft:chicken",
     "minecraft:cow",
@@ -36,6 +40,10 @@
     "minecraft:sheep",
     {
       "id": "minecraft:sniffer",
+      "required": false
+    },
+    {
+      "id": "onetwenty:sniffer",
       "required": false
     },
     "minecraft:strider",

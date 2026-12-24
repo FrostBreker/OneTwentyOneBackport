@@ -80,8 +80,7 @@ public final class ModEvents {
                 if (waxed.isPresent()) {
                     if (!level.isClientSide) {
                         replaceCopperBlock(level, pos, state, waxed.get());
-                        level.playSound(null, pos, SoundEvents.HONEYCOMB_WAX_ON, SoundSource.BLOCKS, 1.0F, 1.0F);
-                        level.levelEvent(player, 3003, pos, 0);
+                        level.levelEvent(null, 3003, pos, 0);
                         Progress.grantVanilla(player, "husbandry/wax_on");
                         if (!player.getAbilities().instabuild) {
                             stack.shrink(1);
@@ -98,7 +97,7 @@ public final class ModEvents {
                     if (!level.isClientSide) {
                         replaceCopperBlock(level, pos, state, unwaxed.get());
                         level.playSound(null, pos, SoundEvents.AXE_WAX_OFF, SoundSource.BLOCKS, 1.0F, 1.0F);
-                        level.levelEvent(player, 3004, pos, 0);
+                        level.levelEvent(null, 3004, pos, 0);
                         Progress.grantVanilla(player, "husbandry/wax_off");
                         if (isDimmedBulb) {
                             Progress.grant(player, "adventure/lighten_up");
@@ -115,7 +114,7 @@ public final class ModEvents {
                     if (!level.isClientSide) {
                         replaceCopperBlock(level, pos, state, prevOx.get());
                         level.playSound(null, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS, 1.0F, 1.0F);
-                        level.levelEvent(player, 3005, pos, 0);
+                        level.levelEvent(null, 3005, pos, 0);
                         if (isDimmedBulb) {
                             Progress.grant(player, "adventure/lighten_up");
                         }

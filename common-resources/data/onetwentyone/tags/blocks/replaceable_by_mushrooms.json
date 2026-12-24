@@ -66,6 +66,10 @@
       "required": false
     },
     {
+      "id": "onetwenty:pitcher_plant",
+      "required": false
+    },
+    {
       "id": "minecraft:water",
       "required": false
     },

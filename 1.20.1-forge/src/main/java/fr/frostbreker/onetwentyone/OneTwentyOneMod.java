@@ -22,6 +22,7 @@ import fr.frostbreker.onetwentyone.init.ModStructures;
 import fr.frostbreker.onetwentyone.item.BrushDispenseBehavior;
 import fr.frostbreker.onetwentyone.item.WindChargeItem;
 import fr.frostbreker.onetwentyone.locator.LocatorBar;
+import fr.frostbreker.onetwentyone.loot.KnownItemEntry;
 import fr.frostbreker.onetwentyone.mixin.ItemAccessor;
 import fr.frostbreker.onetwentyone.mixin.ParrotAccessor;
 import fr.frostbreker.onetwentyone.mounts.MountsOfMayhem;
@@ -71,6 +72,7 @@ public class OneTwentyOneMod {
         LocatorBar.register(modEventBus);
         Bundles.register(modEventBus);
         WorldRules.register();
+        KnownItemEntry.register(modEventBus);
         WaterLife.register();
 
         modEventBus.addListener(this::commonSetup);

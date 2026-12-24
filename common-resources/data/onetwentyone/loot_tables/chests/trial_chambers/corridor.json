@@ -92,8 +92,7 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:bamboo_hanging_sign",
+          "type": "onetwentyone:first_known_item",
           "weight": 2,
           "functions": [
             {
@@ -104,11 +103,15 @@
               },
               "function": "minecraft:set_count"
             }
+          ],
+          "names": [
+            "minecraft:bamboo_hanging_sign",
+            "onetwenty:bamboo_hanging_sign",
+            "minecraft:oak_sign"
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:bamboo_planks",
+          "type": "onetwentyone:first_known_item",
           "weight": 2,
           "functions": [
             {
@@ -119,6 +122,11 @@
               },
               "function": "minecraft:set_count"
             }
+          ],
+          "names": [
+            "minecraft:bamboo_planks",
+            "onetwenty:bamboo_planks",
+            "minecraft:jungle_planks"
           ]
         },
         {

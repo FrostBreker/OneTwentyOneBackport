@@ -126,7 +126,18 @@ public class HappyGhast extends Animal implements LeashHolder {
         if (!this.isBaby()) {
             return super.createNavigation(level);
         }
-        FlyingPathNavigation navigation = new FlyingPathNavigation(this, level);
+        FlyingPathNavigation navigation = new FlyingPathNavigation(this, level) {
+            /** The game measures from the corner of a mob of this width, and would never leave the exact middle of a block. */
+            @Override
+            protected void followThePath() {
+                if (this.mob.position().distanceToSqr(this.path.getNextEntityPos(this.mob)) < 0.01D) {
+                    this.path.advance();
+                }
+                if (!this.path.isDone()) {
+                    super.followThePath();
+                }
+            }
+        };
         navigation.setCanOpenDoors(false);
         navigation.setCanFloat(true);
         return navigation;

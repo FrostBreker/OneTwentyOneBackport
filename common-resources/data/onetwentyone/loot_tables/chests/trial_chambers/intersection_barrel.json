@@ -127,8 +127,7 @@
           ]
         },
         {
-          "type": "minecraft:item",
-          "name": "minecraft:bamboo_planks",
+          "type": "onetwentyone:first_known_item",
           "weight": 10,
           "functions": [
             {
@@ -139,6 +138,11 @@
               },
               "function": "minecraft:set_count"
             }
+          ],
+          "names": [
+            "minecraft:bamboo_planks",
+            "onetwenty:bamboo_planks",
+            "minecraft:jungle_planks"
           ]
         },
         {

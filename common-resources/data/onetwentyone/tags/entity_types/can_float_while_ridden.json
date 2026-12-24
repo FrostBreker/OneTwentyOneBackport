@@ -5,7 +5,14 @@
     "minecraft:zombie_horse",
     "minecraft:mule",
     "minecraft:donkey",
-    "minecraft:camel",
+    {
+      "id": "minecraft:camel",
+      "required": false
+    },
+    {
+      "id": "onetwenty:camel",
+      "required": false
+    },
     {
       "id": "onetwentyone:camel_husk",
       "required": false
