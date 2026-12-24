@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwentyone.block;
 
+import fr.frostbreker.onetwentyone.util.Later;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.IWaterLoggable;
@@ -18,6 +19,9 @@ import net.minecraft.world.IWorld;
 
 import javax.annotation.Nullable;
 
+/**
+ * Minecraft 1.21 Heavy Core: 8x8x8 waterloggable block obtained from Ominous Vaults, used to craft the Mace.
+ */
 public class HeavyCoreBlock extends Block implements IWaterLoggable {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     private static final VoxelShape SHAPE = Block.box(4.0, 0.0, 4.0, 12.0, 8.0, 12.0);
@@ -42,7 +46,7 @@ public class HeavyCoreBlock extends Block implements IWaterLoggable {
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, IWorld level, BlockPos pos, BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED)) {
-            level.getLiquidTicks().scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            Later.scheduleTick(level, pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }

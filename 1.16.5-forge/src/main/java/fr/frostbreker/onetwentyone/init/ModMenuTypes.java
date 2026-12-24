@@ -16,7 +16,8 @@ public final class ModMenuTypes {
     public static final RegistryObject<ContainerType<CrafterMenu>> CRAFTER =
             MENUS.register("crafter", () -> IForgeContainerType.create(CrafterMenu::new));
 
-    private ModMenuTypes() {}
+    private ModMenuTypes() {
+    }
 
     public static void register(IEventBus eventBus) {
         MENUS.register(eventBus);

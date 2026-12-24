@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cavesandcliffs:exposed_copper"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cavesandcliffs:exposed_copper"
+  },
+  "result": "onetwentyone:exposed_copper_grate",
+  "count": 4
+}

@@ -3,12 +3,13 @@ package fr.frostbreker.onetwentyone.block;
 import com.google.common.collect.BiMap;
 import com.google.common.collect.HashBiMap;
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockState;
-import net.minecraft.state.Property;
 
 import java.util.Optional;
 import java.util.function.Supplier;
 
+/**
+ * Tracks oxidation progression and waxing mappings for all 1.21 Copper blocks.
+ */
 public final class CopperWeatheringHelper {
     private static final BiMap<Block, Block> NEXT_OXIDATION = HashBiMap.create();
     private static final BiMap<Block, Block> WAXABLES = HashBiMap.create();
@@ -46,14 +47,8 @@ public final class CopperWeatheringHelper {
         return Optional.ofNullable(WAXABLES.inverse().get(block));
     }
 
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    public static BlockState copyProperties(BlockState from, Block to) {
-        BlockState state = to.defaultBlockState();
-        for (Property prop : from.getProperties()) {
-            if (state.hasProperty(prop)) {
-                state = state.setValue(prop, from.getValue(prop));
-            }
-        }
-        return state;
+    /** True for the exposed, weathered and oxidized blocks, waxed or not. */
+    public static boolean isOxidized(Block block) {
+        return getPreviousOxidation(getUnwaxed(block).orElse(block)).isPresent();
     }
 }

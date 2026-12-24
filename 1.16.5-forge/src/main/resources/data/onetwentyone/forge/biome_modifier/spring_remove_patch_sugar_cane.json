@@ -1,0 +1,10 @@
+{
+  "type": "forge:remove_features",
+  "biomes": [
+    "minecraft:dripstone_caves",
+    "minecraft:grove",
+    "minecraft:snowy_slopes"
+  ],
+  "features": "minecraft:patch_sugar_cane",
+  "steps": "vegetal_decoration"
+}

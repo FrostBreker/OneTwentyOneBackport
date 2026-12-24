@@ -1,0 +1,25 @@
+{
+  "type": "onetwentyone:replace_features",
+  "enabled_by": "onetwentyone:spring_to_life",
+  "features": {
+    "minecraft:birch_tall": "onetwentyone:birch_tall",
+    "minecraft:dark_forest_vegetation": "onetwentyone:dark_forest_vegetation",
+    "minecraft:patch_cactus_decorated": "onetwentyone:patch_cactus_decorated",
+    "minecraft:patch_cactus_desert": "onetwentyone:patch_cactus_desert",
+    "minecraft:trees_badlands": "onetwentyone:trees_badlands",
+    "minecraft:trees_birch": "onetwentyone:trees_birch",
+    "minecraft:trees_flower_forest": "onetwentyone:trees_flower_forest",
+    "minecraft:trees_jungle": "onetwentyone:trees_jungle",
+    "minecraft:trees_old_growth_pine_taiga": "onetwentyone:trees_old_growth_pine_taiga",
+    "minecraft:trees_old_growth_spruce_taiga": "onetwentyone:trees_old_growth_spruce_taiga",
+    "minecraft:trees_plains": "onetwentyone:trees_plains",
+    "minecraft:trees_savanna": "onetwentyone:trees_savanna",
+    "minecraft:trees_snowy": "onetwentyone:trees_snowy",
+    "minecraft:trees_sparse_jungle": "onetwentyone:trees_sparse_jungle",
+    "minecraft:trees_taiga": "onetwentyone:trees_taiga",
+    "minecraft:trees_windswept_forest": "onetwentyone:trees_windswept_forest",
+    "minecraft:trees_windswept_hills": "onetwentyone:trees_windswept_hills",
+    "minecraft:trees_windswept_savanna": "onetwentyone:trees_windswept_savanna",
+    "minecraft:trees_birch_and_oak": "onetwentyone:trees_birch_and_oak_leaf_litter"
+  }
+}

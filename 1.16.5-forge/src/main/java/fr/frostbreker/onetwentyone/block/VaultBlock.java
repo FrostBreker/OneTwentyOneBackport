@@ -1,13 +1,16 @@
 package fr.frostbreker.onetwentyone.block;
 
+import fr.frostbreker.onetwentyone.advancement.Progress;
 import fr.frostbreker.onetwentyone.block.entity.VaultBlockEntity;
-import fr.frostbreker.onetwentyone.init.ModSounds;
+import fr.frostbreker.onetwentyone.init.ModItems;
+import fr.frostbreker.onetwentyone.util.Later;
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockRenderType;
 import net.minecraft.block.BlockState;
+import net.minecraft.block.ContainerBlock;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.BlockItemUseContext;
 import net.minecraft.item.ItemStack;
-import net.minecraft.particles.ParticleTypes;
 import net.minecraft.state.BooleanProperty;
 import net.minecraft.state.DirectionProperty;
 import net.minecraft.state.EnumProperty;
@@ -19,7 +22,6 @@ import net.minecraft.util.Direction;
 import net.minecraft.util.Hand;
 import net.minecraft.util.Mirror;
 import net.minecraft.util.Rotation;
-import net.minecraft.util.SoundCategory;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.BlockRayTraceResult;
 import net.minecraft.world.IBlockReader;
@@ -27,22 +29,16 @@ import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 
 import javax.annotation.Nullable;
-import java.util.Random;
 
-/**
- * Minecraft 1.21 Vault: per-player reward block unlocked once per player with a Trial Key (or Ominous Trial Key).
- */
-public class VaultBlock extends Block {
+/** The vault: it gives its treasure once to each player who has the right key. */
+public class VaultBlock extends ContainerBlock {
     public static final DirectionProperty FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final BooleanProperty OMINOUS = BooleanProperty.create("ominous");
     public static final EnumProperty<VaultState> STATE = EnumProperty.create("vault_state", VaultState.class);
 
     public VaultBlock(Properties properties) {
         super(properties);
-        this.registerDefaultState(this.defaultBlockState()
-                .setValue(FACING, Direction.NORTH)
-                .setValue(STATE, VaultState.INACTIVE)
-                .setValue(OMINOUS, false));
+        this.registerDefaultState(this.defaultBlockState().setValue(FACING, Direction.NORTH).setValue(STATE, VaultState.INACTIVE).setValue(OMINOUS, false));
     }
 
     public static int lightLevel(BlockState state) {
@@ -50,14 +46,8 @@ public class VaultBlock extends Block {
     }
 
     @Override
-    public boolean hasTileEntity(BlockState state) {
-        return true;
-    }
-
-    @Nullable
-    @Override
-    public TileEntity createTileEntity(BlockState state, IBlockReader world) {
-        return new VaultBlockEntity();
+    public BlockRenderType getRenderShape(BlockState state) {
+        return BlockRenderType.MODEL;
     }
 
     @Nullable
@@ -72,34 +62,22 @@ public class VaultBlock extends Block {
         if (stack.isEmpty() || state.getValue(STATE) != VaultState.ACTIVE) {
             return ActionResultType.PASS;
         }
-        if (level instanceof ServerWorld) {
-            TileEntity te = level.getBlockEntity(pos);
-            if (te instanceof VaultBlockEntity) {
-                ((VaultBlockEntity) te).tryInsertKey((ServerWorld) level, state, player, stack);
+        if (level instanceof ServerWorld server) {
+            if (!(level.getBlockEntity(pos) instanceof VaultBlockEntity vault)) {
+                return ActionResultType.PASS;
             }
+            boolean isOminous = state.getValue(OMINOUS);
+            if (Later.is(stack, isOminous ? ModItems.OMINOUS_TRIAL_KEY.get() : ModItems.TRIAL_KEY.get())) {
+                Progress.grant(player, isOminous ? "adventure/revaulting" : "adventure/under_lock_and_key");
+            }
+            vault.tryInsertKey(server, state, player, stack);
         }
         return ActionResultType.sidedSuccess(level.isClientSide);
     }
 
     @Override
-    public void animateTick(BlockState state, World level, BlockPos pos, Random random) {
-        if (state.getValue(STATE) == VaultState.INACTIVE) {
-            return;
-        }
-        boolean ominous = state.getValue(OMINOUS);
-        if (random.nextInt(5) == 0) {
-            for (int i = 0; i < 2; i++) {
-                double x = pos.getX() + 0.5D + (random.nextDouble() - 0.5D) * 0.6D;
-                double y = pos.getY() + 0.3D + random.nextDouble() * 0.4D;
-                double z = pos.getZ() + 0.5D + (random.nextDouble() - 0.5D) * 0.6D;
-                level.addParticle(ominous ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, x, y, z, 0.0D, 0.0D, 0.0D);
-                level.addParticle(ParticleTypes.SMOKE, x, y, z, 0.0D, 0.0D, 0.0D);
-            }
-        }
-        if (state.getValue(STATE) == VaultState.ACTIVE && random.nextInt(100) == 0) {
-            level.playLocalSound(pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, ModSounds.VAULT_AMBIENT.get(),
-                    SoundCategory.BLOCKS, 1.0F, random.nextFloat() * 0.25F + 0.75F, false);
-        }
+    public TileEntity newBlockEntity(IBlockReader level) {
+        return new VaultBlockEntity();
     }
 
     @Override

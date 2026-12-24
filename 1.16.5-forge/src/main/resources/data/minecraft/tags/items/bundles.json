@@ -1,0 +1,25 @@
+{
+  "values": [
+    "onetwentyone:bundle",
+    "onetwentyone:white_bundle",
+    "onetwentyone:light_gray_bundle",
+    "onetwentyone:gray_bundle",
+    "onetwentyone:black_bundle",
+    "onetwentyone:brown_bundle",
+    "onetwentyone:red_bundle",
+    "onetwentyone:orange_bundle",
+    "onetwentyone:yellow_bundle",
+    "onetwentyone:lime_bundle",
+    "onetwentyone:green_bundle",
+    "onetwentyone:cyan_bundle",
+    "onetwentyone:light_blue_bundle",
+    "onetwentyone:blue_bundle",
+    "onetwentyone:purple_bundle",
+    "onetwentyone:magenta_bundle",
+    "onetwentyone:pink_bundle",
+    {
+      "id": "cavesandcliffs:bundle",
+      "required": false
+    }
+  ]
+}

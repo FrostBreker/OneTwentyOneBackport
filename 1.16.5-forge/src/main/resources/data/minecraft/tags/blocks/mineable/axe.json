@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:creaking_heart",
+      "required": false
+    },
+    "#onetwentyone:wooden_shelves"
+  ]
+}

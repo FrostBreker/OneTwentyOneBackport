@@ -1,0 +1,17 @@
+{
+  "name": "onetwentyone:trial_chambers/reward/ominous_vault",
+  "elements": [
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/reward/ominous_vault",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

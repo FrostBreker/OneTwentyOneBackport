@@ -1,0 +1,13 @@
+{
+  "type": "onetwentyone:insert_feature",
+  "enabled_by": "onetwentyone:spring_to_life",
+  "biomes": [
+    "minecraft:meadow"
+  ],
+  "feature": "onetwentyone:patch_grass_meadow",
+  "before": [
+    "minecraft:flower_meadow",
+    "minecraft:trees_meadow",
+    "onetwentyone:wildflowers_meadow"
+  ]
+}

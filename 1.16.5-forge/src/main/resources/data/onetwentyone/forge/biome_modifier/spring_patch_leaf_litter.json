@@ -1,0 +1,13 @@
+{
+  "type": "onetwentyone:insert_feature",
+  "enabled_by": "onetwentyone:spring_to_life",
+  "biomes": [
+    "minecraft:dark_forest"
+  ],
+  "feature": "onetwentyone:patch_leaf_litter",
+  "before": [
+    "minecraft:patch_pumpkin",
+    "minecraft:patch_sugar_cane",
+    "onetwentyone:patch_firefly_bush_near_water"
+  ]
+}

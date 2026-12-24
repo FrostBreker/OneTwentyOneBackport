@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cavesandcliffs:waxed_copper_block"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cavesandcliffs:waxed_copper_block"
+  },
+  "result": "onetwentyone:waxed_copper_grate",
+  "count": 4
+}

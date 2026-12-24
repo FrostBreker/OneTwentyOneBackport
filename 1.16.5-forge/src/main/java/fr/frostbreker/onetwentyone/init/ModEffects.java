@@ -1,8 +1,6 @@
 package fr.frostbreker.onetwentyone.init;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
-import fr.frostbreker.onetwentyone.effect.TrialOmenEffect;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
 import net.minecraft.item.crafting.Ingredient;
@@ -24,7 +22,8 @@ public final class ModEffects {
     public static final DeferredRegister<Potion> POTIONS =
             DeferredRegister.create(ForgeRegistries.POTION_TYPES, OneTwentyOneMod.MOD_ID);
 
-    public static final RegistryObject<Effect> TRIAL_OMEN = EFFECTS.register("trial_omen", TrialOmenEffect::new);
+    public static final RegistryObject<Effect> TRIAL_OMEN = EFFECTS.register("trial_omen", () -> new SimpleEffect(EffectType.NEUTRAL, 0x16A6A6));
+    public static final RegistryObject<Effect> RAID_OMEN = EFFECTS.register("raid_omen", () -> new SimpleEffect(EffectType.NEUTRAL, 0xDE4058));
     public static final RegistryObject<Effect> WIND_CHARGED = EFFECTS.register("wind_charged", () -> new SimpleEffect(EffectType.HARMFUL, 0xBDC9FF));
     public static final RegistryObject<Effect> WEAVING = EFFECTS.register("weaving", () -> new SimpleEffect(EffectType.HARMFUL, 0x78695A));
     public static final RegistryObject<Effect> OOZING = EFFECTS.register("oozing", () -> new SimpleEffect(EffectType.HARMFUL, 0x99FFA3));
@@ -53,7 +52,7 @@ public final class ModEffects {
         addPotionBrew(Items.STONE, INFESTED_POTION.get());
     }
 
-    private static void addPotionBrew(Item reagent, Potion out) {
+    private static void addPotionBrew(net.minecraft.item.Item reagent, Potion out) {
         ItemStack awkward = PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.AWKWARD);
         ItemStack result = PotionUtils.setPotion(new ItemStack(Items.POTION), out);
         BrewingRecipeRegistry.addRecipe(Ingredient.of(awkward), Ingredient.of(reagent), result);

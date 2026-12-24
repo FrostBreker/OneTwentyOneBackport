@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cavesandcliffs:oxidized_cut_copper"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "cavesandcliffs:oxidized_cut_copper"
+  },
+  "result": "onetwentyone:oxidized_chiseled_copper",
+  "count": 1
+}

@@ -12,11 +12,17 @@ public final class ModEnchantments {
     public static final DeferredRegister<Enchantment> ENCHANTMENTS =
             DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, OneTwentyOneMod.MOD_ID);
 
-    public static final RegistryObject<Enchantment> DENSITY = ENCHANTMENTS.register("density", () -> new MaceEnchantment(Enchantment.Rarity.COMMON, 5, false));
-    public static final RegistryObject<Enchantment> BREACH = ENCHANTMENTS.register("breach", () -> new MaceEnchantment(Enchantment.Rarity.RARE, 4, false));
-    public static final RegistryObject<Enchantment> WIND_BURST = ENCHANTMENTS.register("wind_burst", () -> new MaceEnchantment(Enchantment.Rarity.VERY_RARE, 3, true));
+    public static final RegistryObject<Enchantment> DENSITY = ENCHANTMENTS.register("density",
+            () -> new MaceEnchantment(Enchantment.Rarity.UNCOMMON, 5, 5, 8, false));
 
-    private ModEnchantments() {}
+    public static final RegistryObject<Enchantment> BREACH = ENCHANTMENTS.register("breach",
+            () -> new MaceEnchantment(Enchantment.Rarity.RARE, 4, 15, 9, false));
+
+    public static final RegistryObject<Enchantment> WIND_BURST = ENCHANTMENTS.register("wind_burst",
+            () -> new MaceEnchantment(Enchantment.Rarity.RARE, 3, 15, 9, true));
+
+    private ModEnchantments() {
+    }
 
     public static void register(IEventBus eventBus) {
         ENCHANTMENTS.register(eventBus);

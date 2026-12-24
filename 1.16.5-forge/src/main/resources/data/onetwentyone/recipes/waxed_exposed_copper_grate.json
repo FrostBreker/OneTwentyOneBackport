@@ -1,0 +1,27 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cavesandcliffs:waxed_exposed_copper"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " C ",
+    "C C",
+    " C "
+  ],
+  "key": {
+    "C": {
+      "item": "cavesandcliffs:waxed_exposed_copper"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:waxed_exposed_copper_grate",
+    "count": 4
+  }
+}

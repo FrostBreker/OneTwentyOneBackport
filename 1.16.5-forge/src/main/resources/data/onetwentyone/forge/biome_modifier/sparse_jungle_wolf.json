@@ -1,0 +1,8 @@
+{
+  "type": "onetwentyone:set_spawn",
+  "biomes": "minecraft:sparse_jungle",
+  "entity": "minecraft:wolf",
+  "weight": 8,
+  "min": 2,
+  "max": 4
+}

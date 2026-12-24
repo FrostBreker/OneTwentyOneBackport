@@ -1,0 +1,30 @@
+{
+  "values": [
+    "minecraft:stone",
+    "minecraft:granite",
+    "minecraft:diorite",
+    "minecraft:andesite",
+    "minecraft:dirt",
+    "minecraft:grass_block",
+    "minecraft:podzol",
+    "minecraft:coarse_dirt",
+    "minecraft:mycelium",
+    "onetwentyone:pale_moss_block",
+    {
+      "id": "cavesandcliffs:tuff",
+      "required": false
+    },
+    {
+      "id": "cavesandcliffs:deepslate",
+      "required": false
+    },
+    {
+      "id": "cavesandcliffs:moss_block",
+      "required": false
+    },
+    {
+      "id": "cavesandcliffs:rooted_dirt",
+      "required": false
+    }
+  ]
+}

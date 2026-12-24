@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "#onetwentyone:foot_armor",
+    "#onetwentyone:head_armor",
+    "#onetwentyone:leg_armor",
+    "#onetwentyone:chest_armor"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cavesandcliffs:copper_ingot"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "cavesandcliffs:copper_ingot"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:copper_nugget",
+    "count": 9
+  }
+}

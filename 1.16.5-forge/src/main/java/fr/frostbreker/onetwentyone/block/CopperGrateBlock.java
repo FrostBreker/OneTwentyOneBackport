@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwentyone.block;
 
+import fr.frostbreker.onetwentyone.util.Later;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.IWaterLoggable;
@@ -11,48 +12,36 @@ import net.minecraft.state.StateContainer;
 import net.minecraft.state.properties.BlockStateProperties;
 import net.minecraft.util.Direction;
 import net.minecraft.util.math.BlockPos;
+import net.minecraft.util.math.shapes.ISelectionContext;
+import net.minecraft.util.math.shapes.VoxelShape;
+import net.minecraft.util.math.shapes.VoxelShapes;
 import net.minecraft.world.IBlockReader;
 import net.minecraft.world.IWorld;
-import net.minecraft.world.server.ServerWorld;
 
 import javax.annotation.Nullable;
-import java.util.Optional;
-import java.util.Random;
 
+/**
+ * Minecraft 1.21 Copper Grate: waterloggable transparent block.
+ */
 public class CopperGrateBlock extends Block implements IWaterLoggable {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
-    private final boolean canOxidize;
 
-    public CopperGrateBlock(Properties properties, boolean canOxidize) {
+    public CopperGrateBlock(Properties properties) {
         super(properties);
-        this.canOxidize = canOxidize;
         this.registerDefaultState(this.defaultBlockState().setValue(WATERLOGGED, false));
-    }
-
-    @Override
-    public boolean isRandomlyTicking(BlockState state) {
-        return canOxidize && CopperWeatheringHelper.getNextOxidation(state.getBlock()).isPresent();
-    }
-
-    @Override
-    public void randomTick(BlockState state, ServerWorld level, BlockPos pos, Random random) {
-        if (canOxidize && random.nextFloat() < 0.05688889F) {
-            Optional<Block> next = CopperWeatheringHelper.getNextOxidation(state.getBlock());
-            next.ifPresent(b -> level.setBlock(pos, CopperWeatheringHelper.copyProperties(state, b), 3));
-        }
     }
 
     @Nullable
     @Override
     public BlockState getStateForPlacement(BlockItemUseContext context) {
-        FluidState fluid = context.getLevel().getFluidState(context.getClickedPos());
-        return this.defaultBlockState().setValue(WATERLOGGED, fluid.getType() == Fluids.WATER);
+        FluidState fluidState = context.getLevel().getFluidState(context.getClickedPos());
+        return this.defaultBlockState().setValue(WATERLOGGED, fluidState.getType() == Fluids.WATER);
     }
 
     @Override
     public BlockState updateShape(BlockState state, Direction direction, BlockState neighborState, IWorld level, BlockPos pos, BlockPos neighborPos) {
         if (state.getValue(WATERLOGGED)) {
-            level.getLiquidTicks().scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            Later.scheduleTick(level, pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
         return super.updateShape(state, direction, neighborState, level, pos, neighborPos);
     }
@@ -63,7 +52,22 @@ public class CopperGrateBlock extends Block implements IWaterLoggable {
     }
 
     @Override
-    public boolean propagatesSkylightDown(BlockState state, IBlockReader reader, BlockPos pos) {
+    public boolean skipRendering(BlockState state, BlockState adjacentState, Direction side) {
+        return adjacentState.getBlock() instanceof CopperGrateBlock || super.skipRendering(state, adjacentState, side);
+    }
+
+    @Override
+    public VoxelShape getVisualShape(BlockState state, IBlockReader level, BlockPos pos, ISelectionContext context) {
+        return VoxelShapes.empty();
+    }
+
+    @Override
+    public float getShadeBrightness(BlockState state, IBlockReader level, BlockPos pos) {
+        return 1.0F;
+    }
+
+    @Override
+    public boolean propagatesSkylightDown(BlockState state, IBlockReader level, BlockPos pos) {
         return true;
     }
 

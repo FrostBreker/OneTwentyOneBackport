@@ -11,44 +11,29 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraft.world.server.ServerWorld;
 
-import java.util.Optional;
-import java.util.Random;
-
+/**
+ * Minecraft 1.21 Copper Bulb: toggles LIT on rising redstone pulse, emits comparator signal 15 when lit.
+ */
 public class CopperBulbBlock extends Block {
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     public static final BooleanProperty LIT = BlockStateProperties.LIT;
-    private final boolean canOxidize;
 
-    public CopperBulbBlock(Properties properties, boolean canOxidize) {
+    public CopperBulbBlock(Properties properties) {
         super(properties);
-        this.canOxidize = canOxidize;
         this.registerDefaultState(this.defaultBlockState().setValue(LIT, false).setValue(POWERED, false));
     }
 
     @Override
-    public boolean isRandomlyTicking(BlockState state) {
-        return canOxidize && CopperWeatheringHelper.getNextOxidation(state.getBlock()).isPresent();
-    }
-
-    @Override
-    public void randomTick(BlockState state, ServerWorld level, BlockPos pos, Random random) {
-        if (canOxidize && random.nextFloat() < 0.05688889F) {
-            Optional<Block> next = CopperWeatheringHelper.getNextOxidation(state.getBlock());
-            next.ifPresent(b -> level.setBlock(pos, CopperWeatheringHelper.copyProperties(state, b), 3));
-        }
-    }
-
-    @Override
     public void onPlace(BlockState state, World level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
-        if (oldState.getBlock() != state.getBlock() && level instanceof ServerWorld) {
-            this.checkAndFlip(state, (ServerWorld) level, pos);
+        if (oldState.getBlock() != state.getBlock() && level instanceof ServerWorld serverLevel) {
+            this.checkAndFlip(state, serverLevel, pos);
         }
     }
 
     @Override
     public void neighborChanged(BlockState state, World level, BlockPos pos, Block neighborBlock, BlockPos neighborPos, boolean movedByPiston) {
-        if (level instanceof ServerWorld) {
-            this.checkAndFlip(state, (ServerWorld) level, pos);
+        if (level instanceof ServerWorld serverLevel) {
+            this.checkAndFlip(state, serverLevel, pos);
         }
     }
 
@@ -58,8 +43,7 @@ public class CopperBulbBlock extends Block {
             BlockState updated = state;
             if (!state.getValue(POWERED)) {
                 updated = state.cycle(LIT);
-                level.playSound(null, pos, ModSounds.COPPER_BULB_TOGGLE.get(),
-                        SoundCategory.BLOCKS, 1.0F, updated.getValue(LIT) ? 1.1F : 0.85F);
+                level.playSound(null, pos, updated.getValue(LIT) ? ModSounds.COPPER_BULB_TURN_ON.get() : ModSounds.COPPER_BULB_TURN_OFF.get(), SoundCategory.BLOCKS, 1.0F, 1.0F);
             }
             level.setBlock(pos, updated.setValue(POWERED, hasSignal), 3);
         }
@@ -77,6 +61,6 @@ public class CopperBulbBlock extends Block {
 
     @Override
     public int getAnalogOutputSignal(BlockState state, World level, BlockPos pos) {
-        return state.getValue(LIT) ? 15 : 0;
+        return level.getBlockState(pos).getValue(LIT) ? 15 : 0;
     }
 }

@@ -1,9 +1,22 @@
+buildscript {
+    repositories {
+        mavenLocal()
+        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+    }
+}
+
 plugins {
     id 'eclipse'
     id 'idea'
     id 'maven-publish'
     id 'net.minecraftforge.gradle' version '[6.0,6.2)'
 }
+
+apply plugin: 'org.spongepowered.mixin'
 
 version = "${mod_version}-${minecraft_version}"
 group = mod_group_id
@@ -16,6 +29,7 @@ java.toolchain.languageVersion = JavaLanguageVersion.of(Integer.parseInt(java_ve
 
 minecraft {
     mappings channel: mapping_channel, version: mapping_version
+    accessTransformer = file('src/main/resources/META-INF/accesstransformer.cfg')
     copyIdeResources = true
 
     runs {
@@ -32,9 +46,8 @@ minecraft {
     }
 }
 
-sourceSets.main.resources {
-    srcDir '../common-resources'
-}
+// The files of this module take the place of the common ones: see duplicatesStrategy below.
+sourceSets.main.resources.srcDirs = ['../common-resources', 'src/main/resources']
 
 repositories {
     mavenLocal()
@@ -44,6 +57,15 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf("fr.frostbreker.frostbackport:frostbackport-${minecraft_version}-forge:${frostbackport_version}-${minecraft_version}")
+    annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+    // Java 17 syntax compiled to Java 8 class files.
+    annotationProcessor 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
+    compileOnly 'com.github.bsideup.jabel:jabel-javac-plugin:1.0.0'
+}
+
+mixin {
+    add sourceSets.main, "onetwentyone.refmap.json"
+    config "onetwentyone.mixins.json"
 }
 
 tasks.named('processResources', ProcessResources).configure {
@@ -65,21 +87,13 @@ tasks.named('processResources', ProcessResources).configure {
     inputs.properties replaceProperties
     duplicatesStrategy = DuplicatesStrategy.INCLUDE
 
-    // Exclude 1.17+ / 1.19+ only datapack formats & recipes referencing vanilla 1.17+ copper/cut_copper items directly
-    exclude 'data/onetwentyone/worldgen/structure/**'
-    exclude 'data/onetwentyone/worldgen/structure_set/**'
-    exclude 'data/onetwentyone/forge/biome_modifier/**'
+    // Formats of later versions of the game
     exclude 'data/onetwentyone/trim_pattern/**'
     exclude 'assets/minecraft/atlases/**'
-    exclude 'data/onetwentyone/recipes/*_from_stonecutting.json'
-    exclude 'data/onetwentyone/recipes/*_from_cut_stonecutting.json'
-    exclude 'data/onetwentyone/recipes/exposed_*.json'
-    exclude 'data/onetwentyone/recipes/weathered_*.json'
-    exclude 'data/onetwentyone/recipes/oxidized_*.json'
-    exclude 'data/onetwentyone/recipes/waxed_exposed_*.json'
-    exclude 'data/onetwentyone/recipes/waxed_weathered_*.json'
-    exclude 'data/onetwentyone/recipes/waxed_oxidized_*.json'
-    exclude 'data/onetwentyone/recipes/chiseled_copper.json'
+    exclude 'data/onetwentyone/worldgen/structure/**'
+    exclude 'data/onetwentyone/worldgen/structure_set/**'
+    exclude 'data/minecraft/tags/banner_pattern/**'
+    exclude 'data/minecraft/tags/painting_variant/**'
 
     filesMatching(['META-INF/mods.toml', 'pack.mcmeta']) {
         expand replaceProperties + [project: project]
@@ -95,7 +109,8 @@ tasks.named('jar', Jar).configure {
                 'Implementation-Title'    : project.name,
                 'Implementation-Version'  : project.jar.archiveVersion,
                 'Implementation-Vendor'   : mod_authors,
-                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ")
+                'Implementation-Timestamp': new Date().format("yyyy-MM-dd'T'HH:mm:ssZ"),
+                'MixinConfigs'            : 'onetwentyone.mixins.json'
         ])
     }
     finalizedBy 'reobfJar'
@@ -103,4 +118,9 @@ tasks.named('jar', Jar).configure {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    if (name == 'compileJava') {
+        javaCompiler = javaToolchains.compilerFor { languageVersion = JavaLanguageVersion.of(17) }
+        sourceCompatibility = '17'
+        options.release = 8
+    }
 }

@@ -1,0 +1,26 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    },
+    {
+      "type": "forge:item_exists",
+      "item": "cavesandcliffs:lightning_rod"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "waxed_lightning_rod",
+  "ingredients": [
+    {
+      "item": "cavesandcliffs:lightning_rod"
+    },
+    {
+      "item": "minecraft:honeycomb"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:waxed_lightning_rod"
+  }
+}

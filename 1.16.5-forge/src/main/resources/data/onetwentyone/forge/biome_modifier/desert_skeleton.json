@@ -1,0 +1,10 @@
+{
+  "type": "onetwentyone:set_spawn",
+  "biomes": [
+    "minecraft:desert"
+  ],
+  "entity": "minecraft:skeleton",
+  "weight": 50,
+  "min": 4,
+  "max": 4
+}

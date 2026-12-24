@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:desert",
+    "minecraft:warm_ocean",
+    "#minecraft:is_jungle",
+    "#minecraft:is_savanna",
+    "#minecraft:is_nether",
+    "#minecraft:is_badlands",
+    {
+      "id": "wildupdate:mangrove_swamp",
+      "required": false
+    },
+    "minecraft:deep_lukewarm_ocean",
+    "minecraft:lukewarm_ocean"
+  ]
+}
