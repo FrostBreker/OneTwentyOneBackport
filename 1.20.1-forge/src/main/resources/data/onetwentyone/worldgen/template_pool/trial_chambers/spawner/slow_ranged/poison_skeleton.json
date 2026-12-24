@@ -1,0 +1,15 @@
+{
+  "name": "onetwentyone:trial_chambers/spawner/slow_ranged/poison_skeleton",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/spawner/slow_ranged/poison_skeleton",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ]
+}

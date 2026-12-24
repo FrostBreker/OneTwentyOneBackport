@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.adventure.crafters_crafting_crafters.description"
+    },
+    "icon": {
+      "item": "onetwentyone:crafter"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.adventure.crafters_crafting_crafters.title"
+    }
+  },
+  "criteria": {
+    "crafter_crafted_crafter": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "name": "onetwentyone:trial_chambers/atrium",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/atrium/bogged_relief",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/atrium/breeze_relief",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/atrium/spiral_relief",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/atrium/spider_relief",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/atrium/grand_staircase_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/atrium/grand_staircase_2",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/atrium/grand_staircase_3",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ]
+}

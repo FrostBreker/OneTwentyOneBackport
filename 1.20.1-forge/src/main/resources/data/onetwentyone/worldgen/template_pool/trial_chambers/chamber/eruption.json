@@ -1,0 +1,96 @@
+{
+  "name": "onetwentyone:trial_chambers/chamber/eruption",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/center_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/breeze_slice_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/slice_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/slice_2",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/slice_3",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/quadrant_1",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/quadrant_2",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/quadrant_3",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/quadrant_4",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption/quadrant_5",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ]
+}

@@ -1,64 +1,62 @@
 package fr.frostbreker.onetwentyone.menu;
 
+import fr.frostbreker.onetwentyone.block.CrafterBlock;
 import fr.frostbreker.onetwentyone.block.entity.CrafterBlockEntity;
 import fr.frostbreker.onetwentyone.init.ModMenuTypes;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.inventory.ContainerListener;
 import net.minecraft.world.inventory.CraftingContainer;
 import net.minecraft.world.inventory.ResultContainer;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.TransientCraftingContainer;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.RecipeType;
-import net.minecraft.world.level.Level;
 
-/**
- * Menu for the 1.21 Crafter using the official 1.21 layout:
- * 3x3 grid at (26, 17), live non-interactive result preview at (134, 35), and player inventory.
- */
-public class CrafterMenu extends AbstractContainerMenu {
-    private final Container container;
+/** The screen of the crafter: its grid, the inventory of the player and a view of the result, which nobody can take. */
+public class CrafterMenu extends AbstractContainerMenu implements ContainerListener {
+    private static final int GRID = CrafterBlockEntity.SLOT_COUNT;
+    private static final int INVENTORY_END = 45;
+    private static final int POWERED = 9;
+
+    private final CraftingContainer container;
     private final ContainerData data;
-    private final ResultContainer resultContainer = new ResultContainer();
-    private final Level level;
+    private final Player player;
+    private final ResultContainer result = new ResultContainer();
 
-    public CrafterMenu(int containerId, Inventory playerInv, FriendlyByteBuf extraData) {
-        this(containerId, playerInv, new SimpleContainer(CrafterBlockEntity.SLOT_COUNT), new SimpleContainerData(CrafterBlockEntity.SLOT_COUNT));
+    public CrafterMenu(int id, Inventory inventory, FriendlyByteBuf extra) {
+        super(ModMenuTypes.CRAFTER.get(), id);
+        this.player = inventory.player;
+        this.data = new SimpleContainerData(CrafterBlockEntity.DATA_COUNT);
+        this.container = new TransientCraftingContainer(this, 3, 3);
+        this.addSlots(inventory);
     }
 
-    public CrafterMenu(int containerId, Inventory playerInv, Container container, ContainerData data) {
-        super(ModMenuTypes.CRAFTER.get(), containerId);
-        this.container = container;
+    public CrafterMenu(int id, Inventory inventory, CraftingContainer container, ContainerData data) {
+        super(ModMenuTypes.CRAFTER.get(), id);
+        this.player = inventory.player;
         this.data = data;
-        this.level = playerInv.player.level();
+        this.container = container;
+        container.startOpen(this.player);
+        this.addSlots(inventory);
+        this.addSlotListener(this);
+    }
 
-        // 3x3 Crafter grid aligned to official 1.21 crafter.png (26, 17)
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                int slotIndex = col + row * 3;
-                this.addSlot(new Slot(container, slotIndex, 26 + col * 18, 17 + row * 18) {
-                    @Override
-                    public boolean mayPlace(ItemStack stack) {
-                        return !isSlotDisabled(slotIndex);
-                    }
-
-                    @Override
-                    public void setChanged() {
-                        super.setChanged();
-                        refreshResultPreview();
-                    }
-                });
-            }
+    private void addSlots(Inventory inventory) {
+        for (int slot = 0; slot < GRID; slot++) {
+            this.addSlot(new GridSlot(slot, 26 + slot % 3 * 18, 17 + slot / 3 * 18));
         }
-
-        // Non-interactive result preview slot (index 9) at (134, 35)
-        this.addSlot(new Slot(resultContainer, 0, 134, 35) {
+        for (int slot = 0; slot < 27; slot++) {
+            this.addSlot(new Slot(inventory, slot + 9, 8 + slot % 9 * 18, 84 + slot / 9 * 18));
+        }
+        for (int slot = 0; slot < 9; slot++) {
+            this.addSlot(new Slot(inventory, slot, 8 + slot * 18, 142));
+        }
+        this.addSlot(new Slot(this.result, 0, 134, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -69,89 +67,97 @@ public class CrafterMenu extends AbstractContainerMenu {
                 return false;
             }
         });
-
-        // Player inventory
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 9; col++) {
-                this.addSlot(new Slot(playerInv, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
-            }
-        }
-
-        // Hotbar
-        for (int col = 0; col < 9; col++) {
-            this.addSlot(new Slot(playerInv, col, 8 + col * 18, 142));
-        }
-
-        this.addDataSlots(data);
-        refreshResultPreview();
-    }
-
-    public void refreshResultPreview() {
-        CraftingContainer tmp = new TransientCraftingContainer(this, 3, 3);
-        for (int i = 0; i < CrafterBlockEntity.SLOT_COUNT; i++) {
-            tmp.setItem(i, container.getItem(i));
-        }
-        ItemStack preview = level.getRecipeManager()
-                .getRecipeFor(RecipeType.CRAFTING, tmp, level)
-                .map(recipe -> recipe.assemble(tmp, level.registryAccess()))
-                .orElse(ItemStack.EMPTY);
-        resultContainer.setItem(0, preview);
-    }
-
-    /**
-     * The preview grid built by {@link #refreshResultPreview()} reports every change to this menu. The default
-     * reaction refreshes the menu, which builds the preview again and never ends.
-     */
-    @Override
-    public void slotsChanged(Container changed) {
+        this.addDataSlots(this.data);
+        this.refreshResult();
     }
 
     public boolean isSlotDisabled(int slot) {
-        return slot >= 0 && slot < CrafterBlockEntity.SLOT_COUNT && data.get(slot) != 0;
+        return slot >= 0 && slot < GRID && this.data.get(slot) == 1;
+    }
+
+    public boolean isPowered() {
+        return this.data.get(POWERED) == 1;
+    }
+
+    /** Used by the screen, before the server answers. */
+    public void setSlotState(int slot, boolean open) {
+        this.data.set(slot, open ? 0 : 1);
+        this.broadcastChanges();
+    }
+
+    /** The number of the button that opens or closes a slot. */
+    public static int button(int slot, boolean open) {
+        return open ? slot : slot + GRID;
     }
 
     @Override
-    public void broadcastChanges() {
-        refreshResultPreview();
-        super.broadcastChanges();
-    }
-
-    @Override
-    public boolean clickMenuButton(Player player, int id) {
-        if (id >= 0 && id < CrafterBlockEntity.SLOT_COUNT && container instanceof CrafterBlockEntity crafter) {
-            crafter.toggleSlotDisabled(id);
-            return true;
+    public boolean clickMenuButton(Player player, int button) {
+        if (button < 0 || button >= GRID * 2 || player.isSpectator() || !(this.container instanceof CrafterBlockEntity crafter)) {
+            return false;
         }
-        return false;
+        crafter.setSlotState(button % GRID, button < GRID);
+        return true;
+    }
+
+    private void refreshResult() {
+        if (this.player instanceof ServerPlayer serverPlayer) {
+            this.result.setItem(0, CrafterBlock.findRecipe(serverPlayer.level(), this.container)
+                    .map(recipe -> recipe.assemble(this.container, serverPlayer.level().registryAccess())).orElse(ItemStack.EMPTY));
+        }
+    }
+
+    @Override
+    public void slotChanged(AbstractContainerMenu menu, int slot, ItemStack stack) {
+        this.refreshResult();
+    }
+
+    @Override
+    public void dataChanged(AbstractContainerMenu menu, int index, int value) {
     }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
-        ItemStack copy = ItemStack.EMPTY;
         Slot slot = this.slots.get(index);
-        if (slot.hasItem() && index != 9) {
-            ItemStack stack = slot.getItem();
-            copy = stack.copy();
-            if (index < CrafterBlockEntity.SLOT_COUNT) {
-                if (!this.moveItemStackTo(stack, 10, this.slots.size(), true)) {
-                    return ItemStack.EMPTY;
-                }
-            } else if (!this.moveItemStackTo(stack, 0, CrafterBlockEntity.SLOT_COUNT, false)) {
-                return ItemStack.EMPTY;
-            }
-
-            if (stack.isEmpty()) {
-                slot.set(ItemStack.EMPTY);
-            } else {
-                slot.setChanged();
-            }
-            refreshResultPreview();
+        if (!slot.hasItem() || index == INVENTORY_END) {
+            return ItemStack.EMPTY;
         }
-        return copy;
+        ItemStack stack = slot.getItem();
+        ItemStack before = stack.copy();
+        if (index < GRID ? !this.moveItemStackTo(stack, GRID, INVENTORY_END, true) : !this.moveItemStackTo(stack, 0, GRID, false)) {
+            return ItemStack.EMPTY;
+        }
+        if (stack.isEmpty()) {
+            slot.set(ItemStack.EMPTY);
+        } else {
+            slot.setChanged();
+        }
+        if (stack.getCount() == before.getCount()) {
+            return ItemStack.EMPTY;
+        }
+        slot.onTake(player, stack);
+        return before;
     }
 
     @Override
     public boolean stillValid(Player player) {
         return this.container.stillValid(player);
+    }
+
+    /** A slot of the grid. It takes nothing while it is closed. */
+    public final class GridSlot extends Slot {
+        private GridSlot(int slot, int x, int y) {
+            super(CrafterMenu.this.container, slot, x, y);
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return !CrafterMenu.this.isSlotDisabled(this.index) && super.mayPlace(stack);
+        }
+
+        @Override
+        public void setChanged() {
+            super.setChanged();
+            CrafterMenu.this.slotsChanged(this.container);
+        }
     }
 }

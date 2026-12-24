@@ -1,0 +1,57 @@
+{
+  "name": "onetwentyone:trial_chambers/corridors/addon/lower",
+  "fallback": "minecraft:empty",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:empty_pool_element"
+      },
+      "weight": 8
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/addon/staircase",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/addon/wall",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/addon/ladder_to_middle",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/addon/arrow_dispenser",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/corridor/addon/bridge_lower",
+        "processors": "minecraft:empty",
+        "projection": "rigid"
+      },
+      "weight": 2
+    }
+  ]
+}

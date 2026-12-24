@@ -1,9 +1,0 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "bottom": "onetwentyone:block/trial_spawner_bottom",
-    "side": "onetwentyone:block/trial_spawner_side_inactive",
-    "top": "onetwentyone:block/trial_spawner_top_inactive"
-  }
-}

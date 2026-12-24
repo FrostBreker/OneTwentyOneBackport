@@ -4,7 +4,9 @@ import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.entity.ArmadilloEntity;
 import fr.frostbreker.onetwentyone.entity.BoggedEntity;
 import fr.frostbreker.onetwentyone.entity.BreezeEntity;
-import fr.frostbreker.onetwentyone.entity.WindChargeProjectile;
+import fr.frostbreker.onetwentyone.entity.BreezeWindCharge;
+import fr.frostbreker.onetwentyone.entity.OminousItemSpawner;
+import fr.frostbreker.onetwentyone.entity.WindCharge;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -16,12 +18,25 @@ public final class ModEntities {
     public static final DeferredRegister<EntityType<?>> ENTITIES =
             DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, OneTwentyOneMod.MOD_ID);
 
-    public static final RegistryObject<EntityType<WindChargeProjectile>> WIND_CHARGE =
-            ENTITIES.register("wind_charge", () -> EntityType.Builder.<WindChargeProjectile>of(WindChargeProjectile::new, MobCategory.MISC)
+    public static final RegistryObject<EntityType<WindCharge>> WIND_CHARGE =
+            ENTITIES.register("wind_charge", () -> EntityType.Builder.<WindCharge>of(WindCharge::new, MobCategory.MISC)
                     .sized(0.3125F, 0.3125F)
                     .clientTrackingRange(4)
                     .updateInterval(10)
                     .build("wind_charge"));
+
+    public static final RegistryObject<EntityType<BreezeWindCharge>> BREEZE_WIND_CHARGE =
+            ENTITIES.register("breeze_wind_charge", () -> EntityType.Builder.<BreezeWindCharge>of(BreezeWindCharge::new, MobCategory.MISC)
+                    .sized(0.3125F, 0.3125F)
+                    .clientTrackingRange(4)
+                    .updateInterval(10)
+                    .build("breeze_wind_charge"));
+
+    public static final RegistryObject<EntityType<OminousItemSpawner>> OMINOUS_ITEM_SPAWNER =
+            ENTITIES.register("ominous_item_spawner", () -> EntityType.Builder.<OminousItemSpawner>of(OminousItemSpawner::new, MobCategory.MISC)
+                    .sized(0.25F, 0.25F)
+                    .clientTrackingRange(8)
+                    .build("ominous_item_spawner"));
 
     public static final RegistryObject<EntityType<BreezeEntity>> BREEZE =
             ENTITIES.register("breeze", () -> EntityType.Builder.of(BreezeEntity::new, MobCategory.MONSTER)

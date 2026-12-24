@@ -1,0 +1,47 @@
+{
+  "parent": "minecraft:husbandry/tame_an_animal",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.husbandry.whole_pack.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "item": "minecraft:bone"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.husbandry.whole_pack.title"
+    }
+  },
+  "criteria": {
+    "ashen": {
+      "trigger": "minecraft:impossible"
+    },
+    "black": {
+      "trigger": "minecraft:impossible"
+    },
+    "chestnut": {
+      "trigger": "minecraft:impossible"
+    },
+    "pale": {
+      "trigger": "minecraft:impossible"
+    },
+    "rusty": {
+      "trigger": "minecraft:impossible"
+    },
+    "snowy": {
+      "trigger": "minecraft:impossible"
+    },
+    "spotted": {
+      "trigger": "minecraft:impossible"
+    },
+    "striped": {
+      "trigger": "minecraft:impossible"
+    },
+    "woods": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 50
+  }
+}

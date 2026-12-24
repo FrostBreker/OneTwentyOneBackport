@@ -1,0 +1,8 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:fireball",
+    "onetwentyone:wind_charge",
+    "onetwentyone:breeze_wind_charge"
+  ]
+}

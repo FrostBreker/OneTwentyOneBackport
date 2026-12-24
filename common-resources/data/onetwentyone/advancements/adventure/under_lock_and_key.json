@@ -1,0 +1,19 @@
+{
+  "parent": "onetwentyone:adventure/minecraft_trials_edition",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.adventure.under_lock_and_key.description"
+    },
+    "icon": {
+      "item": "onetwentyone:trial_key"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.adventure.under_lock_and_key.title"
+    }
+  },
+  "criteria": {
+    "under_lock_and_key": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

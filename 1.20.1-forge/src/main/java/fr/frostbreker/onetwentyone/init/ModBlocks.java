@@ -16,6 +16,7 @@ import fr.frostbreker.onetwentyone.block.WeatheringCopperTrapdoorBlock;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoorBlock;
@@ -27,7 +28,9 @@ import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.WeatheringCopper.WeatherState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -41,8 +44,8 @@ public final class ModBlocks {
 
     public static final BlockSetType COPPER_SET = BlockSetType.register(
             new BlockSetType("onetwentyone:copper", true, SoundType.COPPER,
-                    SoundEvents.IRON_DOOR_CLOSE, SoundEvents.IRON_DOOR_OPEN,
-                    SoundEvents.IRON_TRAPDOOR_CLOSE, SoundEvents.IRON_TRAPDOOR_OPEN,
+                    ModSounds.event("block.copper_door.close"), ModSounds.event("block.copper_door.open"),
+                    ModSounds.event("block.copper_trapdoor.close"), ModSounds.event("block.copper_trapdoor.open"),
                     SoundEvents.METAL_PRESSURE_PLATE_CLICK_OFF, SoundEvents.METAL_PRESSURE_PLATE_CLICK_ON,
                     SoundEvents.STONE_BUTTON_CLICK_OFF, SoundEvents.STONE_BUTTON_CLICK_ON));
 
@@ -124,22 +127,22 @@ public final class ModBlocks {
 
     // --- Copper Trapdoors (4 + 4 waxed) ---
     public static final RegistryObject<Block> COPPER_TRAPDOOR = registerBlock("copper_trapdoor",
-            () -> new WeatheringCopperTrapdoorBlock(WeatherState.UNAFFECTED, copperDoorProps(MapColor.COLOR_ORANGE), COPPER_SET));
+            () -> new WeatheringCopperTrapdoorBlock(WeatherState.UNAFFECTED, copperTrapdoorProps(MapColor.COLOR_ORANGE), COPPER_SET));
     public static final RegistryObject<Block> EXPOSED_COPPER_TRAPDOOR = registerBlock("exposed_copper_trapdoor",
-            () -> new WeatheringCopperTrapdoorBlock(WeatherState.EXPOSED, copperDoorProps(MapColor.TERRACOTTA_LIGHT_GRAY), COPPER_SET));
+            () -> new WeatheringCopperTrapdoorBlock(WeatherState.EXPOSED, copperTrapdoorProps(MapColor.TERRACOTTA_LIGHT_GRAY), COPPER_SET));
     public static final RegistryObject<Block> WEATHERED_COPPER_TRAPDOOR = registerBlock("weathered_copper_trapdoor",
-            () -> new WeatheringCopperTrapdoorBlock(WeatherState.WEATHERED, copperDoorProps(MapColor.WARPED_STEM), COPPER_SET));
+            () -> new WeatheringCopperTrapdoorBlock(WeatherState.WEATHERED, copperTrapdoorProps(MapColor.WARPED_STEM), COPPER_SET));
     public static final RegistryObject<Block> OXIDIZED_COPPER_TRAPDOOR = registerBlock("oxidized_copper_trapdoor",
-            () -> new WeatheringCopperTrapdoorBlock(WeatherState.OXIDIZED, copperDoorProps(MapColor.WARPED_NYLIUM), COPPER_SET));
+            () -> new WeatheringCopperTrapdoorBlock(WeatherState.OXIDIZED, copperTrapdoorProps(MapColor.WARPED_NYLIUM), COPPER_SET));
 
     public static final RegistryObject<Block> WAXED_COPPER_TRAPDOOR = registerBlock("waxed_copper_trapdoor",
-            () -> new TrapDoorBlock(copperDoorProps(MapColor.COLOR_ORANGE), COPPER_SET));
+            () -> new TrapDoorBlock(copperTrapdoorProps(MapColor.COLOR_ORANGE), COPPER_SET));
     public static final RegistryObject<Block> WAXED_EXPOSED_COPPER_TRAPDOOR = registerBlock("waxed_exposed_copper_trapdoor",
-            () -> new TrapDoorBlock(copperDoorProps(MapColor.TERRACOTTA_LIGHT_GRAY), COPPER_SET));
+            () -> new TrapDoorBlock(copperTrapdoorProps(MapColor.TERRACOTTA_LIGHT_GRAY), COPPER_SET));
     public static final RegistryObject<Block> WAXED_WEATHERED_COPPER_TRAPDOOR = registerBlock("waxed_weathered_copper_trapdoor",
-            () -> new TrapDoorBlock(copperDoorProps(MapColor.WARPED_STEM), COPPER_SET));
+            () -> new TrapDoorBlock(copperTrapdoorProps(MapColor.WARPED_STEM), COPPER_SET));
     public static final RegistryObject<Block> WAXED_OXIDIZED_COPPER_TRAPDOOR = registerBlock("waxed_oxidized_copper_trapdoor",
-            () -> new TrapDoorBlock(copperDoorProps(MapColor.WARPED_NYLIUM), COPPER_SET));
+            () -> new TrapDoorBlock(copperTrapdoorProps(MapColor.WARPED_NYLIUM), COPPER_SET));
 
     // --- Tuff family (13 blocks) ---
     public static final RegistryObject<Block> TUFF_STAIRS = registerBlock("tuff_stairs",
@@ -147,45 +150,47 @@ public final class ModBlocks {
     public static final RegistryObject<Block> TUFF_SLAB = registerBlock("tuff_slab",
             () -> new SlabBlock(tuffProps()));
     public static final RegistryObject<Block> TUFF_WALL = registerBlock("tuff_wall",
-            () -> new WallBlock(tuffProps()));
+            () -> new WallBlock(tuffProps().forceSolidOn()));
     public static final RegistryObject<Block> CHISELED_TUFF = registerBlock("chiseled_tuff",
             () -> new Block(tuffProps()));
 
     public static final RegistryObject<Block> POLISHED_TUFF = registerBlock("polished_tuff",
-            () -> new Block(tuffProps()));
+            () -> new Block(tuffProps().sound(ModSounds.POLISHED_TUFF_TYPE)));
     public static final RegistryObject<Block> POLISHED_TUFF_STAIRS = registerBlock("polished_tuff_stairs",
-            () -> new StairBlock(() -> POLISHED_TUFF.get().defaultBlockState(), tuffProps()));
+            () -> new StairBlock(() -> POLISHED_TUFF.get().defaultBlockState(), tuffProps().sound(ModSounds.POLISHED_TUFF_TYPE)));
     public static final RegistryObject<Block> POLISHED_TUFF_SLAB = registerBlock("polished_tuff_slab",
-            () -> new SlabBlock(tuffProps()));
+            () -> new SlabBlock(tuffProps().sound(ModSounds.POLISHED_TUFF_TYPE)));
     public static final RegistryObject<Block> POLISHED_TUFF_WALL = registerBlock("polished_tuff_wall",
-            () -> new WallBlock(tuffProps()));
+            () -> new WallBlock(tuffProps().sound(ModSounds.POLISHED_TUFF_TYPE).forceSolidOn()));
 
     public static final RegistryObject<Block> TUFF_BRICKS = registerBlock("tuff_bricks",
-            () -> new Block(tuffProps()));
+            () -> new Block(tuffProps().sound(ModSounds.TUFF_BRICKS_TYPE)));
     public static final RegistryObject<Block> TUFF_BRICK_STAIRS = registerBlock("tuff_brick_stairs",
-            () -> new StairBlock(() -> TUFF_BRICKS.get().defaultBlockState(), tuffProps()));
+            () -> new StairBlock(() -> TUFF_BRICKS.get().defaultBlockState(), tuffProps().sound(ModSounds.TUFF_BRICKS_TYPE)));
     public static final RegistryObject<Block> TUFF_BRICK_SLAB = registerBlock("tuff_brick_slab",
-            () -> new SlabBlock(tuffProps()));
+            () -> new SlabBlock(tuffProps().sound(ModSounds.TUFF_BRICKS_TYPE)));
     public static final RegistryObject<Block> TUFF_BRICK_WALL = registerBlock("tuff_brick_wall",
-            () -> new WallBlock(tuffProps()));
+            () -> new WallBlock(tuffProps().sound(ModSounds.TUFF_BRICKS_TYPE).forceSolidOn()));
     public static final RegistryObject<Block> CHISELED_TUFF_BRICKS = registerBlock("chiseled_tuff_bricks",
-            () -> new Block(tuffProps()));
+            () -> new Block(tuffProps().sound(ModSounds.TUFF_BRICKS_TYPE)));
 
     // --- Functional & Trial Chamber blocks ---
     public static final RegistryObject<Block> CRAFTER = registerBlock("crafter",
-            () -> new CrafterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 3.5F).sound(SoundType.STONE).requiresCorrectToolForDrops()));
+            () -> new CrafterBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(1.5F, 3.5F)));
 
     public static final RegistryObject<Block> HEAVY_CORE = registerBlock("heavy_core",
-            () -> new HeavyCoreBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).strength(10.0F, 1200.0F).sound(SoundType.ANVIL).noOcclusion()));
+            () -> new HeavyCoreBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).instrument(NoteBlockInstrument.SNARE)
+                    .sound(ModSounds.HEAVY_CORE_TYPE).strength(10.0F, 1200.0F).pushReaction(PushReaction.NORMAL)), Rarity.EPIC);
 
     public static final RegistryObject<Block> TRIAL_SPAWNER = registerBlock("trial_spawner",
-            () -> new TrialSpawnerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(50.0F, 50.0F).sound(SoundType.METAL).noOcclusion()
-                    .lightLevel(state -> { TrialSpawnerBlock.TrialState s = state.getValue(TrialSpawnerBlock.TRIAL_STATE); return s == TrialSpawnerBlock.TrialState.COOLDOWN ? 0 : s == TrialSpawnerBlock.TrialState.INACTIVE ? 4 : 8; })));
+            () -> new TrialSpawnerBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .lightLevel(state -> state.getValue(TrialSpawnerBlock.STATE).lightLevel()).strength(50.0F)
+                    .sound(ModSounds.TRIAL_SPAWNER_TYPE).isViewBlocking((state, level, pos) -> false).noOcclusion()));
 
     public static final RegistryObject<Block> VAULT = registerBlock("vault",
-            () -> new VaultBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(50.0F, 50.0F).sound(new net.minecraftforge.common.util.ForgeSoundType(1.0F, 1.0F,
-                    ModSounds.VAULT_BREAK, ModSounds.VAULT_STEP, ModSounds.VAULT_PLACE, ModSounds.VAULT_STEP, ModSounds.VAULT_STEP)).noOcclusion()
-                    .lightLevel(VaultBlock::lightLevel)));
+            () -> new VaultBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.BASEDRUM)
+                    .lightLevel(VaultBlock::lightLevel).strength(50.0F)
+                    .sound(ModSounds.VAULT_TYPE).isViewBlocking((state, level, pos) -> false).noOcclusion()));
 
     private ModBlocks() {
     }
@@ -195,20 +200,20 @@ public final class ModBlocks {
     }
 
     private static BlockBehaviour.Properties copperBulbProps(MapColor color, int litLight) {
-        return copperProps(color).lightLevel(state -> state.getValue(CopperBulbBlock.LIT) ? litLight : 0);
+        return copperProps(color).sound(ModSounds.COPPER_BULB_TYPE).isRedstoneConductor((state, level, pos) -> false).lightLevel(state -> state.getValue(CopperBulbBlock.LIT) ? litLight : 0);
     }
 
-    /** Vanilla 1.21 copper grate sound set (block.copper_grate.*). */
-    public static final net.minecraft.world.level.block.SoundType COPPER_GRATE_SOUND = new net.minecraftforge.common.util.ForgeSoundType(1.0F, 1.0F,
-            ModSounds.COPPER_GRATE_BREAK, ModSounds.COPPER_GRATE_STEP, ModSounds.COPPER_GRATE_PLACE,
-            ModSounds.COPPER_GRATE_HIT, ModSounds.COPPER_GRATE_FALL);
-
     private static BlockBehaviour.Properties copperGrateProps(MapColor color) {
-        return copperProps(color).sound(COPPER_GRATE_SOUND).noOcclusion().isValidSpawn((s, l, p, e) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false);
+        return copperProps(color).sound(ModSounds.COPPER_GRATE_TYPE).noOcclusion().isValidSpawn((s, l, p, e) -> false).isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false).isViewBlocking((s, l, p) -> false);
     }
 
     private static BlockBehaviour.Properties copperDoorProps(MapColor color) {
-        return copperProps(color).noOcclusion();
+        return BlockBehaviour.Properties.of().mapColor(color).strength(3.0F, 6.0F).noOcclusion().requiresCorrectToolForDrops().pushReaction(PushReaction.DESTROY);
+    }
+
+    private static BlockBehaviour.Properties copperTrapdoorProps(MapColor color) {
+        return BlockBehaviour.Properties.of().mapColor(color).strength(3.0F, 6.0F).noOcclusion().requiresCorrectToolForDrops()
+                .isValidSpawn((state, level, pos, type) -> false);
     }
 
     private static BlockBehaviour.Properties tuffProps() {
@@ -216,8 +221,12 @@ public final class ModBlocks {
     }
 
     private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> supplier) {
+        return registerBlock(name, supplier, Rarity.COMMON);
+    }
+
+    private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> supplier, Rarity rarity) {
         RegistryObject<T> block = BLOCKS.register(name, supplier);
-        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties()));
+        ModItems.ITEMS.register(name, () -> new BlockItem(block.get(), new Item.Properties().rarity(rarity)));
         return block;
     }
 

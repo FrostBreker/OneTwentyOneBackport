@@ -5,44 +5,55 @@ import com.google.common.collect.Multimap;
 import fr.frostbreker.onetwentyone.init.ModEnchantments;
 import fr.frostbreker.onetwentyone.init.ModItems;
 import fr.frostbreker.onetwentyone.init.ModSounds;
+import fr.frostbreker.onetwentyone.trial.TrialEvents;
+import fr.frostbreker.onetwentyone.wind.WindBurst;
+import fr.frostbreker.onetwentyone.wind.WindImpulse;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.TamableAnimal;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.decoration.ArmorStand;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Vanishable;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.List;
-
-/**
- * Minecraft 1.21 Mace: heavy weapon whose Smash Attack scales with fall distance,
- * resets fall damage on hit, and supports Density, Breach, and Wind Burst enchantments.
- */
+/** The mace: the higher the fall, the harder the blow, and a blow that lands stops the fall. */
 public class MaceItem extends Item implements Vanishable {
-    private static final double BASE_ATTACK_DAMAGE = 5.0;
-    private static final double BASE_ATTACK_SPEED = -3.4;
+    private static final double SMASH_RADIUS = 3.5D;
+    private static final float SMASH_POWER = 0.7F;
 
-    private final Multimap<Attribute, AttributeModifier> defaultModifiers;
+    private final Multimap<Attribute, AttributeModifier> modifiers;
 
     public MaceItem(Properties properties) {
         super(properties);
-        ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
-        builder.put(Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", BASE_ATTACK_DAMAGE, AttributeModifier.Operation.ADDITION));
-        builder.put(Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", BASE_ATTACK_SPEED, AttributeModifier.Operation.ADDITION));
-        this.defaultModifiers = builder.build();
+        this.modifiers = ImmutableMultimap.of(
+                Attributes.ATTACK_DAMAGE, new AttributeModifier(BASE_ATTACK_DAMAGE_UUID, "Weapon modifier", 5.0D, AttributeModifier.Operation.ADDITION),
+                Attributes.ATTACK_SPEED, new AttributeModifier(BASE_ATTACK_SPEED_UUID, "Weapon modifier", -3.4D, AttributeModifier.Operation.ADDITION));
+    }
+
+    public static boolean canSmash(LivingEntity attacker) {
+        return attacker.fallDistance > 1.5F && !attacker.isFallFlying();
+    }
+
+    /** What the fall adds to a blow, with Density. */
+    public static float getSmashBonus(ItemStack stack, float fall) {
+        float bonus = fall <= 3.0F ? 4.0F * fall : fall <= 8.0F ? 12.0F + 2.0F * (fall - 3.0F) : 14.0F + fall;
+        return bonus + 0.5F * EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.DENSITY.get(), stack) * fall;
     }
 
     @Override
@@ -52,69 +63,49 @@ public class MaceItem extends Item implements Vanishable {
 
     @Override
     public boolean hurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
-        stack.hurtAndBreak(1, attacker, e -> e.broadcastBreakEvent(EquipmentSlot.MAINHAND));
-
-        Level level = attacker.level();
-        float fallDistance = attacker.fallDistance;
-
-        // Smash attack when falling > 1.5 blocks and not flying with elytra
-        if (fallDistance > 1.5F && !attacker.isFallFlying()) {
-            // Smash bonus damage is added to this hit by MaceCombatEvents (LivingHurtEvent).
-
-            // Reset fall distance so attacker takes no fall damage
-            attacker.fallDistance = 0.0F;
-            Vec3 vel = attacker.getDeltaMovement();
-            attacker.setDeltaMovement(vel.x, Math.max(vel.y, 0.0), vel.z);
-
-            // Area knockback around target
-            AABB knockbackBox = target.getBoundingBox().inflate(3.5);
-            List<LivingEntity> nearby = level.getEntitiesOfClass(LivingEntity.class, knockbackBox,
-                    e -> e != attacker && e != target && e.isAlive());
-            for (LivingEntity other : nearby) {
-                Vec3 dir = other.position().subtract(target.position());
-                double dist = Math.max(dir.length(), 0.25);
-                Vec3 push = dir.normalize().scale(0.8 / dist);
-                other.push(push.x, 0.4, push.z);
-            }
-
-            // Wind Burst enchantment: launch attacker upward for chained smash attacks
-            int windBurstLevel = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.WIND_BURST.get(), stack);
-            if (windBurstLevel > 0) {
-                double launchY = 0.65 + (windBurstLevel * 0.35);
-                attacker.setDeltaMovement(vel.x, launchY, vel.z);
-                attacker.hurtMarked = true;
-            }
-
-            // Smash audio & particles
-            if (level instanceof ServerLevel serverLevel) {
-                serverLevel.playSound(null, target.blockPosition(),
-                        fallDistance > 5.0F ? ModSounds.MACE_SMASH_GROUND_HEAVY.get() : ModSounds.MACE_SMASH_GROUND.get(),
-                        SoundSource.PLAYERS, 1.0F, 1.0F);
-                serverLevel.sendParticles(ParticleTypes.EXPLOSION, target.getX(), target.getY() + 0.5, target.getZ(), 4, 0.5, 0.2, 0.5, 0.05);
-            }
+        boolean smash = canSmash(attacker);
+        if (smash && attacker instanceof ServerPlayer player) {
+            smash(player, target);
         }
-
+        int burst = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.WIND_BURST.get(), stack);
+        if (smash && burst > 0 && attacker.level() instanceof ServerLevel level && !(attacker instanceof Player player && player.getAbilities().flying)) {
+            float power = burst == 1 ? 1.2F : burst == 2 ? 1.75F : burst == 3 ? 2.2F : 1.5F + 0.35F * (burst - 1);
+            WindBurst.explode(level, null, attacker.position(), 3.5F, power, ModSounds.WIND_CHARGE_WIND_BURST.get());
+        }
+        stack.hurtAndBreak(1, attacker, wearer -> wearer.broadcastBreakEvent(EquipmentSlot.MAINHAND));
+        if (smash) {
+            attacker.resetFallDistance();
+        }
         return true;
     }
 
-    /** Vanilla 1.21 smash bonus (fall curve + Density), or 0 when the holder cannot smash. */
-    public static float getSmashBonus(ItemStack stack, float fallDistance) {
-        float bonus = calculateSmashDamage(fallDistance);
-        int densityLevel = EnchantmentHelper.getItemEnchantmentLevel(ModEnchantments.DENSITY.get(), stack);
-        if (densityLevel > 0) {
-            bonus += 0.5F * densityLevel * fallDistance;
+    private static void smash(ServerPlayer player, LivingEntity target) {
+        ServerLevel level = player.serverLevel();
+        boolean heavy = player.fallDistance > 5.0F;
+        WindImpulse.onSmash(player);
+        player.setDeltaMovement(player.getDeltaMovement().x, 0.01D, player.getDeltaMovement().z);
+        player.connection.send(new ClientboundSetEntityMotionPacket(player));
+        SoundEvent sound = !target.onGround() ? ModSounds.MACE_SMASH_AIR.get() : heavy ? ModSounds.MACE_SMASH_GROUND_HEAVY.get() : ModSounds.MACE_SMASH_GROUND.get();
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), sound, player.getSoundSource(), 1.0F, 1.0F);
+        TrialEvents.send(level, TrialEvents.SMASH_ATTACK, target.getOnPos(), 750);
+        for (LivingEntity other : level.getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(SMASH_RADIUS), entity -> isThrownBack(player, target, entity))) {
+            Vec3 way = other.position().subtract(target.position());
+            double power = (SMASH_RADIUS - way.length()) * SMASH_POWER * (heavy ? 2 : 1) * (1.0D - other.getAttributeValue(Attributes.KNOCKBACK_RESISTANCE));
+            if (power > 0.0D) {
+                Vec3 push = way.normalize().scale(power);
+                other.push(push.x, SMASH_POWER, push.z);
+                if (other instanceof ServerPlayer thrown) {
+                    thrown.connection.send(new ClientboundSetEntityMotionPacket(thrown));
+                }
+            }
         }
-        return bonus;
     }
 
-    public static float calculateSmashDamage(float fallDistance) {
-        if (fallDistance <= 3.0F) {
-            return 4.0F * fallDistance;
-        } else if (fallDistance <= 8.0F) {
-            return 12.0F + 2.0F * (fallDistance - 3.0F);
-        } else {
-            return 22.0F + (fallDistance - 8.0F);
-        }
+    private static boolean isThrownBack(Player player, Entity target, LivingEntity entity) {
+        return !entity.isSpectator() && entity != player && entity != target && !player.isAlliedTo(entity)
+                && !(entity instanceof TamableAnimal pet && pet.isTame() && player.getUUID().equals(pet.getOwnerUUID()))
+                && !(entity instanceof ArmorStand stand && stand.isMarker())
+                && target.distanceToSqr(entity) <= SMASH_RADIUS * SMASH_RADIUS;
     }
 
     @Override
@@ -123,12 +114,17 @@ public class MaceItem extends Item implements Vanishable {
     }
 
     @Override
-    public boolean isValidRepairItem(ItemStack toRepair, ItemStack repair) {
-        return repair.is(ModItems.BREEZE_ROD.get()) || super.isValidRepairItem(toRepair, repair);
+    public boolean canApplyAtEnchantingTable(ItemStack stack, Enchantment enchantment) {
+        return super.canApplyAtEnchantingTable(stack, enchantment) || enchantment == Enchantments.FIRE_ASPECT;
+    }
+
+    @Override
+    public boolean isValidRepairItem(ItemStack stack, ItemStack repair) {
+        return repair.is(ModItems.BREEZE_ROD.get());
     }
 
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
-        return slot == EquipmentSlot.MAINHAND ? this.defaultModifiers : super.getDefaultAttributeModifiers(slot);
+        return slot == EquipmentSlot.MAINHAND ? this.modifiers : super.getDefaultAttributeModifiers(slot);
     }
 }

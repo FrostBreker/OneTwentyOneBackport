@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "onetwentyone:breeze",
+    "minecraft:skeleton",
+    "onetwentyone:bogged",
+    "minecraft:stray",
+    "minecraft:zombie",
+    "minecraft:husk",
+    "minecraft:spider",
+    "minecraft:cave_spider",
+    "minecraft:slime"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "onetwentyone:trial_chambers/chambers/end",
+  "fallback": "onetwentyone:trial_chambers/hallway/fallback",
+  "elements": [
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/chamber_1",
+        "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/assembly",
+        "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/eruption",
+        "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    },
+    {
+      "element": {
+        "element_type": "onetwentyone:trial_chambers",
+        "location": "onetwentyone:trial_chambers/chamber/slanted",
+        "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.adventure.brush_armadillo.description"
+    },
+    "icon": {
+      "item": "onetwentyone:armadillo_scute"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.adventure.brush_armadillo.title"
+    }
+  },
+  "criteria": {
+    "brush_armadillo": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -13,13 +13,13 @@ public final class ModEnchantments {
             DeferredRegister.create(ForgeRegistries.ENCHANTMENTS, OneTwentyOneMod.MOD_ID);
 
     public static final RegistryObject<Enchantment> DENSITY = ENCHANTMENTS.register("density",
-            () -> new MaceEnchantment(Enchantment.Rarity.COMMON, 5, false));
+            () -> new MaceEnchantment(Enchantment.Rarity.UNCOMMON, 5, 5, 8, false));
 
     public static final RegistryObject<Enchantment> BREACH = ENCHANTMENTS.register("breach",
-            () -> new MaceEnchantment(Enchantment.Rarity.RARE, 4, false));
+            () -> new MaceEnchantment(Enchantment.Rarity.RARE, 4, 15, 9, false));
 
     public static final RegistryObject<Enchantment> WIND_BURST = ENCHANTMENTS.register("wind_burst",
-            () -> new MaceEnchantment(Enchantment.Rarity.VERY_RARE, 3, true));
+            () -> new MaceEnchantment(Enchantment.Rarity.RARE, 3, 15, 9, true));
 
     private ModEnchantments() {
     }

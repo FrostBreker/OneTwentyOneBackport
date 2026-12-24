@@ -1,10 +1,10 @@
 package fr.frostbreker.onetwentyone.network;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import fr.frostbreker.onetwentyone.trial.TrialEvents;
+import fr.frostbreker.onetwentyone.wind.WindBurstPacket;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.animal.Wolf;
-import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.NetworkRegistry;
 import net.minecraftforge.network.PacketDistributor;
@@ -26,18 +26,24 @@ public final class ModNetwork {
     }
 
     public static void register() {
-        CHANNEL.registerMessage(packetId++, WolfArmorSyncPacket.class,
-                WolfArmorSyncPacket::encode,
-                WolfArmorSyncPacket::decode,
-                WolfArmorSyncPacket::handle,
+        CHANNEL.registerMessage(packetId++, WolfSyncPacket.class,
+                WolfSyncPacket::encode,
+                WolfSyncPacket::decode,
+                WolfSyncPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(packetId++, WindBurstPacket.class,
+                WindBurstPacket::encode,
+                WindBurstPacket::decode,
+                WindBurstPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(packetId++, TrialEvents.class,
+                TrialEvents::encode,
+                TrialEvents::decode,
+                TrialEvents::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
-    public static void syncWolfArmorToTracking(Wolf wolf, ItemStack armor) {
-        CHANNEL.send(PacketDistributor.TRACKING_ENTITY.with(() -> wolf), new WolfArmorSyncPacket(wolf.getId(), armor));
-    }
-
-    public static void syncWolfArmorToPlayer(ServerPlayer player, Wolf wolf, ItemStack armor) {
-        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new WolfArmorSyncPacket(wolf.getId(), armor));
+    public static void sendTo(ServerPlayer player, Object packet) {
+        CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), packet);
     }
 }

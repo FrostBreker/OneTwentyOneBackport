@@ -1,20 +1,19 @@
 package fr.frostbreker.onetwentyone.event;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import fr.frostbreker.onetwentyone.advancement.Progress;
+import fr.frostbreker.onetwentyone.block.CopperBulbBlock;
 import fr.frostbreker.onetwentyone.block.CopperWeatheringHelper;
 import fr.frostbreker.onetwentyone.entity.ArmadilloEntity;
 import fr.frostbreker.onetwentyone.entity.BoggedEntity;
 import fr.frostbreker.onetwentyone.entity.BreezeEntity;
 import fr.frostbreker.onetwentyone.init.ModEntities;
-import fr.frostbreker.onetwentyone.init.ModItems;
-import fr.frostbreker.onetwentyone.network.ModNetwork;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.animal.Wolf;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.AxeItem;
 import net.minecraft.world.item.ItemStack;
@@ -24,9 +23,9 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
-import net.minecraftforge.event.entity.living.LivingDamageEvent;
-import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.SpawnPlacementRegisterEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -34,8 +33,6 @@ import net.minecraftforge.fml.common.Mod;
 import java.util.Optional;
 
 public final class ModEvents {
-    public static final String WOLF_ARMOR_TAG = "onetwentyone_wolf_armor";
-
     private ModEvents() {
     }
 
@@ -46,6 +43,16 @@ public final class ModEvents {
             event.put(ModEntities.BREEZE.get(), BreezeEntity.createAttributes().build());
             event.put(ModEntities.BOGGED.get(), BoggedEntity.createAttributes().build());
             event.put(ModEntities.ARMADILLO.get(), ArmadilloEntity.createAttributes().build());
+        }
+
+        @SubscribeEvent
+        public static void onSpawnPlacements(SpawnPlacementRegisterEvent event) {
+            event.register(ModEntities.ARMADILLO.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    ArmadilloEntity::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+            event.register(ModEntities.BOGGED.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+            event.register(ModEntities.BREEZE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
         }
     }
 
@@ -78,12 +85,17 @@ public final class ModEvents {
                     event.setCancellationResult(InteractionResult.sidedSuccess(level.isClientSide));
                 }
             } else if (stack.getItem() instanceof AxeItem) {
+                boolean isDimmedBulb = state.getBlock() instanceof CopperBulbBlock && state.getValue(CopperBulbBlock.LIT)
+                        && CopperWeatheringHelper.isOxidized(state.getBlock());
                 Optional<Block> unwaxed = CopperWeatheringHelper.getUnwaxed(state.getBlock());
                 if (unwaxed.isPresent()) {
                     if (!level.isClientSide) {
                         replaceCopperBlock(level, pos, state, unwaxed.get());
                         level.playSound(null, pos, SoundEvents.AXE_WAX_OFF, SoundSource.BLOCKS, 1.0F, 1.0F);
                         level.levelEvent(player, 3004, pos, 0);
+                        if (isDimmedBulb) {
+                            Progress.grant(player, "adventure/lighten_up");
+                        }
                         stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(event.getHand()));
                     }
                     event.setCanceled(true);
@@ -97,6 +109,9 @@ public final class ModEvents {
                         replaceCopperBlock(level, pos, state, prevOx.get());
                         level.playSound(null, pos, SoundEvents.AXE_SCRAPE, SoundSource.BLOCKS, 1.0F, 1.0F);
                         level.levelEvent(player, 3005, pos, 0);
+                        if (isDimmedBulb) {
+                            Progress.grant(player, "adventure/lighten_up");
+                        }
                         stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(event.getHand()));
                     }
                     event.setCanceled(true);
@@ -114,108 +129,6 @@ public final class ModEvents {
                 level.setBlock(lowerPos.above(), newBlock.withPropertiesOf(upperOld), 18);
             } else {
                 level.setBlock(pos, newBlock.withPropertiesOf(oldState), 11);
-            }
-        }
-
-        /**
-         * Handles equipping, repairing, and shearing Wolf Armor on tamed adult Wolves.
-         */
-        @SubscribeEvent
-        public static void onEntityInteract(PlayerInteractEvent.EntityInteract event) {
-            if (!(event.getTarget() instanceof Wolf wolf) || !wolf.isTame() || wolf.isBaby()) {
-                return;
-            }
-            Player player = event.getEntity();
-            if (!wolf.isOwnedBy(player)) {
-                return;
-            }
-
-            ItemStack held = event.getItemStack();
-            CompoundTag data = wolf.getPersistentData();
-            boolean hasArmor = data.contains(WOLF_ARMOR_TAG);
-
-            if (!hasArmor && held.is(ModItems.WOLF_ARMOR.get())) {
-                if (!event.getLevel().isClientSide) {
-                    ItemStack armorCopy = held.copy();
-                    armorCopy.setCount(1);
-                    data.put(WOLF_ARMOR_TAG, armorCopy.save(new CompoundTag()));
-                    ModNetwork.syncWolfArmorToTracking(wolf, armorCopy);
-                    if (!player.getAbilities().instabuild) {
-                        held.shrink(1);
-                    }
-                    wolf.playSound(SoundEvents.ARMOR_EQUIP_GENERIC, 1.0F, 1.0F);
-                }
-                event.setCanceled(true);
-                event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
-            } else if (hasArmor && held.is(ModItems.ARMADILLO_SCUTE.get())) {
-                ItemStack armor = ItemStack.of(data.getCompound(WOLF_ARMOR_TAG));
-                if (armor.isDamaged()) {
-                    if (!event.getLevel().isClientSide) {
-                        armor.setDamageValue(Math.max(0, armor.getDamageValue() - 8));
-                        data.put(WOLF_ARMOR_TAG, armor.save(new CompoundTag()));
-                        ModNetwork.syncWolfArmorToTracking(wolf, armor);
-                        if (!player.getAbilities().instabuild) {
-                            held.shrink(1);
-                        }
-                        wolf.playSound(SoundEvents.ANVIL_USE, 0.6F, 1.4F);
-                    }
-                    event.setCanceled(true);
-                    event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
-                }
-            } else if (hasArmor && held.is(Items.SHEARS)) {
-                if (!event.getLevel().isClientSide) {
-                    ItemStack armor = ItemStack.of(data.getCompound(WOLF_ARMOR_TAG));
-                    data.remove(WOLF_ARMOR_TAG);
-                    ModNetwork.syncWolfArmorToTracking(wolf, ItemStack.EMPTY);
-                    wolf.spawnAtLocation(armor);
-                    wolf.playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
-                    held.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(event.getHand()));
-                }
-                event.setCanceled(true);
-                event.setCancellationResult(InteractionResult.sidedSuccess(event.getLevel().isClientSide));
-            }
-        }
-
-        /**
-         * Wolf Armor absorbs incoming damage on tamed Wolves until it breaks.
-         */
-        @SubscribeEvent
-        public static void onLivingDamage(LivingDamageEvent event) {
-            if (!(event.getEntity() instanceof Wolf wolf) || wolf.level().isClientSide) {
-                return;
-            }
-            CompoundTag data = wolf.getPersistentData();
-            if (!data.contains(WOLF_ARMOR_TAG)) {
-                return;
-            }
-            if (event.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_ARMOR)) {
-                return;
-            }
-
-            ItemStack armor = ItemStack.of(data.getCompound(WOLF_ARMOR_TAG));
-            int damage = Math.max(1, (int) Math.ceil(event.getAmount()));
-            int remainingDurability = armor.getMaxDamage() - armor.getDamageValue();
-            if (damage < remainingDurability) {
-                armor.setDamageValue(armor.getDamageValue() + damage);
-                data.put(WOLF_ARMOR_TAG, armor.save(new CompoundTag()));
-                ModNetwork.syncWolfArmorToTracking(wolf, armor);
-                event.setCanceled(true);
-                wolf.playSound(SoundEvents.SHIELD_BLOCK, 0.8F, 1.2F);
-            } else {
-                data.remove(WOLF_ARMOR_TAG);
-                ModNetwork.syncWolfArmorToTracking(wolf, ItemStack.EMPTY);
-                wolf.playSound(SoundEvents.ITEM_BREAK, 1.0F, 1.0F);
-                event.setAmount(Math.max(0.0F, event.getAmount() - remainingDurability));
-            }
-        }
-
-        @SubscribeEvent
-        public static void onStartTracking(PlayerEvent.StartTracking event) {
-            if (event.getTarget() instanceof Wolf wolf && event.getEntity() instanceof ServerPlayer serverPlayer) {
-                CompoundTag data = wolf.getPersistentData();
-                if (data.contains(WOLF_ARMOR_TAG)) {
-                    ModNetwork.syncWolfArmorToPlayer(serverPlayer, wolf, ItemStack.of(data.getCompound(WOLF_ARMOR_TAG)));
-                }
             }
         }
     }

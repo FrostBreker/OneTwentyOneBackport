@@ -3,7 +3,6 @@ package fr.frostbreker.onetwentyone;
 import com.mojang.logging.LogUtils;
 import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.frostbackport.api.BackportCapabilities;
-import fr.frostbreker.onetwentyone.entity.WindChargeProjectile;
 import fr.frostbreker.onetwentyone.init.ModBlockEntities;
 import fr.frostbreker.onetwentyone.init.ModBlocks;
 import fr.frostbreker.onetwentyone.init.ModCreativeTabs;
@@ -13,15 +12,16 @@ import fr.frostbreker.onetwentyone.init.ModEntities;
 import fr.frostbreker.onetwentyone.init.ModItems;
 import fr.frostbreker.onetwentyone.init.ModMenuTypes;
 import fr.frostbreker.onetwentyone.init.ModPaintings;
+import fr.frostbreker.onetwentyone.init.ModParticles;
 import fr.frostbreker.onetwentyone.init.ModSounds;
 import fr.frostbreker.onetwentyone.init.ModStructures;
+import fr.frostbreker.onetwentyone.item.BrushDispenseBehavior;
+import fr.frostbreker.onetwentyone.item.WindChargeItem;
+import fr.frostbreker.onetwentyone.mixin.ItemAccessor;
 import fr.frostbreker.onetwentyone.network.ModNetwork;
-import net.minecraft.core.Position;
-import net.minecraft.core.dispenser.AbstractProjectileDispenseBehavior;
+import fr.frostbreker.onetwentyone.worldgen.SpawnChange;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.projectile.Projectile;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.level.Level;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -46,8 +46,10 @@ public class OneTwentyOneMod {
         ModEnchantments.register(modEventBus);
         ModEffects.register(modEventBus);
         ModSounds.register(modEventBus);
+        ModParticles.register(modEventBus);
         ModPaintings.register(modEventBus);
         ModStructures.register(modEventBus);
+        SpawnChange.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
@@ -81,15 +83,9 @@ public class OneTwentyOneMod {
             ModEffects.registerBrewingRecipes();
             ArmorTrimApi.registerPattern(id("bolt"), ModItems.BOLT_ARMOR_TRIM_SMITHING_TEMPLATE);
             ArmorTrimApi.registerPattern(id("flow"), ModItems.FLOW_ARMOR_TRIM_SMITHING_TEMPLATE);
-            DispenserBlock.registerBehavior(ModItems.WIND_CHARGE.get(), new AbstractProjectileDispenseBehavior() {
-                @Override
-                protected Projectile getProjectile(Level level, Position pos, ItemStack stack) {
-                    WindChargeProjectile projectile = new WindChargeProjectile(ModEntities.WIND_CHARGE.get(), level);
-                    projectile.setPos(pos.x(), pos.y(), pos.z());
-                    projectile.setItem(stack);
-                    return projectile;
-                }
-            });
+            ((ItemAccessor) Items.DECORATED_POT).setMaxStackSize(64);
+            DispenserBlock.registerBehavior(Items.BRUSH, new BrushDispenseBehavior());
+            DispenserBlock.registerBehavior(ModItems.WIND_CHARGE.get(), WindChargeItem.DISPENSE);
             LOGGER.info("OneTwentyOneBackport initialized with FrostBackportLib!");
         });
     }

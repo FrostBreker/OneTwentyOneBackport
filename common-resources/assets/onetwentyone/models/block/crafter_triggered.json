@@ -1,0 +1,9 @@
+{
+  "parent": "onetwentyone:block/crafter",
+  "textures": {
+    "top": "onetwentyone:block/crafter_top_triggered",
+    "south": "onetwentyone:block/crafter_south_triggered",
+    "west": "onetwentyone:block/crafter_west_triggered",
+    "east": "onetwentyone:block/crafter_east_triggered"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "variants": {
+    "facing=north,crafting=false": {
+      "model": "onetwentyone:block/crafter",
+      "x": 0,
+      "y": 0
+    },
+    "facing=north,crafting=true": {
+      "model": "onetwentyone:block/crafter_crafting",
+      "x": 0,
+      "y": 0
+    },
+    "facing=east,crafting=false": {
+      "model": "onetwentyone:block/crafter",
+      "x": 0,
+      "y": 90
+    },
+    "facing=east,crafting=true": {
+      "model": "onetwentyone:block/crafter_crafting",
+      "x": 0,
+      "y": 90
+    },
+    "facing=south,crafting=false": {
+      "model": "onetwentyone:block/crafter",
+      "x": 0,
+      "y": 180
+    },
+    "facing=south,crafting=true": {
+      "model": "onetwentyone:block/crafter_crafting",
+      "x": 0,
+      "y": 180
+    },
+    "facing=west,crafting=false": {
+      "model": "onetwentyone:block/crafter",
+      "x": 0,
+      "y": 270
+    },
+    "facing=west,crafting=true": {
+      "model": "onetwentyone:block/crafter_crafting",
+      "x": 0,
+      "y": 270
+    },
+    "facing=up,crafting=false": {
+      "model": "onetwentyone:block/crafter",
+      "x": 270,
+      "y": 0
+    },
+    "facing=up,crafting=true": {
+      "model": "onetwentyone:block/crafter_crafting",
+      "x": 270,
+      "y": 0
+    },
+    "facing=down,crafting=false": {
+      "model": "onetwentyone:block/crafter",
+      "x": 90,
+      "y": 0
+    },
+    "facing=down,crafting=true": {
+      "model": "onetwentyone:block/crafter_crafting",
+      "x": 90,
+      "y": 0
+    }
+  }
+}

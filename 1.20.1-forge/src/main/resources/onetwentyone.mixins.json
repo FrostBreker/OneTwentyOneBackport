@@ -1,0 +1,29 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "refmap": "onetwentyone.refmap.json",
+  "package": "fr.frostbreker.onetwentyone.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "AbstractSkeletonAccessor",
+    "BeardifierMixin",
+    "ButtonBlockAccessor",
+    "DamageEnchantmentMixin",
+    "DecoratedPotBlockEntityMixin",
+    "DecoratedPotBlockMixin",
+    "FenceGateBlockAccessor",
+    "ItemAccessor",
+    "RaiderMixin",
+    "RaidsMixin",
+    "TrapDoorBlockAccessor",
+    "WolfMixin"
+  ],
+  "client": [
+    "DecoratedPotRendererMixin",
+    "MapInstanceMixin",
+    "WolfRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

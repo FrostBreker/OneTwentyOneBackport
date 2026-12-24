@@ -1,15 +1,18 @@
 package fr.frostbreker.onetwentyone.entity;
 
+import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.init.ModSounds;
-
+import fr.frostbreker.onetwentyone.mixin.AbstractSkeletonAccessor;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResult;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -21,24 +24,28 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Arrow;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gameevent.GameEvent;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
+import net.minecraftforge.common.IForgeShearable;
 
-/**
- * Minecraft 1.21 Bogged: mossy swamp/Trial Chamber skeleton variant with 16 HP,
- * Poison arrows, and shearable mushrooms.
- */
-public class BoggedEntity extends AbstractSkeleton {
-    private static final EntityDataAccessor<Boolean> SHEARED =
-            SynchedEntityData.defineId(BoggedEntity.class, EntityDataSerializers.BOOLEAN);
+import javax.annotation.Nonnull;
+import javax.annotation.Nullable;
+import java.util.List;
+
+/** The bogged of 1.21: a skeleton of the swamps with less health, slower poisoned arrows and mushrooms to shear. */
+public class BoggedEntity extends AbstractSkeleton implements IForgeShearable {
+    private static final EntityDataAccessor<Boolean> SHEARED = SynchedEntityData.defineId(BoggedEntity.class, EntityDataSerializers.BOOLEAN);
+    private static final ResourceLocation SHEARING_LOOT = OneTwentyOneMod.id("shearing/bogged");
 
     public BoggedEntity(EntityType<? extends AbstractSkeleton> type, Level level) {
         super(type, level);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
-        return AbstractSkeleton.createAttributes()
-                .add(Attributes.MAX_HEALTH, 16.0);
+        return AbstractSkeleton.createAttributes().add(Attributes.MAX_HEALTH, 16.0D);
     }
 
     @Override
@@ -56,28 +63,42 @@ public class BoggedEntity extends AbstractSkeleton {
     }
 
     @Override
-    protected InteractionResult mobInteract(Player player, InteractionHand hand) {
-        ItemStack stack = player.getItemInHand(hand);
-        if (stack.is(Items.SHEARS) && !this.isSheared()) {
-            if (!this.level().isClientSide) {
-                this.setSheared(true);
-                this.playSound(SoundEvents.SHEEP_SHEAR, 1.0F, 1.0F);
-                this.spawnAtLocation(Items.RED_MUSHROOM);
-                this.spawnAtLocation(Items.BROWN_MUSHROOM);
-                stack.hurtAndBreak(1, player, p -> p.broadcastBreakEvent(hand));
-            }
-            return InteractionResult.sidedSuccess(this.level().isClientSide);
+    public boolean isShearable(@Nonnull ItemStack item, Level level, BlockPos pos) {
+        return !this.isSheared() && this.isAlive();
+    }
+
+    @Nonnull
+    @Override
+    public List<ItemStack> onSheared(@Nullable Player player, @Nonnull ItemStack item, Level level, BlockPos pos, int fortune) {
+        level.playSound(null, this, ModSounds.BOGGED_SHEAR.get(), player == null ? SoundSource.BLOCKS : SoundSource.PLAYERS, 1.0F, 1.0F);
+        this.gameEvent(GameEvent.SHEAR, player);
+        this.setSheared(true);
+        if (!(level instanceof ServerLevel server)) {
+            return List.of();
         }
-        return super.mobInteract(player, hand);
+        LootParams params = new LootParams.Builder(server)
+                .withParameter(LootContextParams.ORIGIN, this.position())
+                .withParameter(LootContextParams.THIS_ENTITY, this)
+                .create(LootContextParamSets.SELECTOR);
+        return server.getServer().getLootData().getLootTable(SHEARING_LOOT).getRandomItems(params);
     }
 
     @Override
     protected AbstractArrow getArrow(ItemStack arrowStack, float distanceFactor) {
         AbstractArrow arrow = super.getArrow(arrowStack, distanceFactor);
         if (arrow instanceof Arrow tipped) {
-            tipped.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
+            tipped.addEffect(new MobEffectInstance(MobEffects.POISON, 100));
         }
         return arrow;
+    }
+
+    /** The bogged waits 70 ticks between two arrows, and 50 in hard. */
+    @Override
+    public void reassessWeaponGoal() {
+        super.reassessWeaponGoal();
+        if (this.level() != null && !this.level().isClientSide) {
+            ((AbstractSkeletonAccessor) this).getBowGoal().setMinAttackInterval(this.level().getDifficulty() == Difficulty.HARD ? 50 : 70);
+        }
     }
 
     @Override
@@ -110,26 +131,5 @@ public class BoggedEntity extends AbstractSkeleton {
     @Override
     protected SoundEvent getDeathSound() {
         return ModSounds.BOGGED_DEATH.get();
-    }
-
-    /** Vanilla 1.21: the bogged shoots slower than a skeleton (50 ticks on hard, 70 otherwise). */
-    @Override
-    public void reassessWeaponGoal() {
-        super.reassessWeaponGoal();
-        if (this.level() == null || this.level().isClientSide) return;
-        try {
-            for (java.lang.reflect.Field f : net.minecraft.world.entity.monster.AbstractSkeleton.class.getDeclaredFields()) {
-                if (net.minecraft.world.entity.ai.goal.RangedBowAttackGoal.class.isAssignableFrom(f.getType())) {
-                    f.setAccessible(true);
-                    Object g = f.get(this);
-                    if (g != null) {
-                        ((net.minecraft.world.entity.ai.goal.RangedBowAttackGoal<?>) g).setMinAttackInterval(this.level().getDifficulty() == net.minecraft.world.Difficulty.HARD ? 50 : 70);
-                    }
-                    return;
-                }
-            }
-        } catch (ReflectiveOperationException ignored) {
-            // keep the skeleton fire rate if the field cannot be read
-        }
     }
 }
