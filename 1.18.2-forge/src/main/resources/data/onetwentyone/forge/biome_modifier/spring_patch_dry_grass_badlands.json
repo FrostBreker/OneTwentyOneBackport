@@ -1,0 +1,20 @@
+{
+  "type": "onetwentyone:insert_feature",
+  "enabled_by": "onetwentyone:spring_to_life",
+  "biomes": [
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "feature": "onetwentyone:patch_dry_grass_badlands",
+  "before": [
+    "minecraft:brown_mushroom_normal",
+    "minecraft:patch_cactus_decorated",
+    "minecraft:patch_dead_bush_badlands",
+    "minecraft:patch_pumpkin",
+    "minecraft:patch_sugar_cane_badlands",
+    "minecraft:red_mushroom_normal",
+    "onetwentyone:patch_cactus_decorated",
+    "onetwentyone:patch_firefly_bush_near_water"
+  ]
+}

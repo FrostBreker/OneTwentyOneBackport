@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "onetwentyone:item/copper_leggings",
+    "layer1": "onetwentyone:item/trims/leggings_trim_copper_darker"
+  }
+}

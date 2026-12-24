@@ -1,0 +1,12 @@
+{
+  "type": "onetwentyone:insert_feature",
+  "enabled_by": "onetwentyone:spring_to_life",
+  "biomes": [
+    "minecraft:swamp"
+  ],
+  "feature": "onetwentyone:patch_firefly_bush_swamp",
+  "before": [
+    "minecraft:seagrass_swamp",
+    "onetwentyone:patch_firefly_bush_near_water_swamp"
+  ]
+}

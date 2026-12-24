@@ -1,0 +1,13 @@
+{
+  "type": "onetwentyone:set_spawn",
+  "biomes": [
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "entity": "minecraft:sheep",
+  "weight": 12,
+  "min": 4,
+  "max": 4,
+  "creature_spawn_probability": 0.03
+}

@@ -7,6 +7,9 @@ import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.registries.RegistryObject;
 
+/**
+ * Minecraft 1.21 Paintings (20 variants).
+ */
 public final class ModPaintings {
     public static final DeferredRegister<Motive> PAINTINGS =
             DeferredRegister.create(ForgeRegistries.PAINTING_TYPES, OneTwentyOneMod.MOD_ID);
@@ -21,6 +24,7 @@ public final class ModPaintings {
     public static final RegistryObject<Motive> CAVEBIRD = register("cavebird", 48, 48);
     public static final RegistryObject<Motive> CHANGING = register("changing", 64, 32);
     public static final RegistryObject<Motive> COTAN = register("cotan", 48, 48);
+    public static final RegistryObject<Motive> DENNIS = register("dennis", 48, 48);
     public static final RegistryObject<Motive> ENDBOSS = register("endboss", 48, 48);
     public static final RegistryObject<Motive> FERN = register("fern", 48, 48);
     public static final RegistryObject<Motive> FINDING = register("finding", 64, 32);

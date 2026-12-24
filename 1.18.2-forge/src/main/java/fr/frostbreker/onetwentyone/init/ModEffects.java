@@ -1,11 +1,9 @@
 package fr.frostbreker.onetwentyone.init;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
-import fr.frostbreker.onetwentyone.effect.TrialOmenEffect;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.alchemy.Potion;
@@ -24,7 +22,8 @@ public final class ModEffects {
     public static final DeferredRegister<Potion> POTIONS =
             DeferredRegister.create(ForgeRegistries.POTIONS, OneTwentyOneMod.MOD_ID);
 
-    public static final RegistryObject<MobEffect> TRIAL_OMEN = EFFECTS.register("trial_omen", TrialOmenEffect::new);
+    public static final RegistryObject<MobEffect> TRIAL_OMEN = EFFECTS.register("trial_omen", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0x16A6A6));
+    public static final RegistryObject<MobEffect> RAID_OMEN = EFFECTS.register("raid_omen", () -> new SimpleEffect(MobEffectCategory.NEUTRAL, 0xDE4058));
     public static final RegistryObject<MobEffect> WIND_CHARGED = EFFECTS.register("wind_charged", () -> new SimpleEffect(MobEffectCategory.HARMFUL, 0xBDC9FF));
     public static final RegistryObject<MobEffect> WEAVING = EFFECTS.register("weaving", () -> new SimpleEffect(MobEffectCategory.HARMFUL, 0x78695A));
     public static final RegistryObject<MobEffect> OOZING = EFFECTS.register("oozing", () -> new SimpleEffect(MobEffectCategory.HARMFUL, 0x99FFA3));
@@ -53,7 +52,7 @@ public final class ModEffects {
         addPotionBrew(Items.STONE, INFESTED_POTION.get());
     }
 
-    private static void addPotionBrew(Item reagent, Potion out) {
+    private static void addPotionBrew(net.minecraft.world.item.Item reagent, Potion out) {
         ItemStack awkward = PotionUtils.setPotion(new ItemStack(Items.POTION), Potions.AWKWARD);
         ItemStack result = PotionUtils.setPotion(new ItemStack(Items.POTION), out);
         BrewingRecipeRegistry.addRecipe(Ingredient.of(awkward), Ingredient.of(reagent), result);

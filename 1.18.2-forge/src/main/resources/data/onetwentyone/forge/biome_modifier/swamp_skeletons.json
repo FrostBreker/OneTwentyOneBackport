@@ -1,0 +1,10 @@
+{
+  "type": "onetwentyone:set_spawn",
+  "biomes": [
+    "minecraft:swamp"
+  ],
+  "entity": "minecraft:skeleton",
+  "weight": 70,
+  "min": 4,
+  "max": 4
+}

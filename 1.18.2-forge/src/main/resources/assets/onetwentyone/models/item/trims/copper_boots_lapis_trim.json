@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "onetwentyone:item/copper_boots",
+    "layer1": "onetwentyone:item/trims/boots_trim_lapis"
+  }
+}

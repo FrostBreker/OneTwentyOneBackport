@@ -3,12 +3,12 @@ package fr.frostbreker.onetwentyone.event;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.init.ModEnchantments;
 import fr.frostbreker.onetwentyone.item.MaceItem;
-import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.event.entity.player.CriticalHitEvent;
 import net.minecraftforge.eventbus.api.Event;
@@ -52,7 +52,7 @@ public final class MaceCombatEvents {
         LivingEntity target = event.getEntityLiving();
 
         float amount = event.getAmount();
-        if (attacker.fallDistance > 1.5F && !attacker.isFallFlying()) {
+        if (MaceItem.canSmash(attacker)) {
             Float crit = attacker instanceof Player ? CRIT_MULTIPLIER.remove(attacker) : null;
             amount += MaceItem.getSmashBonus(stack, attacker.fallDistance) * (crit != null ? crit : 1.0F);
         }

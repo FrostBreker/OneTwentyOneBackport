@@ -1,0 +1,17 @@
+{
+  "name": "onetwentyone:trial_chambers/decor/disposal",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwentyone:trial_chambers/decor/disposal",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

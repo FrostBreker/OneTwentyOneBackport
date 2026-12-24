@@ -1,0 +1,17 @@
+{
+  "type": "onetwentyone:insert_feature",
+  "enabled_by": "onetwentyone:spring_to_life",
+  "biomes": [
+    "minecraft:desert"
+  ],
+  "feature": "onetwentyone:patch_dry_grass_desert",
+  "before": [
+    "minecraft:brown_mushroom_normal",
+    "minecraft:patch_cactus_desert",
+    "minecraft:patch_dead_bush_2",
+    "minecraft:patch_pumpkin",
+    "minecraft:patch_sugar_cane_desert",
+    "minecraft:red_mushroom_normal",
+    "onetwentyone:patch_cactus_desert"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "name": "onetwentyone:trial_chambers/chamber/entrance_cap",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwentyone:trial_chambers/chamber/entrance_cap",
+        "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}
