@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/tinted_cross",
+  "textures": {
+    "cross": "onetwentyone:block/bush"
+  },
+  "render_type": "minecraft:cutout"
+}

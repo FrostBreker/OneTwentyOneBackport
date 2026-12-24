@@ -505,5 +505,14 @@
   "item.onetwentyone.pale_oak_chest_boat": "Bateau de stockage en chêne pâle",
   "item.onetwentyone.resin_brick": "Brique de résine",
   "item.onetwentyone.resin_clump": "Amas de résine",
-  "trim_material.onetwentyone.resin": "En résine"
+  "trim_material.onetwentyone.resin": "En résine",
+  "block.onetwentyone.bush": "Buisson",
+  "block.onetwentyone.cactus_flower": "Fleur de cactus",
+  "block.onetwentyone.firefly_bush": "Buisson à lucioles",
+  "block.onetwentyone.leaf_litter": "Tas de feuilles",
+  "block.onetwentyone.short_dry_grass": "Herbes courtes sèches",
+  "block.onetwentyone.tall_dry_grass": "Hautes herbes sèches",
+  "block.onetwentyone.wildflowers": "Fleurs sauvages",
+  "item.onetwentyone.blue_egg": "Oeuf bleu",
+  "item.onetwentyone.brown_egg": "Oeuf brun"
 }

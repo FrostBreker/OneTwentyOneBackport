@@ -4,6 +4,22 @@
     {
       "id": "onetwentyone:resin_clump",
       "required": false
+    },
+    {
+      "id": "onetwentyone:bush",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:short_dry_grass",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:tall_dry_grass",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:leaf_litter",
+      "required": false
     }
   ]
 }

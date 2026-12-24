@@ -1,0 +1,12 @@
+{
+  "type": "onetwentyone:set_spawn",
+  "biomes": [
+    "minecraft:badlands",
+    "minecraft:eroded_badlands",
+    "minecraft:wooded_badlands"
+  ],
+  "entity": "minecraft:cow",
+  "weight": 8,
+  "min": 4,
+  "max": 4
+}

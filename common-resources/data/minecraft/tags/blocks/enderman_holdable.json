@@ -4,6 +4,10 @@
     {
       "id": "onetwentyone:closed_eyeblossom",
       "required": false
+    },
+    {
+      "id": "onetwentyone:cactus_flower",
+      "required": false
     }
   ]
 }

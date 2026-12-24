@@ -503,5 +503,14 @@
   "item.onetwentyone.pale_oak_chest_boat": "Pale Oak Boat with Chest",
   "item.onetwentyone.resin_brick": "Resin Brick",
   "item.onetwentyone.resin_clump": "Resin Clump",
-  "trim_material.onetwentyone.resin": "Resin Material"
+  "trim_material.onetwentyone.resin": "Resin Material",
+  "block.onetwentyone.bush": "Bush",
+  "block.onetwentyone.cactus_flower": "Cactus Flower",
+  "block.onetwentyone.firefly_bush": "Firefly Bush",
+  "block.onetwentyone.leaf_litter": "Leaf Litter",
+  "block.onetwentyone.short_dry_grass": "Short Dry Grass",
+  "block.onetwentyone.tall_dry_grass": "Tall Dry Grass",
+  "block.onetwentyone.wildflowers": "Wildflowers",
+  "item.onetwentyone.blue_egg": "Blue Egg",
+  "item.onetwentyone.brown_egg": "Brown Egg"
 }

@@ -34,6 +34,7 @@ public final class WolfEvents {
                 event.setSpawnData(new Pack(WolfVariant.forBiome(event.getLevel().getBiome(wolf.blockPosition()))));
             }
             ((WolfExtras) wolf).onetwentyone$setVariant(((Pack) event.getSpawnData()).variant);
+            ((WolfExtras) wolf).onetwentyone$setVoice(WolfVoice.random(wolf.getRandom()));
         }
     }
 

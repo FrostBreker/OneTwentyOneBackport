@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:wildflowers",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:leaf_litter",
+      "required": false
+    }
+  ]
+}

@@ -5,6 +5,7 @@ import fr.frostbreker.onetwentyone.init.ModItems;
 import fr.frostbreker.onetwentyone.init.ModSounds;
 import fr.frostbreker.onetwentyone.wolf.WolfExtras;
 import fr.frostbreker.onetwentyone.wolf.WolfVariant;
+import fr.frostbreker.onetwentyone.wolf.WolfVoice;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
@@ -42,6 +43,8 @@ public abstract class WolfMixin extends TamableAnimal implements WolfExtras {
     @Unique
     private WolfVariant onetwentyone$variant;
     @Unique
+    private WolfVoice onetwentyone$voice;
+    @Unique
     private ItemStack onetwentyone$armor;
     @Unique
     private boolean onetwentyone$loading;
@@ -61,6 +64,16 @@ public abstract class WolfMixin extends TamableAnimal implements WolfExtras {
     }
 
     @Override
+    public WolfVoice onetwentyone$getVoice() {
+        return this.onetwentyone$voice == null ? WolfVoice.CLASSIC : this.onetwentyone$voice;
+    }
+
+    @Override
+    public void onetwentyone$setVoice(WolfVoice voice) {
+        this.onetwentyone$voice = voice;
+    }
+
+    @Override
     public ItemStack onetwentyone$getArmor() {
         return this.onetwentyone$armor == null ? ItemStack.EMPTY : this.onetwentyone$armor;
     }
@@ -75,6 +88,7 @@ public abstract class WolfMixin extends TamableAnimal implements WolfExtras {
         if (this.onetwentyone$variant != null) {
             tag.putString("variant", "minecraft:" + this.onetwentyone$variant.id());
         }
+        tag.putString("sound_variant", "minecraft:" + this.onetwentyone$getVoice().id());
         if (!this.onetwentyone$getArmor().isEmpty()) {
             tag.put(ONETWENTYONE_ARMOR, this.onetwentyone$armor.save(new CompoundTag()));
         }
@@ -94,6 +108,7 @@ public abstract class WolfMixin extends TamableAnimal implements WolfExtras {
             this.setHealth(this.getMaxHealth());
         }
         this.onetwentyone$variant = WolfVariant.byName(tag.getString("variant"));
+        this.onetwentyone$voice = WolfVoice.byName(tag.getString("sound_variant"));
         CompoundTag old = this.getPersistentData();
         if (old.contains(ONETWENTYONE_OLD_ARMOR)) {
             this.onetwentyone$armor = ItemStack.of(old.getCompound(ONETWENTYONE_OLD_ARMOR));
@@ -119,6 +134,7 @@ public abstract class WolfMixin extends TamableAnimal implements WolfExtras {
         if (child != null && other instanceof Wolf otherWolf) {
             Wolf self = (Wolf) (Object) this;
             ((WolfExtras) child).onetwentyone$setVariant(WolfExtras.variant(this.random.nextBoolean() ? self : otherWolf));
+            ((WolfExtras) child).onetwentyone$setVoice(WolfVoice.random(this.random));
             if (this.isTame()) {
                 child.setCollarColor((this.random.nextBoolean() ? self : otherWolf).getCollarColor());
             }
@@ -130,6 +146,11 @@ public abstract class WolfMixin extends TamableAnimal implements WolfExtras {
         if (WolfExtras.absorbs((Wolf) (Object) this, source)) {
             info.setReturnValue(ModSounds.WOLF_ARMOR_DAMAGE.get());
         }
+    }
+
+    @Inject(method = {"getAmbientSound", "getHurtSound", "getDeathSound"}, at = @At("RETURN"), cancellable = true)
+    private void onetwentyone$speak(CallbackInfoReturnable<SoundEvent> info) {
+        info.setReturnValue(this.onetwentyone$getVoice().say(info.getReturnValue()));
     }
 
     /** A wolf whines below half of its health, and that is now 20 points. */

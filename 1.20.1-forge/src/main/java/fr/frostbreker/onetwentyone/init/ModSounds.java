@@ -1,6 +1,7 @@
 package fr.frostbreker.onetwentyone.init;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraftforge.common.util.ForgeSoundType;
@@ -502,6 +503,11 @@ public final class ModSounds {
     public static SoundEvent event(String name) {
         return EVENTS.computeIfAbsent(name, key -> SoundEvent.createVariableRangeEvent(OneTwentyOneMod.id(key)));
     }
+
+    /** The name that the sound engine of the game skips without a warning. */
+    private static final SoundEvent SILENCE = SoundEvent.createVariableRangeEvent(new ResourceLocation("intentionally_empty"));
+    /** Only breaking and placing it makes a sound. */
+    public static final SoundType CACTUS_FLOWER_TYPE = new ForgeSoundType(1.0F, 1.0F, CACTUS_FLOWER_BREAK, () -> SILENCE, CACTUS_FLOWER_PLACE, () -> SILENCE, () -> SILENCE);
 
     private static SoundType type(RegistryObject<SoundEvent> breaking, RegistryObject<SoundEvent> step, RegistryObject<SoundEvent> place,
                                   RegistryObject<SoundEvent> hit, RegistryObject<SoundEvent> fall) {

@@ -261,7 +261,7 @@ public final class PaleGarden {
     @SafeVarargs
     public static void compost(float chance, RegistryObject<Block>... blocks) {
         for (RegistryObject<Block> block : blocks) {
-            ComposterBlock.COMPOSTABLES.put(block.get(), chance);
+            ComposterBlock.COMPOSTABLES.put(block.get().asItem(), chance);
         }
     }
 

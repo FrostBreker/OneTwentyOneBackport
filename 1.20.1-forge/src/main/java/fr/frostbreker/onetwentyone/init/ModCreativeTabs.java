@@ -4,6 +4,7 @@ import fr.frostbreker.frostbackport.api.BackportTags;
 import fr.frostbreker.frostbackport.api.CreativeVisibilityHelper;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.garden.PaleGarden;
+import fr.frostbreker.onetwentyone.spring.SpringToLife;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
@@ -90,6 +91,9 @@ public final class ModCreativeTabs {
                         }
                         for (ItemLike item : PaleGarden.creativeItems()) {
                             CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), PaleGarden.FEATURE);
+                        }
+                        for (ItemLike item : SpringToLife.creativeItems()) {
+                            CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), SpringToLife.FEATURE);
                         }
                     })
                     .build());

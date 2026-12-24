@@ -1,0 +1,8 @@
+{
+  "type": "onetwentyone:set_spawn",
+  "biomes": "minecraft:desert",
+  "entity": "minecraft:rabbit",
+  "weight": 12,
+  "min": 2,
+  "max": 3
+}

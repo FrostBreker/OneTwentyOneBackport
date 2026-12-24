@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "minecraft:egg",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:blue_egg",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:brown_egg",
+      "required": false
+    }
+  ]
+}

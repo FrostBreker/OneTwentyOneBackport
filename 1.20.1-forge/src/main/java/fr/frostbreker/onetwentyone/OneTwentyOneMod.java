@@ -21,6 +21,7 @@ import fr.frostbreker.onetwentyone.item.WindChargeItem;
 import fr.frostbreker.onetwentyone.mixin.ItemAccessor;
 import fr.frostbreker.onetwentyone.mixin.ParrotAccessor;
 import fr.frostbreker.onetwentyone.network.ModNetwork;
+import fr.frostbreker.onetwentyone.spring.SpringToLife;
 import fr.frostbreker.onetwentyone.worldgen.SpawnChange;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
@@ -56,6 +57,7 @@ public class OneTwentyOneMod {
         ModCreativeTabs.register(modEventBus);
 
         PaleGarden.register(modEventBus);
+        SpringToLife.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 
@@ -81,6 +83,7 @@ public class OneTwentyOneMod {
         BackportCapabilities.registerFeature("onetwentyone:music_discs");
         BackportCapabilities.registerFeature(PaleGarden.FEATURE);
         BackportCapabilities.bindEntity(PaleGarden.FEATURE, id("creaking"));
+        BackportCapabilities.registerFeature(SpringToLife.FEATURE);
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -94,6 +97,7 @@ public class OneTwentyOneMod {
             DispenserBlock.registerBehavior(Items.BRUSH, new BrushDispenseBehavior());
             DispenserBlock.registerBehavior(ModItems.WIND_CHARGE.get(), WindChargeItem.DISPENSE);
             PaleGarden.setup();
+            SpringToLife.setup();
             ArmorTrimApi.registerMaterial(id("resin"), ItemTags.create(id("trim_resin")), 0xFC7812);
             ParrotAccessor.getMobSounds().put(ModEntities.BOGGED.get(), ModSounds.PARROT_IMITATE_BOGGED.get());
             ParrotAccessor.getMobSounds().put(ModEntities.BREEZE.get(), ModSounds.PARROT_IMITATE_BREEZE.get());

@@ -23,6 +23,10 @@ public interface WolfExtras {
 
     void onetwentyone$setVariant(WolfVariant variant);
 
+    WolfVoice onetwentyone$getVoice();
+
+    void onetwentyone$setVoice(WolfVoice voice);
+
     ItemStack onetwentyone$getArmor();
 
     void onetwentyone$setArmor(ItemStack armor);

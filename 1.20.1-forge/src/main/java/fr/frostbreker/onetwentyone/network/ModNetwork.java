@@ -41,6 +41,11 @@ public final class ModNetwork {
                 TrialEvents::decode,
                 TrialEvents::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(packetId++, ClimateSyncPacket.class,
+                ClimateSyncPacket::encode,
+                ClimateSyncPacket::decode,
+                ClimateSyncPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 
     public static void sendTo(ServerPlayer player, Object packet) {

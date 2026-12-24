@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_leaf_litter_4",
+  "textures": {
+    "texture": "onetwentyone:block/leaf_litter"
+  },
+  "render_type": "minecraft:cutout"
+}

@@ -1,0 +1,23 @@
+{
+  "type": "onetwentyone:insert_feature",
+  "enabled_by": "onetwentyone:spring_to_life",
+  "biomes": [
+    "minecraft:birch_forest",
+    "minecraft:old_growth_birch_forest"
+  ],
+  "feature": "onetwentyone:wildflowers_birch_forest",
+  "before": [
+    "minecraft:birch_tall",
+    "minecraft:brown_mushroom_normal",
+    "minecraft:flower_default",
+    "minecraft:patch_grass_forest",
+    "minecraft:patch_pumpkin",
+    "minecraft:patch_sugar_cane",
+    "minecraft:red_mushroom_normal",
+    "minecraft:trees_birch",
+    "onetwentyone:birch_tall",
+    "onetwentyone:patch_bush",
+    "onetwentyone:patch_firefly_bush_near_water",
+    "onetwentyone:trees_birch"
+  ]
+}
