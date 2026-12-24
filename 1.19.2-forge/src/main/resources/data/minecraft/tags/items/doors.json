@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "onetwentyone:copper_door",
+    "onetwentyone:exposed_copper_door",
+    "onetwentyone:weathered_copper_door",
+    "onetwentyone:oxidized_copper_door",
+    "onetwentyone:waxed_copper_door",
+    "onetwentyone:waxed_exposed_copper_door",
+    "onetwentyone:waxed_weathered_copper_door",
+    "onetwentyone:waxed_oxidized_copper_door"
+  ]
+}

@@ -1,105 +1,122 @@
 package fr.frostbreker.onetwentyone.client.model;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.entity.BreezeEntity;
-import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
-import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.AnimationState;
 
-/**
- * Official-UV Minecraft 1.21 Breeze model (32x32 breeze.png + 128x128 breeze_wind.png layer).
- */
-public class BreezeModel extends EntityModel<BreezeEntity> {
-    public static final ModelLayerLocation LAYER_LOCATION =
-            new ModelLayerLocation(new ResourceLocation(OneTwentyOneMod.MOD_ID, "breeze"), "main");
-    public static final ModelLayerLocation WIND_LAYER_LOCATION =
-            new ModelLayerLocation(new ResourceLocation(OneTwentyOneMod.MOD_ID, "breeze"), "wind");
+import java.util.Map;
 
+/** The Breeze of 1.21: a head, three rods and a body of wind in three storeys. The wind has a texture and a layer of its own. */
+public class BreezeModel extends HierarchicalModel<BreezeEntity> {
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(OneTwentyOneMod.id("breeze"), "main");
+    public static final ModelLayerLocation WIND_LAYER_LOCATION = new ModelLayerLocation(OneTwentyOneMod.id("breeze"), "wind");
+    private static final Map<String, EntityAnimation> ANIMATIONS = EntityAnimation.load("breeze");
+
+    public final ModelPart head;
+    public final ModelPart eyes;
+    public final ModelPart rods;
+    public final ModelPart wind;
     private final ModelPart root;
-    private final ModelPart head;
-    private final ModelPart rods;
-    private final ModelPart windBody;
+    private final ModelPart windBottom;
+    private final ModelPart windMid;
+    private final ModelPart windTop;
 
     public BreezeModel(ModelPart root) {
+        super(RenderType::entityTranslucent);
         this.root = root;
-        this.head = root.hasChild("head") ? root.getChild("head") : null;
-        this.rods = root.hasChild("rods") ? root.getChild("rods") : null;
-        this.windBody = root.hasChild("wind_body") ? root.getChild("wind_body") : null;
+        this.wind = root.getChild("wind_body");
+        this.windBottom = this.wind.getChild("wind_bottom");
+        this.windMid = this.windBottom.getChild("wind_mid");
+        this.windTop = this.windMid.getChild("wind_top");
+        this.head = root.getChild("body").getChild("head");
+        this.eyes = this.head.getChild("eyes");
+        this.rods = root.getChild("body").getChild("rods");
     }
 
     public static LayerDefinition createBodyLayer() {
-        MeshDefinition mesh = new MeshDefinition();
-        PartDefinition root = mesh.getRoot();
-
-        PartDefinition head = root.addOrReplaceChild("head",
-                CubeListBuilder.create()
-                        .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F)
-                        .texOffs(4, 24).addBox(-5.0F, -5.0F, -4.2F, 10.0F, 3.0F, 4.0F),
-                PartPose.offset(0.0F, 4.0F, 0.0F));
-        head.addOrReplaceChild("eyes",
-                CubeListBuilder.create()
-                        .texOffs(4, 24).addBox(-5.0F, -5.0F, -4.2F, 10.0F, 3.0F, 4.0F, new CubeDeformation(0.05F)),
-                PartPose.ZERO);
-
-        PartDefinition rods = root.addOrReplaceChild("rods", CubeListBuilder.create(), PartPose.offset(0.0F, 8.0F, 0.0F));
-        for (int i = 0; i < 3; i++) {
-            float angle = i * ((float) Math.PI * 2.0F / 3.0F);
-            float rx = Mth.sin(angle) * 5.0F;
-            float rz = Mth.cos(angle) * 5.0F;
-            rods.addOrReplaceChild("rod_" + i,
-                    CubeListBuilder.create().texOffs(0, 17).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 8.0F, 2.0F),
-                    PartPose.offsetAndRotation(rx, -2.0F, rz, 0.35F, angle, 0.0F));
-        }
-
-        return LayerDefinition.create(mesh, 32, 32);
+        return createLayer(32, 32);
     }
 
     public static LayerDefinition createWindLayer() {
+        return createLayer(128, 128);
+    }
+
+    private static LayerDefinition createLayer(int width, int height) {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition rods = body.addOrReplaceChild("rods", CubeListBuilder.create(), PartPose.offset(0.0F, 8.0F, 0.0F));
+        CubeListBuilder rod = CubeListBuilder.create().texOffs(0, 17).addBox(-1.0F, 0.0F, -3.0F, 2.0F, 8.0F, 2.0F);
+        rods.addOrReplaceChild("rod_1", rod, PartPose.offsetAndRotation(2.5981F, -3.0F, 1.5F, -2.7489F, -1.0472F, 3.1416F));
+        rods.addOrReplaceChild("rod_2", rod, PartPose.offsetAndRotation(-2.5981F, -3.0F, 1.5F, -2.7489F, 1.0472F, 3.1416F));
+        rods.addOrReplaceChild("rod_3", rod, PartPose.offsetAndRotation(0.0F, -3.0F, -3.0F, 0.3927F, 0.0F, 0.0F));
+        CubeListBuilder face = CubeListBuilder.create()
+                .texOffs(4, 24).addBox(-5.0F, -5.0F, -4.2F, 10.0F, 3.0F, 4.0F)
+                .texOffs(0, 0).addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F);
+        PartDefinition head = body.addOrReplaceChild("head", face, PartPose.offset(0.0F, 4.0F, 0.0F));
+        head.addOrReplaceChild("eyes", face, PartPose.ZERO);
 
-        PartDefinition windBody = root.addOrReplaceChild("wind_body", CubeListBuilder.create(), PartPose.offset(0.0F, 0.0F, 0.0F));
-        windBody.addOrReplaceChild("wind_bottom",
-                CubeListBuilder.create().texOffs(1, 83).addBox(-2.5F, -7.0F, -2.5F, 5.0F, 7.0F, 5.0F),
-                PartPose.offset(0.0F, 24.0F, 0.0F));
-        windBody.addOrReplaceChild("wind_mid",
-                CubeListBuilder.create().texOffs(74, 28).addBox(-6.0F, -6.0F, -6.0F, 12.0F, 6.0F, 12.0F),
-                PartPose.offset(0.0F, 17.0F, 0.0F));
-        windBody.addOrReplaceChild("wind_top",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-9.0F, -8.0F, -9.0F, 18.0F, 8.0F, 18.0F),
-                PartPose.offset(0.0F, 11.0F, 0.0F));
+        PartDefinition wind = root.addOrReplaceChild("wind_body", CubeListBuilder.create(), PartPose.ZERO);
+        PartDefinition bottom = wind.addOrReplaceChild("wind_bottom",
+                CubeListBuilder.create().texOffs(1, 83).addBox(-2.5F, -7.0F, -2.5F, 5.0F, 7.0F, 5.0F), PartPose.offset(0.0F, 24.0F, 0.0F));
+        PartDefinition mid = bottom.addOrReplaceChild("wind_mid", CubeListBuilder.create()
+                .texOffs(74, 28).addBox(-6.0F, -6.0F, -6.0F, 12.0F, 6.0F, 12.0F)
+                .texOffs(78, 32).addBox(-4.0F, -6.0F, -4.0F, 8.0F, 6.0F, 8.0F)
+                .texOffs(49, 71).addBox(-2.5F, -6.0F, -2.5F, 5.0F, 6.0F, 5.0F), PartPose.offset(0.0F, -7.0F, 0.0F));
+        mid.addOrReplaceChild("wind_top", CubeListBuilder.create()
+                .texOffs(0, 0).addBox(-9.0F, -8.0F, -9.0F, 18.0F, 8.0F, 18.0F)
+                .texOffs(6, 6).addBox(-6.0F, -8.0F, -6.0F, 12.0F, 8.0F, 12.0F)
+                .texOffs(105, 57).addBox(-2.5F, -8.0F, -2.5F, 5.0F, 8.0F, 5.0F), PartPose.offset(0.0F, -6.0F, 0.0F));
+        return LayerDefinition.create(mesh, width, height);
+    }
 
-        return LayerDefinition.create(mesh, 128, 128);
+    /** Shows only these parts of the model. */
+    public BreezeModel show(ModelPart... parts) {
+        this.head.visible = false;
+        this.eyes.visible = false;
+        this.rods.visible = false;
+        this.wind.visible = false;
+        for (ModelPart part : parts) {
+            part.visible = true;
+        }
+        return this;
     }
 
     @Override
-    public void setupAnim(BreezeEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        if (this.head != null) {
-            this.head.yRot = netHeadYaw * ((float) Math.PI / 180F);
-            this.head.xRot = headPitch * ((float) Math.PI / 180F);
-            this.head.y = 4.0F + Mth.sin(ageInTicks * 0.25F) * 1.2F;
-        }
-        if (this.rods != null) {
-            this.rods.yRot = ageInTicks * 0.22F;
-            this.rods.y = 8.0F + Mth.cos(ageInTicks * 0.25F) * 1.0F;
-        }
-        if (this.windBody != null) {
-            this.windBody.yRot = -ageInTicks * 0.18F;
-        }
+    public ModelPart root() {
+        return this.root;
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, float r, float g, float b, float a) {
-        this.root.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
+    public void setupAnim(BreezeEntity breeze, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
+        this.root.getAllParts().forEach(ModelPart::resetPose);
+        float turn = age * (float) Math.PI * -0.1F;
+        this.windTop.x = Mth.cos(turn) * 0.6F;
+        this.windTop.z = Mth.sin(turn) * 0.6F;
+        this.windMid.x = Mth.sin(turn) * 0.4F;
+        this.windMid.z = Mth.cos(turn) * 0.8F;
+        this.windBottom.x = Mth.cos(turn) * -0.25F;
+        this.windBottom.z = Mth.sin(turn) * -0.25F;
+        this.head.y = 4.0F + Mth.cos(turn) / 4.0F;
+        this.rods.yRot = -turn;
+        this.play(breeze.shoot, "shoot", age);
+        this.play(breeze.slide, "slide", age);
+        this.play(breeze.slideBack, "slide_back", age);
+        this.play(breeze.longJump, "jump", age);
+    }
+
+    private void play(AnimationState state, String name, float age) {
+        state.updateTime(age, 1.0F);
+        state.ifStarted(running -> ANIMATIONS.get(name).apply(part -> this.getAnyDescendantWithName(part).orElse(null), running.getAccumulatedTime(), 1.0F));
     }
 }

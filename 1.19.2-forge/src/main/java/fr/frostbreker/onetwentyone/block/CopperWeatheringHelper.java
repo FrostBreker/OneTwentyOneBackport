@@ -46,4 +46,9 @@ public final class CopperWeatheringHelper {
     public static Optional<Block> getUnwaxed(Block block) {
         return Optional.ofNullable(WAXABLES.inverse().get(block));
     }
+
+    /** True for the exposed, weathered and oxidized blocks, waxed or not. */
+    public static boolean isOxidized(Block block) {
+        return getPreviousOxidation(getUnwaxed(block).orElse(block)).isPresent();
+    }
 }

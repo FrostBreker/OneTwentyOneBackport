@@ -4,7 +4,7 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.entity.ArmadilloEntity;
-import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -13,31 +13,30 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
+import net.minecraft.world.entity.AnimationState;
 
-/**
- * Official-UV Minecraft 1.21 Armadillo model (64x64 armadillo.png), including rolled-up shell cube!
- */
-public class ArmadilloModel extends EntityModel<ArmadilloEntity> {
-    public static final ModelLayerLocation LAYER_LOCATION =
-            new ModelLayerLocation(new ResourceLocation(OneTwentyOneMod.MOD_ID, "armadillo"), "main");
+import java.util.Map;
 
+/** The armadillo of 1.21. In its shell only the ball, the front legs and the head are drawn, as the animations need them. */
+public class ArmadilloModel extends HierarchicalModel<ArmadilloEntity> {
+    public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(OneTwentyOneMod.id("armadillo"), "main");
+    private static final Map<String, EntityAnimation> ANIMATIONS = EntityAnimation.load("armadillo");
+    private static final float BABY_SCALE = 0.6F;
+
+    private final ModelPart root;
     private final ModelPart body;
     private final ModelPart head;
     private final ModelPart tail;
-    private final ModelPart leftFrontLeg;
-    private final ModelPart rightFrontLeg;
     private final ModelPart leftHindLeg;
     private final ModelPart rightHindLeg;
     private final ModelPart cube;
 
     public ArmadilloModel(ModelPart root) {
+        this.root = root;
         this.body = root.getChild("body");
         this.head = this.body.getChild("head");
         this.tail = this.body.getChild("tail");
-        this.leftFrontLeg = root.getChild("left_front_leg");
-        this.rightFrontLeg = root.getChild("right_front_leg");
         this.leftHindLeg = root.getChild("left_hind_leg");
         this.rightHindLeg = root.getChild("right_hind_leg");
         this.cube = root.getChild("cube");
@@ -46,78 +45,75 @@ public class ArmadilloModel extends EntityModel<ArmadilloEntity> {
     public static LayerDefinition createBodyLayer() {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
-
-        PartDefinition body = root.addOrReplaceChild("body",
-                CubeListBuilder.create()
-                        .texOffs(0, 20).addBox(-4.0F, -7.0F, -10.0F, 8.0F, 8.0F, 12.0F, new CubeDeformation(0.3F))
-                        .texOffs(0, 40).addBox(-4.0F, -7.0F, -10.0F, 8.0F, 8.0F, 12.0F),
-                PartPose.offset(0.0F, 21.0F, 4.0F));
-
-        body.addOrReplaceChild("tail",
-                CubeListBuilder.create().texOffs(44, 53).addBox(-0.5F, -0.0865F, 0.0933F, 1.0F, 6.0F, 5.0F),
+        PartDefinition body = root.addOrReplaceChild("body", CubeListBuilder.create()
+                .texOffs(0, 20).addBox(-4.0F, -7.0F, -10.0F, 8.0F, 8.0F, 12.0F, new CubeDeformation(0.3F))
+                .texOffs(0, 40).addBox(-4.0F, -7.0F, -10.0F, 8.0F, 8.0F, 12.0F), PartPose.offset(0.0F, 21.0F, 4.0F));
+        body.addOrReplaceChild("tail", CubeListBuilder.create().texOffs(44, 53).addBox(-0.5F, -0.0865F, 0.0933F, 1.0F, 6.0F, 1.0F),
                 PartPose.offsetAndRotation(0.0F, -3.0F, 1.0F, 0.5061F, 0.0F, 0.0F));
-
         PartDefinition head = body.addOrReplaceChild("head", CubeListBuilder.create(), PartPose.offset(0.0F, -2.0F, -11.0F));
-        head.addOrReplaceChild("head_cube",
-                CubeListBuilder.create().texOffs(43, 15).addBox(-1.5F, -1.0F, -1.0F, 3.0F, 5.0F, 2.0F),
-                PartPose.offsetAndRotation(0.0F, 0.0F, 0.0F, -0.3927F, 0.0F, 0.0F));
-        head.addOrReplaceChild("right_ear",
-                CubeListBuilder.create().texOffs(43, 10).addBox(-2.0F, -3.0F, 0.0F, 2.0F, 5.0F, 0.0F),
-                PartPose.offsetAndRotation(-1.5F, -1.0F, -0.5F, 0.1886F, -0.3864F, -0.0718F));
-        head.addOrReplaceChild("left_ear",
-                CubeListBuilder.create().texOffs(47, 10).addBox(0.0F, -3.0F, 0.0F, 2.0F, 5.0F, 0.0F),
-                PartPose.offsetAndRotation(1.5F, -1.0F, -0.5F, 0.1886F, 0.3864F, 0.0718F));
-
-        root.addOrReplaceChild("right_hind_leg",
-                CubeListBuilder.create().texOffs(51, 31).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F),
-                PartPose.offset(-2.0F, 21.0F, 4.0F));
-        root.addOrReplaceChild("left_hind_leg",
-                CubeListBuilder.create().texOffs(42, 31).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F),
-                PartPose.offset(2.0F, 21.0F, 4.0F));
-        root.addOrReplaceChild("right_front_leg",
-                CubeListBuilder.create().texOffs(51, 43).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F),
-                PartPose.offset(-2.0F, 21.0F, -2.0F));
-        root.addOrReplaceChild("left_front_leg",
-                CubeListBuilder.create().texOffs(42, 43).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F),
-                PartPose.offset(2.0F, 21.0F, -2.0F));
-
-        // Rolled-up ball shell
-        root.addOrReplaceChild("cube",
-                CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, -10.0F, -6.0F, 10.0F, 10.0F, 10.0F),
-                PartPose.offset(0.0F, 24.0F, 0.0F));
-
+        head.addOrReplaceChild("head_cube", CubeListBuilder.create().texOffs(43, 15).addBox(-1.5F, -1.0F, -1.0F, 3.0F, 5.0F, 2.0F),
+                PartPose.rotation(-0.3927F, 0.0F, 0.0F));
+        head.addOrReplaceChild("right_ear", CubeListBuilder.create(), PartPose.offset(-1.0F, -1.0F, 0.0F))
+                .addOrReplaceChild("right_ear_cube", CubeListBuilder.create().texOffs(43, 10).addBox(-2.0F, -3.0F, 0.0F, 2.0F, 5.0F, 0.0F),
+                        PartPose.offsetAndRotation(-0.5F, 0.0F, -0.6F, 0.1886F, -0.3864F, -0.0718F));
+        head.addOrReplaceChild("left_ear", CubeListBuilder.create(), PartPose.offset(1.0F, -2.0F, 0.0F))
+                .addOrReplaceChild("left_ear_cube", CubeListBuilder.create().texOffs(47, 10).addBox(0.0F, -3.0F, 0.0F, 2.0F, 5.0F, 0.0F),
+                        PartPose.offsetAndRotation(0.5F, 1.0F, -0.6F, 0.1886F, 0.3864F, 0.0718F));
+        leg(root, "right_hind_leg", 51, 31, -2.0F, 4.0F);
+        leg(root, "left_hind_leg", 42, 31, 2.0F, 4.0F);
+        leg(root, "right_front_leg", 51, 43, -2.0F, -4.0F);
+        leg(root, "left_front_leg", 42, 43, 2.0F, -4.0F);
+        root.addOrReplaceChild("cube", CubeListBuilder.create().texOffs(0, 0).addBox(-5.0F, -10.0F, -6.0F, 10.0F, 10.0F, 10.0F), PartPose.offset(0.0F, 24.0F, 0.0F));
         return LayerDefinition.create(mesh, 64, 64);
     }
 
-    @Override
-    public void setupAnim(ArmadilloEntity entity, float limbSwing, float limbSwingAmount, float ageInTicks, float netHeadYaw, float headPitch) {
-        boolean rolled = entity.isRolledUp();
-        this.cube.visible = rolled;
-        this.body.visible = !rolled;
-        this.leftFrontLeg.visible = !rolled;
-        this.rightFrontLeg.visible = !rolled;
-        this.leftHindLeg.visible = !rolled;
-        this.rightHindLeg.visible = !rolled;
-
-        if (!rolled) {
-            this.head.yRot = netHeadYaw * ((float) Math.PI / 180F);
-            this.head.xRot = headPitch * ((float) Math.PI / 180F);
-            this.tail.yRot = Mth.cos(ageInTicks * 0.15F) * 0.15F;
-            float swing = Mth.cos(limbSwing * 0.6662F) * 1.4F * limbSwingAmount;
-            this.leftFrontLeg.xRot = swing;
-            this.rightFrontLeg.xRot = -swing;
-            this.leftHindLeg.xRot = -swing;
-            this.rightHindLeg.xRot = swing;
-        }
+    private static void leg(PartDefinition root, String name, int u, int v, float x, float z) {
+        root.addOrReplaceChild(name, CubeListBuilder.create().texOffs(u, v).addBox(-1.0F, 0.0F, -1.0F, 2.0F, 3.0F, 2.0F), PartPose.offset(x, 21.0F, z));
     }
 
     @Override
-    public void renderToBuffer(PoseStack poseStack, VertexConsumer buffer, int packedLight, int packedOverlay, float r, float g, float b, float a) {
-        this.cube.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
-        this.body.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
-        this.leftFrontLeg.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
-        this.rightFrontLeg.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
-        this.leftHindLeg.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
-        this.rightHindLeg.render(poseStack, buffer, packedLight, packedOverlay, r, g, b, a);
+    public ModelPart root() {
+        return this.root;
+    }
+
+    @Override
+    public void setupAnim(ArmadilloEntity armadillo, float limbSwing, float limbSwingAmount, float age, float headYaw, float headPitch) {
+        this.root.getAllParts().forEach(ModelPart::resetPose);
+        boolean hidden = armadillo.shouldHideInShell();
+        this.body.skipDraw = hidden;
+        this.leftHindLeg.visible = !hidden;
+        this.rightHindLeg.visible = !hidden;
+        this.tail.visible = !hidden;
+        this.cube.visible = hidden;
+        if (!hidden) {
+            this.head.xRot = Mth.clamp(headPitch, -22.5F, 25.0F) * Mth.DEG_TO_RAD;
+            this.head.yRot = Mth.clamp(headYaw, -32.5F, 32.5F) * Mth.DEG_TO_RAD;
+        }
+        this.move("walk", (long) (limbSwing * 50.0F * 16.5F), Math.min(limbSwingAmount * 2.5F, 1.0F));
+        this.play(armadillo.rollOutAnimation, "roll_out", age);
+        this.play(armadillo.rollUpAnimation, "roll_up", age);
+        this.play(armadillo.peekAnimation, "peek", age);
+    }
+
+    private void play(AnimationState state, String name, float age) {
+        state.updateTime(age, 1.0F);
+        state.ifStarted(running -> this.move(name, running.getAccumulatedTime(), 1.0F));
+    }
+
+    private void move(String name, long milliseconds, float strength) {
+        ANIMATIONS.get(name).apply(part -> this.getAnyDescendantWithName(part).orElse(null), milliseconds, strength);
+    }
+
+    @Override
+    public void renderToBuffer(PoseStack pose, VertexConsumer buffer, int light, int overlay, float red, float green, float blue, float alpha) {
+        if (this.young) {
+            pose.pushPose();
+            pose.scale(BABY_SCALE, BABY_SCALE, BABY_SCALE);
+            pose.translate(0.0F, 16.02F / 16.0F, 0.0F);
+            this.root.render(pose, buffer, light, overlay, red, green, blue, alpha);
+            pose.popPose();
+        } else {
+            this.root.render(pose, buffer, light, overlay, red, green, blue, alpha);
+        }
     }
 }

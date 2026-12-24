@@ -1,10 +1,8 @@
 package fr.frostbreker.onetwentyone.block;
 
 import fr.frostbreker.onetwentyone.init.ModSounds;
-
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -45,8 +43,7 @@ public class CopperBulbBlock extends Block {
             BlockState updated = state;
             if (!state.getValue(POWERED)) {
                 updated = state.cycle(LIT);
-                level.playSound(null, pos, ModSounds.COPPER_BULB_TOGGLE.get(),
-                        SoundSource.BLOCKS, 1.0F, updated.getValue(LIT) ? 1.1F : 0.85F);
+                level.playSound(null, pos, updated.getValue(LIT) ? ModSounds.COPPER_BULB_TURN_ON.get() : ModSounds.COPPER_BULB_TURN_OFF.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
             }
             level.setBlock(pos, updated.setValue(POWERED, hasSignal), 3);
         }
@@ -64,6 +61,6 @@ public class CopperBulbBlock extends Block {
 
     @Override
     public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
-        return state.getValue(LIT) ? 15 : 0;
+        return level.getBlockState(pos).getValue(LIT) ? 15 : 0;
     }
 }

@@ -1,0 +1,13 @@
+{
+  "type": "onetwentyone:set_spawn",
+  "biomes": [
+    "minecraft:cold_ocean",
+    "minecraft:deep_cold_ocean",
+    "minecraft:frozen_ocean",
+    "minecraft:deep_frozen_ocean"
+  ],
+  "entity": "onetwentyone:nautilus",
+  "weight": 2,
+  "min": 1,
+  "max": 1
+}

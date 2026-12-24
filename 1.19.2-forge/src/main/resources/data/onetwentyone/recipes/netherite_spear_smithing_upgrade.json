@@ -1,0 +1,18 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:mounts_of_mayhem"
+    }
+  ],
+  "type": "minecraft:smithing",
+  "base": {
+    "item": "onetwentyone:diamond_spear"
+  },
+  "addition": {
+    "item": "minecraft:netherite_ingot"
+  },
+  "result": {
+    "item": "onetwentyone:netherite_spear"
+  }
+}

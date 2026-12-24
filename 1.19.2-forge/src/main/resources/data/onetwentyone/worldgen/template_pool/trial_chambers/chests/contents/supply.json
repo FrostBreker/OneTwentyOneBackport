@@ -1,0 +1,17 @@
+{
+  "name": "onetwentyone:trial_chambers/chests/contents/supply",
+  "elements": [
+    {
+      "element": {
+        "element_type": "minecraft:single_pool_element",
+        "location": "onetwentyone:trial_chambers/chests/supply",
+        "processors": {
+          "processors": []
+        },
+        "projection": "rigid"
+      },
+      "weight": 1
+    }
+  ],
+  "fallback": "minecraft:empty"
+}

@@ -1,0 +1,9 @@
+{
+  "type": "onetwentyone:set_spawn",
+  "biomes": "minecraft:wooded_badlands",
+  "entity": "minecraft:wolf",
+  "weight": 2,
+  "min": 4,
+  "max": 8,
+  "creature_spawn_probability": 0.04
+}

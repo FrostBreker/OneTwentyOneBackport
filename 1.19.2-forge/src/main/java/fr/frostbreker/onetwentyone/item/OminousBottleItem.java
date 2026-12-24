@@ -1,15 +1,16 @@
 package fr.frostbreker.onetwentyone.item;
 
-import net.minecraft.ChatFormatting;
+import fr.frostbreker.onetwentyone.init.ModItems;
+import fr.frostbreker.onetwentyone.init.ModSounds;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
+import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffectUtil;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -23,32 +24,40 @@ import net.minecraft.world.level.Level;
 import javax.annotation.Nullable;
 import java.util.List;
 
-/**
- * Minecraft 1.21 Ominous Bottle: grants Bad Omen for 1h40m (triggers Trial Omen near Trial Spawners).
- */
+/** Gives Bad Omen, of a level written in the bottle, for an hour and forty minutes. */
 public class OminousBottleItem extends Item {
-    private static final int DURATION_TICKS = 120000; // 100 minutes
+    private static final String AMPLIFIER = "ominous_bottle_amplifier";
 
     public OminousBottleItem(Properties properties) {
         super(properties);
     }
 
+    public static ItemStack withAmplifier(int amplifier) {
+        ItemStack stack = new ItemStack(ModItems.OMINOUS_BOTTLE.get());
+        if (amplifier > 0) {
+            stack.getOrCreateTag().putInt(AMPLIFIER, amplifier);
+        }
+        return stack;
+    }
+
+    private static MobEffectInstance omen(ItemStack stack) {
+        int amplifier = stack.getTag() == null ? 0 : Mth.clamp(stack.getTag().getInt(AMPLIFIER), 0, 4);
+        return new MobEffectInstance(MobEffects.BAD_OMEN, 120000, amplifier, false, false, true);
+    }
+
     @Override
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        if (entity instanceof ServerPlayer serverPlayer) {
-            CriteriaTriggers.CONSUME_ITEM.trigger(serverPlayer, stack);
-            serverPlayer.awardStat(Stats.ITEM_USED.get(this));
+        if (entity instanceof ServerPlayer player) {
+            CriteriaTriggers.CONSUME_ITEM.trigger(player, stack);
+            player.awardStat(Stats.ITEM_USED.get(this));
         }
-
         if (!level.isClientSide) {
-            int amplifier = stack.hasTag() ? Math.min(4, Math.max(0, stack.getTag().getInt("ominous_bottle_amplifier"))) : 0;
-            entity.addEffect(new MobEffectInstance(MobEffects.BAD_OMEN, DURATION_TICKS, amplifier, false, true, true));
+            level.playSound(null, entity.blockPosition(), ModSounds.OMINOUS_BOTTLE_DISPOSE.get(), entity.getSoundSource(), 1.0F, 1.0F);
+            entity.addEffect(omen(stack));
         }
-
         if (!(entity instanceof Player player) || !player.getAbilities().instabuild) {
             stack.shrink(1);
         }
-
         return stack;
     }
 
@@ -63,30 +72,17 @@ public class OminousBottleItem extends Item {
     }
 
     @Override
-    public SoundEvent getDrinkingSound() {
-        return SoundEvents.GENERIC_DRINK;
-    }
-
-    @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         return ItemUtils.startUsingInstantly(level, player, hand);
     }
 
     @Override
-    public boolean isFoil(ItemStack stack) {
-        return true;
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> tooltip, TooltipFlag flag) {
-        int amp = stack.hasTag() ? Math.min(4, Math.max(0, stack.getTag().getInt("ominous_bottle_amplifier"))) : 0;
-        String roman = switch (amp) {
-            case 1 -> "II";
-            case 2 -> "III";
-            case 3 -> "IV";
-            case 4 -> "V";
-            default -> "I";
-        };
-        tooltip.add(Component.literal("Bad Omen " + roman + " (1:40:00)").withStyle(ChatFormatting.BLUE));
+    public void appendHoverText(ItemStack stack, @Nullable Level level, List<Component> lines, TooltipFlag flag) {
+        MobEffectInstance omen = omen(stack);
+        Component name = Component.translatable(omen.getDescriptionId());
+        if (omen.getAmplifier() > 0) {
+            name = Component.translatable("potion.withAmplifier", name, Component.translatable("potion.potency." + omen.getAmplifier()));
+        }
+        lines.add(Component.translatable("potion.withDuration", name, MobEffectUtil.formatDuration(omen, 1.0F)).withStyle(omen.getEffect().getCategory().getTooltipFormatting()));
     }
 }
