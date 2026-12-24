@@ -3,6 +3,7 @@ package fr.frostbreker.onetwentyone.init;
 import fr.frostbreker.frostbackport.api.BackportTags;
 import fr.frostbreker.frostbackport.api.CreativeVisibilityHelper;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import fr.frostbreker.onetwentyone.bundle.Bundles;
 import fr.frostbreker.onetwentyone.copper.CopperAge;
 import fr.frostbreker.onetwentyone.garden.PaleGarden;
 import fr.frostbreker.onetwentyone.ghast.ChaseTheSkies;
@@ -101,6 +102,7 @@ public final class ModCreativeTabs {
                         for (ItemLike item : ChaseTheSkies.creativeItems()) {
                             CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), ChaseTheSkies.FEATURE);
                         }
+                        Bundles.fillTab(output);
                         for (ItemLike item : MountsOfMayhem.creativeItems()) {
                             CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), MountsOfMayhem.FEATURE);
                         }

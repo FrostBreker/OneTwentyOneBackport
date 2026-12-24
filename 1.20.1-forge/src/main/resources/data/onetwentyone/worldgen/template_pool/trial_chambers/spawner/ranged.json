@@ -1,15 +1,16 @@
 {
-  "name": "onetwentyone:trial_chambers/spawner/ranged",
-  "fallback": "minecraft:empty",
   "elements": [
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/spawner/connectors/ranged",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     }
-  ]
+  ],
+  "fallback": "minecraft:empty"
 }

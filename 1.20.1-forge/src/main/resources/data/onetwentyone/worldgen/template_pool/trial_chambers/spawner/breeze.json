@@ -1,15 +1,16 @@
 {
-  "name": "onetwentyone:trial_chambers/spawner/breeze",
-  "fallback": "minecraft:empty",
   "elements": [
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/spawner/connectors/breeze",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     }
-  ]
+  ],
+  "fallback": "minecraft:empty"
 }

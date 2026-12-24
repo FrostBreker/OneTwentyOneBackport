@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwentyone.garden;
 
+import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.garden.worldgen.CreakingHeartDecorator;
 import fr.frostbreker.onetwentyone.garden.worldgen.PaleMossDecorator;
@@ -166,6 +167,10 @@ public final class PaleGarden {
     public static final RegistryObject<Feature<SimpleBlockConfiguration>> PLANT = FEATURES.register("plant", () -> new PlantFeature(SimpleBlockConfiguration.CODEC));
 
     private PaleGarden() {
+    }
+
+    public static boolean isEnabled() {
+        return BackportCapabilities.isFeatureEnabled(FEATURE);
     }
 
     // --- properties ---------------------------------------------------------------------------------------------

@@ -3,6 +3,7 @@ package fr.frostbreker.onetwentyone;
 import com.mojang.logging.LogUtils;
 import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.frostbackport.api.BackportCapabilities;
+import fr.frostbreker.onetwentyone.bundle.Bundles;
 import fr.frostbreker.onetwentyone.copper.CopperAge;
 import fr.frostbreker.onetwentyone.garden.PaleGarden;
 import fr.frostbreker.onetwentyone.ghast.ChaseTheSkies;
@@ -25,7 +26,9 @@ import fr.frostbreker.onetwentyone.mixin.ItemAccessor;
 import fr.frostbreker.onetwentyone.mixin.ParrotAccessor;
 import fr.frostbreker.onetwentyone.mounts.MountsOfMayhem;
 import fr.frostbreker.onetwentyone.network.ModNetwork;
+import fr.frostbreker.onetwentyone.rule.WorldRules;
 import fr.frostbreker.onetwentyone.spring.SpringToLife;
+import fr.frostbreker.onetwentyone.water.WaterLife;
 import fr.frostbreker.onetwentyone.worldgen.SpawnChange;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
@@ -66,6 +69,9 @@ public class OneTwentyOneMod {
         CopperAge.register();
         MountsOfMayhem.register(modEventBus);
         LocatorBar.register(modEventBus);
+        Bundles.register(modEventBus);
+        WorldRules.register();
+        WaterLife.register();
 
         modEventBus.addListener(this::commonSetup);
 
@@ -118,6 +124,7 @@ public class OneTwentyOneMod {
             ChaseTheSkies.setup();
             CopperAge.setup();
             MountsOfMayhem.setup();
+            WorldRules.setup();
             ArmorTrimApi.registerMaterial(id("resin"), ItemTags.create(id("trim_resin")), 0xFC7812);
             ParrotAccessor.getMobSounds().put(ModEntities.BOGGED.get(), ModSounds.PARROT_IMITATE_BOGGED.get());
             ParrotAccessor.getMobSounds().put(ModEntities.BREEZE.get(), ModSounds.PARROT_IMITATE_BREEZE.get());

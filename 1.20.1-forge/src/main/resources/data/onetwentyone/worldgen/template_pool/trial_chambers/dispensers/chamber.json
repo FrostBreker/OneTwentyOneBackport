@@ -1,6 +1,4 @@
 {
-  "name": "onetwentyone:trial_chambers/dispensers/chamber",
-  "fallback": "minecraft:empty",
   "elements": [
     {
       "element": {
@@ -10,30 +8,37 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/dispensers/chamber",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/dispensers/wall_dispenser",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/dispensers/floor_dispenser",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     }
-  ]
+  ],
+  "fallback": "minecraft:empty"
 }

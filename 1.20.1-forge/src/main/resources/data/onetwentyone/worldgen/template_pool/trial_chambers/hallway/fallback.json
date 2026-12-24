@@ -1,42 +1,49 @@
 {
-  "name": "onetwentyone:trial_chambers/hallway/fallback",
-  "fallback": "minecraft:empty",
   "elements": [
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/hallway/rubble",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/hallway/rubble_chamber",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/hallway/rubble_thin",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/hallway/rubble_chamber_thin",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     }
-  ]
+  ],
+  "fallback": "minecraft:empty"
 }

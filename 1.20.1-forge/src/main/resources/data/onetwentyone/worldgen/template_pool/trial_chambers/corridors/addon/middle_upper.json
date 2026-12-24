@@ -1,6 +1,4 @@
 {
-  "name": "onetwentyone:trial_chambers/corridors/addon/middle_upper",
-  "fallback": "minecraft:empty",
   "elements": [
     {
       "element": {
@@ -10,48 +8,59 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/addon/open_walkway_upper",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 2
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/addon/chandelier_upper",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/addon/decoration_upper",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/addon/head_upper",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/addon/reward_upper",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     }
-  ]
+  ],
+  "fallback": "minecraft:empty"
 }

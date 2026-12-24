@@ -1,10 +1,8 @@
 {
-  "name": "onetwentyone:trial_chambers/corridor/slices",
-  "fallback": "minecraft:empty",
   "elements": [
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/straight_1",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
@@ -13,7 +11,7 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/straight_2",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
@@ -22,7 +20,7 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/straight_3",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
@@ -31,7 +29,7 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/straight_4",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
@@ -40,7 +38,7 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/straight_5",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
@@ -49,7 +47,7 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/straight_6",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
@@ -58,7 +56,7 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/straight_7",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
@@ -67,12 +65,13 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/straight_8",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
       },
       "weight": 2
     }
-  ]
+  ],
+  "fallback": "minecraft:empty"
 }

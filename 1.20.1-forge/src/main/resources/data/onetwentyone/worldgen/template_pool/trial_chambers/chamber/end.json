@@ -1,10 +1,8 @@
 {
-  "name": "onetwentyone:trial_chambers/chamber/end",
-  "fallback": "minecraft:empty",
   "elements": [
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/end_1",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
@@ -13,12 +11,13 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/corridor/end_2",
         "processors": "onetwentyone:trial_chambers_copper_bulb_degradation",
         "projection": "rigid"
       },
       "weight": 1
     }
-  ]
+  ],
+  "fallback": "minecraft:empty"
 }

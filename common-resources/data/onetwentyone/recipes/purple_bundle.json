@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:bundles_of_bravery"
+    }
+  ],
+  "type": "onetwentyone:crafting_transmute",
+  "category": "equipment",
+  "group": "bundle_dye",
+  "input": {
+    "tag": "minecraft:bundles"
+  },
+  "material": {
+    "item": "minecraft:purple_dye"
+  },
+  "result": {
+    "item": "onetwentyone:purple_bundle"
+  }
+}

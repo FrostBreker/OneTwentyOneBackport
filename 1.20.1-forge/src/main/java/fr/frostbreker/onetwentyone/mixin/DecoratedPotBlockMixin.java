@@ -3,6 +3,7 @@ package fr.frostbreker.onetwentyone.mixin;
 import fr.frostbreker.onetwentyone.init.ModParticles;
 import fr.frostbreker.onetwentyone.init.ModSounds;
 import fr.frostbreker.onetwentyone.pot.PotStorage;
+import fr.frostbreker.onetwentyone.rule.WorldRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerLevel;
@@ -79,7 +80,8 @@ public abstract class DecoratedPotBlockMixin extends BaseEntityBlock {
     @Override
     public void onProjectileHit(Level level, BlockState state, BlockHitResult hit, Projectile projectile) {
         BlockPos pos = hit.getBlockPos();
-        if (!level.isClientSide && projectile.mayInteract(level, pos) && projectile.getType().is(EntityTypeTags.IMPACT_PROJECTILES)) {
+        if (!level.isClientSide && projectile.mayInteract(level, pos) && projectile.getType().is(EntityTypeTags.IMPACT_PROJECTILES)
+                && WorldRules.allows(level, WorldRules.PROJECTILES_BREAK_BLOCKS)) {
             level.setBlock(pos, state.setValue(BlockStateProperties.CRACKED, true), 4);
             level.destroyBlock(pos, true, projectile);
         }

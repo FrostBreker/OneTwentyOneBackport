@@ -8,5 +8,6 @@
   "entity": "minecraft:sheep",
   "weight": 12,
   "min": 4,
-  "max": 4
+  "max": 4,
+  "creature_spawn_probability": 0.03
 }

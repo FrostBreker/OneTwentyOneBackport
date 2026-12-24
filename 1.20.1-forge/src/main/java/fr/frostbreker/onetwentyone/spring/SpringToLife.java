@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwentyone.spring;
 
+import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import com.mojang.serialization.Codec;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.garden.PaleGarden;
@@ -86,6 +87,10 @@ public final class SpringToLife {
     public static final RegistryObject<Codec<InsertFeature>> INSERT_FEATURE = MODIFIERS.register("insert_feature", () -> InsertFeature.CODEC);
 
     private SpringToLife() {
+    }
+
+    public static boolean isEnabled() {
+        return BackportCapabilities.isFeatureEnabled(FEATURE);
     }
 
     private static TagKey<Block> blockTag(String name) {

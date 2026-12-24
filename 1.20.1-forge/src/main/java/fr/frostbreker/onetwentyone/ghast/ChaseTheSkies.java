@@ -1,5 +1,6 @@
 package fr.frostbreker.onetwentyone.ghast;
 
+import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.init.ModBlocks;
 import fr.frostbreker.onetwentyone.init.ModEntities;
@@ -63,6 +64,10 @@ public final class ChaseTheSkies {
     }
 
     private ChaseTheSkies() {
+    }
+
+    public static boolean isEnabled() {
+        return BackportCapabilities.isFeatureEnabled(FEATURE);
     }
 
     /** Loads this class, and its objects with it, before the registries are filled. */

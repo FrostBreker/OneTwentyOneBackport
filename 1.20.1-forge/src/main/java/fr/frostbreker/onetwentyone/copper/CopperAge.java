@@ -152,6 +152,10 @@ public final class CopperAge {
     private CopperAge() {
     }
 
+    public static boolean isEnabled() {
+        return BackportCapabilities.isFeatureEnabled(FEATURE);
+    }
+
     private static BlockBehaviour.Properties torch() {
         return BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel(state -> 14).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY);
     }

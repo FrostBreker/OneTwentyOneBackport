@@ -1,6 +1,7 @@
 package fr.frostbreker.onetwentyone.network;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import fr.frostbreker.onetwentyone.bundle.BundleChoicePacket;
 import fr.frostbreker.onetwentyone.locator.WaypointPacket;
 import fr.frostbreker.onetwentyone.mounts.spear.SpearHitPacket;
 import fr.frostbreker.onetwentyone.mounts.spear.SpearStabPacket;
@@ -68,6 +69,11 @@ public final class ModNetwork {
                 SpearStabPacket::encode,
                 SpearStabPacket::decode,
                 SpearStabPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
+        CHANNEL.registerMessage(packetId++, BundleChoicePacket.class,
+                BundleChoicePacket::encode,
+                BundleChoicePacket::decode,
+                BundleChoicePacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 

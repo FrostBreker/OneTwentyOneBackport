@@ -1,6 +1,4 @@
 {
-  "name": "onetwentyone:trial_chambers/decor/chamber",
-  "fallback": "minecraft:empty",
   "elements": [
     {
       "element": {
@@ -10,12 +8,15 @@
     },
     {
       "element": {
-        "element_type": "onetwentyone:trial_chambers",
+        "element_type": "minecraft:single_pool_element",
         "location": "onetwentyone:trial_chambers/decor/undecorated_pot",
-        "processors": "minecraft:empty",
+        "processors": {
+          "processors": []
+        },
         "projection": "rigid"
       },
       "weight": 1
     }
-  ]
+  ],
+  "fallback": "minecraft:empty"
 }

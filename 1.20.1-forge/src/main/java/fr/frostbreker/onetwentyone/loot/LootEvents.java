@@ -46,8 +46,15 @@ public final class LootEvents {
                     event.setTable(horse);
                 }
             }
-            case "gameplay/piglin_bartering" -> addEntry(event.getTable(), ChaseTheSkies.DRIED_GHAST_ITEM.get(), DRIED_GHAST_WEIGHT, ChaseTheSkies.FEATURE);
+            case "gameplay/piglin_bartering" -> {
+                if (ChaseTheSkies.isEnabled()) {
+                    ChestLoot.add(event.getTable(), "main", LootItem.lootTableItem(ChaseTheSkies.DRIED_GHAST_ITEM.get()).setWeight(DRIED_GHAST_WEIGHT));
+                }
+            }
             default -> {
+                if (table.startsWith("chests/")) {
+                    ChestLoot.change(event.getTable(), table.substring("chests/".length()));
+                }
             }
         }
     }
@@ -55,16 +62,6 @@ public final class LootEvents {
     private static void inject(LootTable table, String path, String feature) {
         if (BackportCapabilities.isFeatureEnabled(feature)) {
             table.addPool(LootPool.lootPool().name("onetwentyone_" + path).add(LootTableReference.lootTableReference(OneTwentyOneMod.id("inject/" + path))).build());
-        }
-    }
-
-    private static void addEntry(LootTable table, ItemLike item, int weight, String feature) {
-        LootPool pool = table.getPool("main");
-        if (pool != null && BackportCapabilities.isFeatureEnabled(feature)) {
-            LootPoolAccessor access = (LootPoolAccessor) pool;
-            LootPoolEntryContainer[] entries = Arrays.copyOf(access.getEntries(), access.getEntries().length + 1);
-            entries[entries.length - 1] = LootItem.lootTableItem(item).setWeight(weight).build();
-            access.setEntries(entries);
         }
     }
 }

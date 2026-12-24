@@ -9,6 +9,7 @@ import fr.frostbreker.onetwentyone.trial.ChamberLoot;
 import fr.frostbreker.onetwentyone.trial.TrialEvents;
 import fr.frostbreker.onetwentyone.trial.TrialSpawnerConfig;
 import fr.frostbreker.onetwentyone.trial.TrialSpawnerState;
+import fr.frostbreker.onetwentyone.rule.WorldRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
@@ -145,7 +146,9 @@ public class TrialSpawnerBlockEntity extends BlockEntity {
     // --- server -------------------------------------------------------------------------------------------------
 
     public static void serverTick(Level level, BlockPos pos, BlockState state, TrialSpawnerBlockEntity spawner) {
-        spawner.tick((ServerLevel) level, pos);
+        if (WorldRules.allows(level, WorldRules.SPAWNERS)) {
+            spawner.tick((ServerLevel) level, pos);
+        }
     }
 
     private void tick(ServerLevel level, BlockPos pos) {
