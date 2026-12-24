@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:wooden_spear",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:stone_spear",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:copper_spear",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:iron_spear",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:golden_spear",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:diamond_spear",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:netherite_spear",
+      "required": false
+    }
+  ]
+}

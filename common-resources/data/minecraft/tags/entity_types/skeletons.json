@@ -1,6 +1,10 @@
 {
   "replace": false,
   "values": [
-    "onetwentyone:bogged"
+    "onetwentyone:bogged",
+    {
+      "id": "onetwentyone:parched",
+      "required": false
+    }
   ]
 }

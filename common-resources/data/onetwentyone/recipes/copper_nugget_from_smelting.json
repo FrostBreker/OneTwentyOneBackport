@@ -39,6 +39,12 @@
     },
     {
       "item": "onetwentyone:copper_horse_armor"
+    },
+    {
+      "item": "onetwentyone:copper_spear"
+    },
+    {
+      "item": "onetwentyone:copper_nautilus_armor"
     }
   ],
   "result": "onetwentyone:copper_nugget"

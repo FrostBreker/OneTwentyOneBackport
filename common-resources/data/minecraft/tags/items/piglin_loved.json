@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:golden_nautilus_armor",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:golden_spear",
+      "required": false
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import fr.frostbreker.onetwentyone.item.WindChargeItem;
 import fr.frostbreker.onetwentyone.locator.LocatorBar;
 import fr.frostbreker.onetwentyone.mixin.ItemAccessor;
 import fr.frostbreker.onetwentyone.mixin.ParrotAccessor;
+import fr.frostbreker.onetwentyone.mounts.MountsOfMayhem;
 import fr.frostbreker.onetwentyone.network.ModNetwork;
 import fr.frostbreker.onetwentyone.spring.SpringToLife;
 import fr.frostbreker.onetwentyone.worldgen.SpawnChange;
@@ -63,6 +64,7 @@ public class OneTwentyOneMod {
         SpringToLife.register(modEventBus);
         ChaseTheSkies.register();
         CopperAge.register();
+        MountsOfMayhem.register(modEventBus);
         LocatorBar.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
@@ -94,6 +96,10 @@ public class OneTwentyOneMod {
         BackportCapabilities.registerFeature(LocatorBar.FEATURE);
         BackportCapabilities.registerFeature(CopperAge.FEATURE);
         BackportCapabilities.bindEntity(CopperAge.FEATURE, id("copper_golem"));
+        BackportCapabilities.registerFeature(MountsOfMayhem.FEATURE);
+        for (String mob : new String[]{"camel_husk", "parched", "nautilus", "zombie_nautilus"}) {
+            BackportCapabilities.bindEntity(MountsOfMayhem.FEATURE, id(mob));
+        }
         BackportCapabilities.bindEntity(ChaseTheSkies.FEATURE, id("happy_ghast"));
     }
 
@@ -111,6 +117,7 @@ public class OneTwentyOneMod {
             SpringToLife.setup();
             ChaseTheSkies.setup();
             CopperAge.setup();
+            MountsOfMayhem.setup();
             ArmorTrimApi.registerMaterial(id("resin"), ItemTags.create(id("trim_resin")), 0xFC7812);
             ParrotAccessor.getMobSounds().put(ModEntities.BOGGED.get(), ModSounds.PARROT_IMITATE_BOGGED.get());
             ParrotAccessor.getMobSounds().put(ModEntities.BREEZE.get(), ModSounds.PARROT_IMITATE_BREEZE.get());

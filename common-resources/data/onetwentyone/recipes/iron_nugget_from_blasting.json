@@ -1,0 +1,21 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:mounts_of_mayhem"
+    }
+  ],
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "cookingtime": 100,
+  "experience": 0.1,
+  "ingredient": [
+    {
+      "item": "onetwentyone:iron_spear"
+    },
+    {
+      "item": "onetwentyone:iron_nautilus_armor"
+    }
+  ],
+  "result": "minecraft:iron_nugget"
+}

@@ -1,0 +1,32 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:mounts_of_mayhem"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:adventure/kill_a_mob",
+        "display": {
+          "description": {
+            "translate": "advancements.onetwentyone.adventure.spear_many_mobs.description"
+          },
+          "frame": "goal",
+          "icon": {
+            "item": "onetwentyone:iron_spear"
+          },
+          "title": {
+            "translate": "advancements.onetwentyone.adventure.spear_many_mobs.title"
+          }
+        },
+        "criteria": {
+          "spear_many_mobs": {
+            "trigger": "minecraft:impossible"
+          }
+        }
+      }
+    }
+  ]
+}

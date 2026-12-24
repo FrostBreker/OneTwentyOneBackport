@@ -4,6 +4,7 @@ import fr.frostbreker.onetwentyone.ghast.HappyGhast;
 import fr.frostbreker.onetwentyone.init.ModSounds;
 import fr.frostbreker.onetwentyone.mixin.PigAccessor;
 import fr.frostbreker.onetwentyone.mixin.StriderAccessor;
+import fr.frostbreker.onetwentyone.mounts.nautilus.AbstractNautilus;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.SlotAccess;
@@ -32,6 +33,17 @@ final class EquipmentShearing {
         boolean client = mob.level().isClientSide;
         if (mob instanceof HappyGhast ghast && ghast.hasHarness()) {
             return drop(mob, player, ghast.getHarness(), ModSounds.HAPPY_GHAST_UNEQUIP.get(), client ? () -> { } : () -> ghast.setHarness(ItemStack.EMPTY));
+        }
+        if (mob instanceof AbstractNautilus nautilus) {
+            if (client) {
+                return nautilus.isSaddled() || !nautilus.getArmor().isEmpty();
+            }
+            ItemStack armor = nautilus.getArmor();
+            if (!armor.isEmpty() && (!EnchantmentHelper.hasBindingCurse(armor) || player.isCreative())) {
+                return drop(mob, player, armor, ModSounds.ARMOR_UNEQUIP_NAUTILUS.get(), () -> nautilus.getInventory().setItem(AbstractNautilus.ARMOR_SLOT, ItemStack.EMPTY));
+            }
+            return nautilus.isSaddled() && drop(mob, player, nautilus.getInventory().getItem(AbstractNautilus.SADDLE_SLOT), ModSounds.SADDLE_UNEQUIP.get(),
+                    () -> nautilus.getInventory().setItem(AbstractNautilus.SADDLE_SLOT, ItemStack.EMPTY));
         }
         if (mob instanceof Pig pig && pig.isSaddled()) {
             return drop(mob, player, new ItemStack(Items.SADDLE), ModSounds.SADDLE_UNEQUIP.get(), client ? () -> { } : () -> ((PigAccessor) pig).getSteering().setSaddle(false));

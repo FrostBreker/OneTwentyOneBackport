@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#minecraft:fishes",
+      "required": false
+    },
+    {
+      "id": "#onetwentyone:nautilus_bucket_food",
+      "required": false
+    }
+  ]
+}

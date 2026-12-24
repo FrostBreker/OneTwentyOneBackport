@@ -6,6 +6,7 @@ import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.copper.CopperAge;
 import fr.frostbreker.onetwentyone.garden.PaleGarden;
 import fr.frostbreker.onetwentyone.ghast.ChaseTheSkies;
+import fr.frostbreker.onetwentyone.mounts.MountsOfMayhem;
 import fr.frostbreker.onetwentyone.spring.SpringToLife;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -99,6 +100,9 @@ public final class ModCreativeTabs {
                         }
                         for (ItemLike item : ChaseTheSkies.creativeItems()) {
                             CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), ChaseTheSkies.FEATURE);
+                        }
+                        for (ItemLike item : MountsOfMayhem.creativeItems()) {
+                            CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), MountsOfMayhem.FEATURE);
                         }
                         for (ItemLike item : CopperAge.creativeItems()) {
                             CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), CopperAge.FEATURE);

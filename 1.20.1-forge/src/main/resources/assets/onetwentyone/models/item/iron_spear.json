@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:item/generated",
+  "gui_light": "front",
+  "loader": "forge:separate_transforms",
+  "base": {
+    "parent": "onetwentyone:item/iron_spear_in_hand"
+  },
+  "perspectives": {
+    "gui": {
+      "parent": "onetwentyone:item/iron_spear_in_inventory"
+    },
+    "ground": {
+      "parent": "onetwentyone:item/iron_spear_in_inventory"
+    },
+    "fixed": {
+      "parent": "onetwentyone:item/iron_spear_in_inventory"
+    }
+  }
+}

@@ -2,6 +2,8 @@ package fr.frostbreker.onetwentyone.network;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.locator.WaypointPacket;
+import fr.frostbreker.onetwentyone.mounts.spear.SpearHitPacket;
+import fr.frostbreker.onetwentyone.mounts.spear.SpearStabPacket;
 import fr.frostbreker.onetwentyone.trial.TrialEvents;
 import fr.frostbreker.onetwentyone.wind.WindBurstPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -57,6 +59,16 @@ public final class ModNetwork {
                 WaypointPacket::decode,
                 WaypointPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(packetId++, SpearHitPacket.class,
+                SpearHitPacket::encode,
+                SpearHitPacket::decode,
+                SpearHitPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(packetId++, SpearStabPacket.class,
+                SpearStabPacket::encode,
+                SpearStabPacket::decode,
+                SpearStabPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_SERVER));
     }
 
     public static void sendTo(ServerPlayer player, Object packet) {
