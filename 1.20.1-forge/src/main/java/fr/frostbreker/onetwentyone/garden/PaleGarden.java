@@ -150,7 +150,7 @@ public final class PaleGarden {
     public static final RegistryObject<EntityType<Creaking>> CREAKING = ModEntities.ENTITIES.register("creaking",
             () -> EntityType.Builder.of(Creaking::new, MobCategory.MONSTER).sized(0.9F, 2.7F).clientTrackingRange(8).build("creaking"));
     public static final RegistryObject<Item> CREAKING_SPAWN_EGG = ModItems.ITEMS.register("creaking_spawn_egg",
-            () -> new ForgeSpawnEggItem(CREAKING, 0x5F5F5F, 0xFC7812, new Item.Properties()));
+            () -> new ForgeSpawnEggItem(CREAKING, 0xFFFFFF, 0xFFFFFF, new Item.Properties()));
     private static final DeferredRegister<SensorType<?>> SENSORS = DeferredRegister.create(ForgeRegistries.SENSOR_TYPES, OneTwentyOneMod.MOD_ID);
     public static final RegistryObject<SensorType<PlayersInFollowRangeSensor>> PLAYERS_IN_FOLLOW_RANGE = SENSORS.register("players_in_follow_range",
             () -> new SensorType<>(PlayersInFollowRangeSensor::new));

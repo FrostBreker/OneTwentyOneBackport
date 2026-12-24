@@ -1,0 +1,69 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:white_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:orange_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:magenta_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:light_blue_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:yellow_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:lime_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:pink_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:gray_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:light_gray_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:cyan_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:purple_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:blue_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:brown_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:green_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:red_harness",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:black_harness",
+      "required": false
+    }
+  ]
+}

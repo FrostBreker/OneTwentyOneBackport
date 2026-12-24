@@ -4,6 +4,7 @@ import com.mojang.logging.LogUtils;
 import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import fr.frostbreker.onetwentyone.garden.PaleGarden;
+import fr.frostbreker.onetwentyone.ghast.ChaseTheSkies;
 import fr.frostbreker.onetwentyone.init.ModBlockEntities;
 import fr.frostbreker.onetwentyone.init.ModBlocks;
 import fr.frostbreker.onetwentyone.init.ModCreativeTabs;
@@ -18,6 +19,7 @@ import fr.frostbreker.onetwentyone.init.ModSounds;
 import fr.frostbreker.onetwentyone.init.ModStructures;
 import fr.frostbreker.onetwentyone.item.BrushDispenseBehavior;
 import fr.frostbreker.onetwentyone.item.WindChargeItem;
+import fr.frostbreker.onetwentyone.locator.LocatorBar;
 import fr.frostbreker.onetwentyone.mixin.ItemAccessor;
 import fr.frostbreker.onetwentyone.mixin.ParrotAccessor;
 import fr.frostbreker.onetwentyone.network.ModNetwork;
@@ -58,6 +60,8 @@ public class OneTwentyOneMod {
 
         PaleGarden.register(modEventBus);
         SpringToLife.register(modEventBus);
+        ChaseTheSkies.register();
+        LocatorBar.register(modEventBus);
 
         modEventBus.addListener(this::commonSetup);
 
@@ -84,6 +88,9 @@ public class OneTwentyOneMod {
         BackportCapabilities.registerFeature(PaleGarden.FEATURE);
         BackportCapabilities.bindEntity(PaleGarden.FEATURE, id("creaking"));
         BackportCapabilities.registerFeature(SpringToLife.FEATURE);
+        BackportCapabilities.registerFeature(ChaseTheSkies.FEATURE);
+        BackportCapabilities.registerFeature(LocatorBar.FEATURE);
+        BackportCapabilities.bindEntity(ChaseTheSkies.FEATURE, id("happy_ghast"));
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -98,6 +105,7 @@ public class OneTwentyOneMod {
             DispenserBlock.registerBehavior(ModItems.WIND_CHARGE.get(), WindChargeItem.DISPENSE);
             PaleGarden.setup();
             SpringToLife.setup();
+            ChaseTheSkies.setup();
             ArmorTrimApi.registerMaterial(id("resin"), ItemTags.create(id("trim_resin")), 0xFC7812);
             ParrotAccessor.getMobSounds().put(ModEntities.BOGGED.get(), ModSounds.PARROT_IMITATE_BOGGED.get());
             ParrotAccessor.getMobSounds().put(ModEntities.BREEZE.get(), ModSounds.PARROT_IMITATE_BREEZE.get());

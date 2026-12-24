@@ -4,6 +4,7 @@ import fr.frostbreker.frostbackport.api.BackportTags;
 import fr.frostbreker.frostbackport.api.CreativeVisibilityHelper;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.garden.PaleGarden;
+import fr.frostbreker.onetwentyone.ghast.ChaseTheSkies;
 import fr.frostbreker.onetwentyone.spring.SpringToLife;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
@@ -94,6 +95,9 @@ public final class ModCreativeTabs {
                         }
                         for (ItemLike item : SpringToLife.creativeItems()) {
                             CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), SpringToLife.FEATURE);
+                        }
+                        for (ItemLike item : ChaseTheSkies.creativeItems()) {
+                            CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), ChaseTheSkies.FEATURE);
                         }
                     })
                     .build());

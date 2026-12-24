@@ -1,0 +1,14 @@
+{
+  "parent": "onetwentyone:block/dried_ghast",
+  "textures": {
+    "bottom": "onetwentyone:block/dried_ghast_hydration_1_bottom",
+    "east": "onetwentyone:block/dried_ghast_hydration_1_east",
+    "north": "onetwentyone:block/dried_ghast_hydration_1_north",
+    "particle": "onetwentyone:block/dried_ghast_hydration_1_north",
+    "south": "onetwentyone:block/dried_ghast_hydration_1_south",
+    "tentacles": "onetwentyone:block/dried_ghast_hydration_1_tentacles",
+    "top": "onetwentyone:block/dried_ghast_hydration_1_top",
+    "west": "onetwentyone:block/dried_ghast_hydration_1_west"
+  },
+  "render_type": "minecraft:cutout"
+}

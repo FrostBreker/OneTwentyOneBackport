@@ -1,6 +1,7 @@
 package fr.frostbreker.onetwentyone.network;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import fr.frostbreker.onetwentyone.locator.WaypointPacket;
 import fr.frostbreker.onetwentyone.trial.TrialEvents;
 import fr.frostbreker.onetwentyone.wind.WindBurstPacket;
 import net.minecraft.resources.ResourceLocation;
@@ -45,6 +46,16 @@ public final class ModNetwork {
                 ClimateSyncPacket::encode,
                 ClimateSyncPacket::decode,
                 ClimateSyncPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(packetId++, BoatLeashPacket.class,
+                BoatLeashPacket::encode,
+                BoatLeashPacket::decode,
+                BoatLeashPacket::handle,
+                Optional.of(NetworkDirection.PLAY_TO_CLIENT));
+        CHANNEL.registerMessage(packetId++, WaypointPacket.class,
+                WaypointPacket::encode,
+                WaypointPacket::decode,
+                WaypointPacket::handle,
                 Optional.of(NetworkDirection.PLAY_TO_CLIENT));
     }
 

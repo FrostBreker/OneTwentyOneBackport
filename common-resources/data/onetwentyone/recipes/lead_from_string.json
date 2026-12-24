@@ -1,0 +1,24 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:chase_the_skies"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "~~ ",
+    "~~ ",
+    "  ~"
+  ],
+  "key": {
+    "~": {
+      "item": "minecraft:string"
+    }
+  },
+  "result": {
+    "item": "minecraft:lead",
+    "count": 2
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#onetwentyone:happy_ghast_food",
+      "required": false
+    },
+    {
+      "id": "#onetwentyone:harnesses",
+      "required": false
+    }
+  ]
+}

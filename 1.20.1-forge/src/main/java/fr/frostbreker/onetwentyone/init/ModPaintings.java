@@ -24,6 +24,7 @@ public final class ModPaintings {
     public static final RegistryObject<PaintingVariant> CAVEBIRD = register("cavebird", 48, 48);
     public static final RegistryObject<PaintingVariant> CHANGING = register("changing", 64, 32);
     public static final RegistryObject<PaintingVariant> COTAN = register("cotan", 48, 48);
+    public static final RegistryObject<PaintingVariant> DENNIS = register("dennis", 48, 48);
     public static final RegistryObject<PaintingVariant> ENDBOSS = register("endboss", 48, 48);
     public static final RegistryObject<PaintingVariant> FERN = register("fern", 48, 48);
     public static final RegistryObject<PaintingVariant> FINDING = register("finding", 64, 32);
