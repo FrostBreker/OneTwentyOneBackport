@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:pale_moss_carpet",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:resin_clump",
+      "required": false
+    }
+  ]
+}

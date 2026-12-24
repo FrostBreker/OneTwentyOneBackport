@@ -2,6 +2,7 @@ package fr.frostbreker.onetwentyone.init;
 
 import com.mojang.serialization.Codec;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import fr.frostbreker.onetwentyone.garden.TrailParticleOption;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -29,12 +30,17 @@ public final class ModParticles {
     public static final RegistryObject<SimpleParticleType> RAID_OMEN = simple("raid_omen", false);
     public static final RegistryObject<SimpleParticleType> TRIAL_OMEN = simple("trial_omen", false);
 
+    public static final RegistryObject<ParticleType<BlockParticleOption>> DUST_PILLAR = block("dust_pillar");
+
+    // 1.21.4
+    public static final RegistryObject<SimpleParticleType> PALE_OAK_LEAVES = simple("pale_oak_leaves", false);
+    public static final RegistryObject<ParticleType<BlockParticleOption>> BLOCK_CRUMBLE = block("block_crumble");
     @SuppressWarnings("deprecation")
-    public static final RegistryObject<ParticleType<BlockParticleOption>> DUST_PILLAR = PARTICLES.register("dust_pillar",
-            () -> new ParticleType<BlockParticleOption>(false, BlockParticleOption.DESERIALIZER) {
+    public static final RegistryObject<ParticleType<TrailParticleOption>> TRAIL = PARTICLES.register("trail",
+            () -> new ParticleType<TrailParticleOption>(false, TrailParticleOption.DESERIALIZER) {
                 @Override
-                public Codec<BlockParticleOption> codec() {
-                    return BlockParticleOption.codec(this);
+                public Codec<TrailParticleOption> codec() {
+                    return TrailParticleOption.CODEC;
                 }
             });
 
@@ -43,6 +49,16 @@ public final class ModParticles {
 
     private static RegistryObject<SimpleParticleType> simple(String name, boolean always) {
         return PARTICLES.register(name, () -> new SimpleParticleType(always));
+    }
+
+    @SuppressWarnings("deprecation")
+    private static RegistryObject<ParticleType<BlockParticleOption>> block(String name) {
+        return PARTICLES.register(name, () -> new ParticleType<BlockParticleOption>(false, BlockParticleOption.DESERIALIZER) {
+            @Override
+            public Codec<BlockParticleOption> codec() {
+                return BlockParticleOption.codec(this);
+            }
+        });
     }
 
     public static void register(IEventBus eventBus) {

@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "orange_dye",
+  "ingredients": [
+    {
+      "item": "onetwentyone:open_eyeblossom"
+    }
+  ],
+  "result": {
+    "item": "minecraft:orange_dye"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "onetwentyone:pale_oak_logs"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:pale_oak_planks",
+    "count": 4
+  }
+}

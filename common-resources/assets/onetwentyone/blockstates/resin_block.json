@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "onetwentyone:block/resin_block"
+    }
+  }
+}

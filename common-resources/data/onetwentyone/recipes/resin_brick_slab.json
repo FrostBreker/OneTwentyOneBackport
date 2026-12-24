@@ -1,0 +1,22 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": {
+      "item": "onetwentyone:resin_bricks"
+    }
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "item": "onetwentyone:resin_brick_slab",
+    "count": 6
+  }
+}

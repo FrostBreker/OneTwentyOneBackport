@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "onetwentyone:resin_block"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:resin_clump",
+    "count": 9
+  }
+}

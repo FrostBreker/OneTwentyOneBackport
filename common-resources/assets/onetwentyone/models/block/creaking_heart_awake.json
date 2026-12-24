@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "onetwentyone:block/creaking_heart_top_awake",
+    "side": "onetwentyone:block/creaking_heart_awake"
+  }
+}

@@ -3,6 +3,7 @@ package fr.frostbreker.onetwentyone;
 import com.mojang.logging.LogUtils;
 import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.frostbackport.api.BackportCapabilities;
+import fr.frostbreker.onetwentyone.garden.PaleGarden;
 import fr.frostbreker.onetwentyone.init.ModBlockEntities;
 import fr.frostbreker.onetwentyone.init.ModBlocks;
 import fr.frostbreker.onetwentyone.init.ModCreativeTabs;
@@ -18,9 +19,11 @@ import fr.frostbreker.onetwentyone.init.ModStructures;
 import fr.frostbreker.onetwentyone.item.BrushDispenseBehavior;
 import fr.frostbreker.onetwentyone.item.WindChargeItem;
 import fr.frostbreker.onetwentyone.mixin.ItemAccessor;
+import fr.frostbreker.onetwentyone.mixin.ParrotAccessor;
 import fr.frostbreker.onetwentyone.network.ModNetwork;
 import fr.frostbreker.onetwentyone.worldgen.SpawnChange;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -52,6 +55,8 @@ public class OneTwentyOneMod {
         SpawnChange.register(modEventBus);
         ModCreativeTabs.register(modEventBus);
 
+        PaleGarden.register(modEventBus);
+
         modEventBus.addListener(this::commonSetup);
 
         registerFeatures();
@@ -74,6 +79,8 @@ public class OneTwentyOneMod {
         BackportCapabilities.registerFeature("onetwentyone:trims");
         BackportCapabilities.registerFeature("onetwentyone:sherds");
         BackportCapabilities.registerFeature("onetwentyone:music_discs");
+        BackportCapabilities.registerFeature(PaleGarden.FEATURE);
+        BackportCapabilities.bindEntity(PaleGarden.FEATURE, id("creaking"));
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {
@@ -86,6 +93,11 @@ public class OneTwentyOneMod {
             ((ItemAccessor) Items.DECORATED_POT).setMaxStackSize(64);
             DispenserBlock.registerBehavior(Items.BRUSH, new BrushDispenseBehavior());
             DispenserBlock.registerBehavior(ModItems.WIND_CHARGE.get(), WindChargeItem.DISPENSE);
+            PaleGarden.setup();
+            ArmorTrimApi.registerMaterial(id("resin"), ItemTags.create(id("trim_resin")), 0xFC7812);
+            ParrotAccessor.getMobSounds().put(ModEntities.BOGGED.get(), ModSounds.PARROT_IMITATE_BOGGED.get());
+            ParrotAccessor.getMobSounds().put(ModEntities.BREEZE.get(), ModSounds.PARROT_IMITATE_BREEZE.get());
+            ParrotAccessor.getMobSounds().put(PaleGarden.CREAKING.get(), ModSounds.PARROT_IMITATE_CREAKING.get());
             LOGGER.info("OneTwentyOneBackport initialized with FrostBackportLib!");
         });
     }

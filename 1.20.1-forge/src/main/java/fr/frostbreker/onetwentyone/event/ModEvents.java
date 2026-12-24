@@ -7,6 +7,8 @@ import fr.frostbreker.onetwentyone.block.CopperWeatheringHelper;
 import fr.frostbreker.onetwentyone.entity.ArmadilloEntity;
 import fr.frostbreker.onetwentyone.entity.BoggedEntity;
 import fr.frostbreker.onetwentyone.entity.BreezeEntity;
+import fr.frostbreker.onetwentyone.garden.Creaking;
+import fr.frostbreker.onetwentyone.garden.PaleGarden;
 import fr.frostbreker.onetwentyone.init.ModEntities;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
@@ -41,6 +43,7 @@ public final class ModEvents {
         @SubscribeEvent
         public static void onEntityAttributes(EntityAttributeCreationEvent event) {
             event.put(ModEntities.BREEZE.get(), BreezeEntity.createAttributes().build());
+            event.put(PaleGarden.CREAKING.get(), Creaking.createAttributes().build());
             event.put(ModEntities.BOGGED.get(), BoggedEntity.createAttributes().build());
             event.put(ModEntities.ARMADILLO.get(), ArmadilloEntity.createAttributes().build());
         }
@@ -50,6 +53,8 @@ public final class ModEvents {
             event.register(ModEntities.ARMADILLO.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     ArmadilloEntity::checkSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
             event.register(ModEntities.BOGGED.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+                    Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
+            event.register(PaleGarden.CREAKING.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);
             event.register(ModEntities.BREEZE.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
                     Monster::checkMonsterSpawnRules, SpawnPlacementRegisterEvent.Operation.REPLACE);

@@ -3,6 +3,10 @@
   "values": [
     "onetwentyone:tuff_stairs",
     "onetwentyone:polished_tuff_stairs",
-    "onetwentyone:tuff_brick_stairs"
+    "onetwentyone:tuff_brick_stairs",
+    {
+      "id": "onetwentyone:resin_brick_stairs",
+      "required": false
+    }
   ]
 }

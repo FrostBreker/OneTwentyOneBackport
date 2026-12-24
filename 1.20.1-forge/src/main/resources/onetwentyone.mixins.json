@@ -7,15 +7,20 @@
   "mixins": [
     "AbstractSkeletonAccessor",
     "BeardifierMixin",
+    "BlockEntityTypeAccessor",
     "ButtonBlockAccessor",
     "DamageEnchantmentMixin",
     "DecoratedPotBlockEntityMixin",
     "DecoratedPotBlockMixin",
     "FenceGateBlockAccessor",
+    "FireBlockInvoker",
     "ItemAccessor",
+    "OverworldBiomeBuilderMixin",
+    "ParrotAccessor",
     "RaiderMixin",
     "RaidsMixin",
     "TrapDoorBlockAccessor",
+    "VanillaRegistriesMixin",
     "WolfMixin"
   ],
   "client": [

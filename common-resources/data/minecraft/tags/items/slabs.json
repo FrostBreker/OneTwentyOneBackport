@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:resin_brick_slab",
+      "required": false
+    }
+  ]
+}

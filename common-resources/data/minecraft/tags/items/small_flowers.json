@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "onetwentyone:open_eyeblossom",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:closed_eyeblossom",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ],
+  "type": "minecraft:stonecutting",
+  "ingredient": {
+    "item": "onetwentyone:resin_bricks"
+  },
+  "result": "onetwentyone:chiseled_resin_bricks",
+  "count": 1
+}

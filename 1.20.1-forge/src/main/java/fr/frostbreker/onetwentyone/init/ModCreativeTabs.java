@@ -3,10 +3,12 @@ package fr.frostbreker.onetwentyone.init;
 import fr.frostbreker.frostbackport.api.BackportTags;
 import fr.frostbreker.frostbackport.api.CreativeVisibilityHelper;
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import fr.frostbreker.onetwentyone.garden.PaleGarden;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.ItemLike;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
@@ -85,6 +87,9 @@ public final class ModCreativeTabs {
                         }) {
                             CreativeVisibilityHelper.acceptIfAvailable(output, new ItemStack((net.minecraft.world.level.ItemLike) blockObj.get()),
                                     "onetwentyone:copper_blocks", BackportTags.Items.COPPER_INGOTS);
+                        }
+                        for (ItemLike item : PaleGarden.creativeItems()) {
+                            CreativeVisibilityHelper.acceptIfFeatureEnabled(output, item.asItem(), PaleGarden.FEATURE);
                         }
                     })
                     .build());

@@ -17,6 +17,8 @@ public final class ModTags {
     public static final TagKey<EntityType<?>> IMMUNE_TO_INFESTED = entity("immune_to_infested");
     public static final TagKey<EntityType<?>> IMMUNE_TO_OOZING = entity("immune_to_oozing");
 
+    public static final TagKey<Block> PALE_OAK_LOGS = block("pale_oak_logs");
+
     private ModTags() {
     }
 

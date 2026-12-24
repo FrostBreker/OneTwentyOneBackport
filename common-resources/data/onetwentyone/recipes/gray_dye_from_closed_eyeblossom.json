@@ -1,0 +1,19 @@
+{
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "gray_dye",
+  "ingredients": [
+    {
+      "item": "onetwentyone:closed_eyeblossom"
+    }
+  ],
+  "result": {
+    "item": "minecraft:gray_dye"
+  }
+}

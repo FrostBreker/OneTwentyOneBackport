@@ -3,6 +3,10 @@
   "values": [
     "onetwentyone:tuff_slab",
     "onetwentyone:polished_tuff_slab",
-    "onetwentyone:tuff_brick_slab"
+    "onetwentyone:tuff_brick_slab",
+    {
+      "id": "onetwentyone:resin_brick_slab",
+      "required": false
+    }
   ]
 }

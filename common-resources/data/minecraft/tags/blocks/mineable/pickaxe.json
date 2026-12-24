@@ -55,6 +55,26 @@
     "onetwentyone:tuff_brick_slab",
     "onetwentyone:tuff_brick_wall",
     "onetwentyone:crafter",
-    "onetwentyone:heavy_core"
+    "onetwentyone:heavy_core",
+    {
+      "id": "onetwentyone:resin_bricks",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:resin_brick_slab",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:resin_brick_wall",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:resin_brick_stairs",
+      "required": false
+    },
+    {
+      "id": "onetwentyone:chiseled_resin_bricks",
+      "required": false
+    }
   ]
 }
