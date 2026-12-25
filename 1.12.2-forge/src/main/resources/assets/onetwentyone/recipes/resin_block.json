@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "onetwentyone:resin_clump"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:resin_block"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ]
+}

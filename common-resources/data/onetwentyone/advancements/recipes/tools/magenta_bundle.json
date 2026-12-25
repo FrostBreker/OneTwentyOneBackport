@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:bundles_of_bravery"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:magenta_bundle"
+          ]
+        },
+        "criteria": {
+          "has_magenta_dye": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:magenta_dye",
+                  "items": [
+                    "minecraft:magenta_dye"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:magenta_bundle"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_magenta_dye",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

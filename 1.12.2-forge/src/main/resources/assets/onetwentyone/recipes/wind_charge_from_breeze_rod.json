@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "onetwentyone:breeze_rod"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:wind_charge",
+    "count": 4
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:wind_charge"
+    }
+  ]
+}

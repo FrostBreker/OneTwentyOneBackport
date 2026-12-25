@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "wooden_button",
+  "ingredients": [
+    {
+      "item": "onetwentyone:pale_oak_planks"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:pale_oak_button"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ]
+}

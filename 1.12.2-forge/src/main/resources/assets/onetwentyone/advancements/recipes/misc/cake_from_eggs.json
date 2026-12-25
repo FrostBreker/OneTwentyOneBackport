@@ -1,0 +1,49 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:spring_to_life"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:cake_from_eggs"
+    ]
+  },
+  "criteria": {
+    "has_blue_egg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:blue_egg"
+          }
+        ]
+      }
+    },
+    "has_brown_egg": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:brown_egg"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:cake_from_eggs"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_blue_egg",
+      "has_brown_egg",
+      "has_the_recipe"
+    ]
+  ]
+}

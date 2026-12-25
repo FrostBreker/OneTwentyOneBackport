@@ -1,0 +1,61 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:mounts_of_mayhem"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:iron_nugget_from_blasting"
+          ]
+        },
+        "criteria": {
+          "has_iron_spear": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:iron_spear",
+                  "items": [
+                    "onetwentyone:iron_spear"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_iron_nautilus_armor": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:iron_nautilus_armor",
+                  "items": [
+                    "onetwentyone:iron_nautilus_armor"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:iron_nugget_from_blasting"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_iron_spear",
+            "has_iron_nautilus_armor",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

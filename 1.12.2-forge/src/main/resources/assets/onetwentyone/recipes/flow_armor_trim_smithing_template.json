@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DTD",
+    "DCD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "onetwentyone:flow_armor_trim_smithing_template"
+    },
+    "C": {
+      "item": "onetwentyone:breeze_rod"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:flow_armor_trim_smithing_template",
+    "count": 2
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:trims"
+    }
+  ]
+}

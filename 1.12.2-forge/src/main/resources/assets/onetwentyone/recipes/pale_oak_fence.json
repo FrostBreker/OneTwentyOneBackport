@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "wooden_fence",
+  "pattern": [
+    "W#W",
+    "W#W"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "W": {
+      "item": "onetwentyone:pale_oak_planks"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:pale_oak_fence",
+    "count": 3
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ]
+}

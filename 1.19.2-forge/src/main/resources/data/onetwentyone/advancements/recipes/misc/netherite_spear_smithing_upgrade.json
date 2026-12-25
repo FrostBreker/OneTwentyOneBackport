@@ -1,0 +1,46 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:mounts_of_mayhem"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:netherite_spear_smithing_upgrade"
+          ]
+        },
+        "criteria": {
+          "has_diamond_spear": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "items": [
+                    "onetwentyone:diamond_spear"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:netherite_spear_smithing_upgrade"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_diamond_spear",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

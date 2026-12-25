@@ -1,0 +1,6 @@
+{
+  "parent": "onetwentyone:block/template_lightning_rod",
+  "textures": {
+    "texture": "onetwentyone:block/lightning_rod"
+  }
+}

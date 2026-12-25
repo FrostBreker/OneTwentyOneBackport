@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "tip=false": {
+      "model": "onetwentyone:pale_hanging_moss"
+    },
+    "tip=true": {
+      "model": "onetwentyone:pale_hanging_moss_tip"
+    }
+  }
+}

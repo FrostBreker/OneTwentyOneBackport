@@ -1,0 +1,19 @@
+{
+  "parent": "onetwentyone:adventure/minecraft_trials_edition",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.adventure.lighten_up.description"
+    },
+    "icon": {
+      "item": "onetwentyone:copper_bulb"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.adventure.lighten_up.title"
+    }
+  },
+  "criteria": {
+    "lighten_up": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

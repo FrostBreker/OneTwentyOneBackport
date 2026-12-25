@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:husbandry/root",
+  "display": {
+    "icon": {
+      "item": "onetwentyone:dried_ghast"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.husbandry.place_dried_ghast_in_water.title"
+    },
+    "description": {
+      "translate": "advancements.onetwentyone.husbandry.place_dried_ghast_in_water.description"
+    }
+  },
+  "criteria": {
+    "place_dried_ghast_in_water": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

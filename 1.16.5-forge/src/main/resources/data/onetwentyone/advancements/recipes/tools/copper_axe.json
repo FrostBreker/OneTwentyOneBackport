@@ -1,0 +1,48 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_age"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "cavesandcliffs:copper_ingot"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:copper_axe"
+          ]
+        },
+        "criteria": {
+          "has_copper_ingot": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "cavesandcliffs:copper_ingot"
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:copper_axe"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_copper_ingot",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

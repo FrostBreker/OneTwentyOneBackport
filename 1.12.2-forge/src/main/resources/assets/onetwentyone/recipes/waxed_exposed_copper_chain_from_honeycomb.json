@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "waxed_copper_chain",
+  "ingredients": [
+    {
+      "item": "onetwentyone:exposed_copper_chain"
+    },
+    [
+      {
+        "item": "minecraft:slime_ball"
+      },
+      {
+        "type": "forge:ore_dict",
+        "ore": "honeycomb"
+      }
+    ]
+  ],
+  "result": {
+    "item": "onetwentyone:waxed_exposed_copper_chain"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ]
+}

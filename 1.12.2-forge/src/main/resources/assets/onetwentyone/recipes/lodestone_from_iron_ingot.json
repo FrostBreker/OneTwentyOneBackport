@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SSS",
+    "S#S",
+    "SSS"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:stonebrick",
+      "data": 3
+    }
+  },
+  "result": {
+    "item": "netherite:lodestone"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:spring_to_life"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "netherite:lodestone"
+    }
+  ]
+}

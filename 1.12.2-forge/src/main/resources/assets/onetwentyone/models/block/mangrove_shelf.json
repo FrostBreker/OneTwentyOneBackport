@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_shelf_body",
+  "textures": {
+    "all": "onetwentyone:block/mangrove_shelf",
+    "particle": "onetwentyone:block/stripped_mangrove_log"
+  }
+}

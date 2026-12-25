@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:bundles_of_bravery"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:bordure_indented_banner_pattern"
+          ]
+        },
+        "criteria": {
+          "has_vine": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:vine",
+                  "items": [
+                    "minecraft:vine"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:bordure_indented_banner_pattern"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_vine",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

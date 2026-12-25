@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_age"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:waxed_copper_golem_statue_from_honeycomb"
+          ]
+        },
+        "criteria": {
+          "has_copper_golem_statue": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_golem_statue",
+                  "items": [
+                    "onetwentyone:copper_golem_statue"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:waxed_copper_golem_statue_from_honeycomb"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_copper_golem_statue",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

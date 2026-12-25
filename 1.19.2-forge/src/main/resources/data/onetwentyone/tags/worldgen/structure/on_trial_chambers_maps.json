@@ -1,6 +1,8 @@
 {
-  "replace": false,
   "values": [
-    "onetwentyone:trial_chambers"
+    {
+      "id": "onetwentyone:trial_chambers",
+      "required": false
+    }
   ]
 }

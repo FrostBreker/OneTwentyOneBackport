@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "onetwentyone:copper_lantern"
+    },
+    "hanging=true": {
+      "model": "onetwentyone:copper_lantern_hanging"
+    }
+  }
+}

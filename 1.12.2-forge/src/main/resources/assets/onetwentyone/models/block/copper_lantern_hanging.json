@@ -1,0 +1,6 @@
+{
+  "parent": "onetwentyone:block/vanilla/template_hanging_lantern",
+  "textures": {
+    "lantern": "onetwentyone:block/copper_lantern"
+  }
+}

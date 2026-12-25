@@ -1,11 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "conditions": [
-    {
-      "type": "frostbackport:feature_enabled",
-      "feature": "onetwentyone:tuff_blocks"
-    }
-  ],
   "pattern": [
     "T  ",
     "TT ",
@@ -19,5 +13,15 @@
   "result": {
     "item": "onetwentyone:tuff_brick_stairs",
     "count": 4
-  }
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:tuff_blocks"
+    },
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "tuff"
+    }
+  ]
 }

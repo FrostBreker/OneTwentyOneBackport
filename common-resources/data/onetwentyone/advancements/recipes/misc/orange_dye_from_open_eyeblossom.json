@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:pale_garden"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:orange_dye_from_open_eyeblossom"
+          ]
+        },
+        "criteria": {
+          "has_open_eyeblossom": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:open_eyeblossom",
+                  "items": [
+                    "onetwentyone:open_eyeblossom"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:orange_dye_from_open_eyeblossom"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_open_eyeblossom",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

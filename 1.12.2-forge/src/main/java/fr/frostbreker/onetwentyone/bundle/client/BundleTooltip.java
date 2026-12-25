@@ -1,0 +1,111 @@
+package fr.frostbreker.onetwentyone.bundle.client;
+
+import fr.frostbreker.onetwentyone.OneTwentyOneMod;
+import fr.frostbreker.onetwentyone.bundle.BundleActions;
+import fr.frostbreker.onetwentyone.bundle.BundleView;
+import fr.frostbreker.onetwentyone.client.screen.GuiGraphics;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.resources.I18n;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.MathHelper;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
+
+import java.util.List;
+
+/** The contents of a bundle in rows of four, over a bar that tells how full it is. */
+@SideOnly(Side.CLIENT)
+public class BundleTooltip {
+    private static final ResourceLocation TEXTURE = OneTwentyOneMod.id("textures/gui/container/bundle.png");
+    private static final String FULL = "item.onetwentyone.bundle.full";
+    private static final String EMPTY = "item.onetwentyone.bundle.empty";
+    private static final String DESCRIPTION = "item.onetwentyone.bundle.empty.description";
+    private static final int COLUMNS = 4;
+    private static final int CELLS = 12;
+    private static final int CELL = 24;
+    private static final int WIDTH = COLUMNS * CELL;
+    private static final int BAR_HEIGHT = 13;
+    private static final int BAR_MARGIN = 4;
+    private static final int GRAY = 0xFFAAAAAA;
+    private final BundleView view;
+
+    public BundleTooltip(BundleView view) {
+        this.view = view;
+    }
+
+    private int rows() {
+        return (Math.min(CELLS, this.view.items().size()) + COLUMNS - 1) / COLUMNS;
+    }
+
+    private int bodyHeight(FontRenderer font) {
+        return this.view.items().isEmpty() ? font.listFormattedStringToWidth(I18n.format(DESCRIPTION), WIDTH).size() * font.FONT_HEIGHT : this.rows() * CELL;
+    }
+
+    public int getHeight() {
+        return this.bodyHeight(Minecraft.getMinecraft().fontRenderer) + BAR_HEIGHT + 2 * BAR_MARGIN;
+    }
+
+    public int getWidth(FontRenderer font) {
+        return WIDTH;
+    }
+
+    public void renderImage(FontRenderer font, int x, int y, int depth) {
+        GuiGraphics graphics = new GuiGraphics(depth);
+        if (this.view.items().isEmpty()) {
+            graphics.drawWordWrap(font, I18n.format(DESCRIPTION), x, y, WIDTH, GRAY);
+        } else {
+            this.drawItems(font, x, y, graphics);
+        }
+        this.drawBar(font, x, y + this.bodyHeight(font) + BAR_MARGIN, graphics);
+        ItemStack chosen = this.view.chosen() < 0 || this.view.chosen() >= this.view.items().size() ? ItemStack.EMPTY : this.view.items().get(this.view.chosen());
+        if (!chosen.isEmpty()) {
+            String name = chosen.getItem().getForgeRarity(chosen).getColor() + chosen.getDisplayName();
+            graphics.renderTooltip(font, name, x + WIDTH / 2 - 12 - font.getStringWidth(name) / 2, y - 15);
+        }
+    }
+
+    /** The newest item comes first, the last cell of an overfull bundle counts what is not shown. */
+    private void drawItems(FontRenderer font, int x, int y, GuiGraphics graphics) {
+        List<ItemStack> items = this.view.items();
+        int shown = BundleActions.shown(items.size());
+        int next = shown - 1;
+        for (int cell = this.rows() * COLUMNS - 1; cell >= 0; cell--) {
+            int left = x + cell % COLUMNS * CELL;
+            int top = y + cell / COLUMNS * CELL;
+            if (items.size() > CELLS && cell == this.rows() * COLUMNS - 1) {
+                int hidden = items.stream().skip(shown).mapToInt(ItemStack::getCount).sum();
+                graphics.drawCenteredString(font, "+" + hidden, left + CELL / 2, top + 10, 0xFFFFFFFF);
+            } else if (next >= 0) {
+                this.drawItem(font, left, top, items, next--, graphics);
+            }
+        }
+    }
+
+    private void drawItem(FontRenderer font, int x, int y, List<ItemStack> items, int index, GuiGraphics graphics) {
+        boolean chosen = index == this.view.chosen();
+        GlStateManager.enableBlend();
+        graphics.blit(TEXTURE, x, y, chosen ? 32 : 0, 16, CELL, CELL);
+        graphics.renderItem(font, items.get(index), x + 4, y + 4);
+        if (chosen) {
+            GlStateManager.disableDepth();
+            GlStateManager.enableBlend();
+            graphics.blit(TEXTURE, x, y, 64, 16, CELL, CELL);
+            GlStateManager.enableDepth();
+        }
+    }
+
+    private void drawBar(FontRenderer font, int x, int y, GuiGraphics graphics) {
+        boolean full = this.view.weight() >= BundleActions.CAPACITY;
+        int length = MathHelper.clamp(this.view.weight() * (WIDTH - 2) / BundleActions.CAPACITY, 0, WIDTH - 2);
+        if (length > 0) {
+            graphics.blitNineSliced(TEXTURE, x + 1, y, length, BAR_HEIGHT, 2, 6, 6, full ? 24 : 16, 0);
+        }
+        graphics.blitNineSliced(TEXTURE, x, y, WIDTH, BAR_HEIGHT, 2, 12, 12, 0, 0);
+        if (full || this.view.items().isEmpty()) {
+            graphics.drawCenteredString(font, I18n.format(full ? FULL : EMPTY), x + WIDTH / 2, y + 3, 0xFFFFFFFF);
+        }
+    }
+}

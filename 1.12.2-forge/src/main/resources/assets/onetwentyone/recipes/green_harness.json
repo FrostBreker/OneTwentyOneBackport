@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "harness",
+  "pattern": [
+    "LLL",
+    "G#G"
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:wool",
+      "data": 13
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "L": {
+      "item": "minecraft:leather"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:green_harness"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:chase_the_skies"
+    }
+  ]
+}

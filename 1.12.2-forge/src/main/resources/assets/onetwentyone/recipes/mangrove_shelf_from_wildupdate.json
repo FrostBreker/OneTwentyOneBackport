@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "shelf",
+  "pattern": [
+    "###",
+    "   ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "wildupdate:stripped_mangrove_log"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:mangrove_shelf",
+    "count": 6
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "wildupdate:stripped_mangrove_log"
+    }
+  ]
+}

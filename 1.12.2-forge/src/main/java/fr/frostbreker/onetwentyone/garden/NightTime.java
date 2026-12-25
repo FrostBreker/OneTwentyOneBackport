@@ -1,0 +1,18 @@
+package fr.frostbreker.onetwentyone.garden;
+
+import net.minecraft.world.World;
+
+/** The hours when the creakings walk and the eyeblossoms open: from tick 12600 to tick 23400 of an Overworld day. */
+public final class NightTime {
+    private NightTime() {
+    }
+
+    public static boolean hasNights(World level) {
+        return level.provider.isSurfaceWorld();
+    }
+
+    public static boolean isNight(World level) {
+        long time = level.getWorldTime() % 24000L;
+        return hasNights(level) && time >= 12600L && time < 23401L;
+    }
+}

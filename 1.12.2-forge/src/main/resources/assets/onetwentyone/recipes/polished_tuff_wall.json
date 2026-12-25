@@ -1,11 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "conditions": [
-    {
-      "type": "frostbackport:feature_enabled",
-      "feature": "onetwentyone:tuff_blocks"
-    }
-  ],
   "pattern": [
     "TTT",
     "TTT"
@@ -18,5 +12,15 @@
   "result": {
     "item": "onetwentyone:polished_tuff_wall",
     "count": 6
-  }
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:tuff_blocks"
+    },
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "tuff"
+    }
+  ]
 }

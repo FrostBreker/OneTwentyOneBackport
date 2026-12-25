@@ -1,0 +1,48 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_age"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "onetwenty:stripped_cherry_log"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:cherry_shelf_from_onetwenty"
+          ]
+        },
+        "criteria": {
+          "has_stripped_cherry_log": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwenty:stripped_cherry_log"
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:cherry_shelf_from_onetwenty"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_stripped_cherry_log",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

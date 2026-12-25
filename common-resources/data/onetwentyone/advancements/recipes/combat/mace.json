@@ -1,0 +1,61 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:mace"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:mace"
+          ]
+        },
+        "criteria": {
+          "has_heavy_core": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:heavy_core",
+                  "items": [
+                    "onetwentyone:heavy_core"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_breeze_rod": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:breeze_rod",
+                  "items": [
+                    "onetwentyone:breeze_rod"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:mace"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_heavy_core",
+            "has_breeze_rod",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

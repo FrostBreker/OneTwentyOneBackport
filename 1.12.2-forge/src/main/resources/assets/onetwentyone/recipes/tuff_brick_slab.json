@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "TTT"
+  ],
+  "key": {
+    "T": {
+      "item": "onetwentyone:tuff_bricks"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:tuff_brick_slab",
+    "count": 6
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:tuff_blocks"
+    },
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "tuff"
+    }
+  ]
+}

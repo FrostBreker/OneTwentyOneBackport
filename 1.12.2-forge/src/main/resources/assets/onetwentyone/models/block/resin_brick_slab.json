@@ -1,0 +1,8 @@
+{
+  "parent": "onetwentyone:block/vanilla/slab",
+  "textures": {
+    "bottom": "onetwentyone:block/resin_bricks",
+    "side": "onetwentyone:block/resin_bricks",
+    "top": "onetwentyone:block/resin_bricks"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:chase_the_skies"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:saddle"
+          ]
+        },
+        "criteria": {
+          "has_leather": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:leather",
+                  "items": [
+                    "minecraft:leather"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:saddle"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_leather",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

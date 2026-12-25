@@ -1,0 +1,48 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_blocks"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "cavesandcliffs:exposed_copper"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:exposed_copper_grate_from_stonecutting"
+          ]
+        },
+        "criteria": {
+          "has_exposed_copper": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "cavesandcliffs:exposed_copper"
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:exposed_copper_grate_from_stonecutting"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_exposed_copper",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

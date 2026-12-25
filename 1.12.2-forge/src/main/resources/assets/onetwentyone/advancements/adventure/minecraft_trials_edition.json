@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.adventure.minecraft_trials_edition.description"
+    },
+    "icon": {
+      "item": "onetwentyone:chiseled_tuff"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.adventure.minecraft_trials_edition.title"
+    }
+  },
+  "criteria": {
+    "minecraft_trials_edition": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

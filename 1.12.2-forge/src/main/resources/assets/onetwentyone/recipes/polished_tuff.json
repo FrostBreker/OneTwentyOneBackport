@@ -1,15 +1,5 @@
 {
-  "type": "forge:ore_shaped",
-  "conditions": [
-    {
-      "type": "frostbackport:feature_enabled",
-      "feature": "onetwentyone:tuff_blocks"
-    },
-    {
-      "type": "frostbackport:oredict_present",
-      "ore": "stoneTuff"
-    }
-  ],
+  "type": "minecraft:crafting_shaped",
   "pattern": [
     "TT",
     "TT"
@@ -17,11 +7,21 @@
   "key": {
     "T": {
       "type": "forge:ore_dict",
-      "ore": "stoneTuff"
+      "ore": "tuff"
     }
   },
   "result": {
     "item": "onetwentyone:polished_tuff",
     "count": 4
-  }
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:tuff_blocks"
+    },
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "tuff"
+    }
+  ]
 }

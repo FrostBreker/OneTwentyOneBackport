@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "wildupdate:stripped_mangrove_log"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:mangrove_shelf_from_wildupdate"
+    ]
+  },
+  "criteria": {
+    "has_stripped_mangrove_log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "wildupdate:stripped_mangrove_log"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:mangrove_shelf_from_wildupdate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_stripped_mangrove_log",
+      "has_the_recipe"
+    ]
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "parent": "onetwentyone:adventure/minecraft_trials_edition",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.adventure.who_needs_rockets.description"
+    },
+    "icon": {
+      "item": "onetwentyone:wind_charge"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.adventure.who_needs_rockets.title"
+    }
+  },
+  "criteria": {
+    "who_needs_rockets": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

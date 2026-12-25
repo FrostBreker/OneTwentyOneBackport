@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "powered=false": {
+      "model": "onetwentyone:pale_oak_pressure_plate"
+    },
+    "powered=true": {
+      "model": "onetwentyone:pale_oak_pressure_plate_down"
+    }
+  }
+}

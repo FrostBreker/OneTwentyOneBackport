@@ -1,22 +1,23 @@
 package fr.frostbreker.onetwentyone.init;
 
-import fr.frostbreker.onetwentyone.OneTwentyOneMod;
-import fr.frostbreker.onetwentyone.enchantment.EnchantmentMace;
+import fr.frostbreker.onetwentyone.common.compat.DeferredRegister;
+import fr.frostbreker.onetwentyone.common.compat.RegistryObject;
+import fr.frostbreker.onetwentyone.enchantment.MaceEnchantment;
 import net.minecraft.enchantment.Enchantment;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-@Mod.EventBusSubscriber(modid = OneTwentyOneMod.MOD_ID)
 public final class ModEnchantments {
-    public static final Enchantment DENSITY = new EnchantmentMace("density", Enchantment.Rarity.COMMON, 5, false);
-    public static final Enchantment BREACH = new EnchantmentMace("breach", Enchantment.Rarity.RARE, 4, false);
-    public static final Enchantment WIND_BURST = new EnchantmentMace("wind_burst", Enchantment.Rarity.VERY_RARE, 3, true);
+    public static final DeferredRegister<Enchantment> ENCHANTMENTS =
+            DeferredRegister.create(Enchantment.class);
 
-    private ModEnchantments() {}
+    public static final RegistryObject<Enchantment> DENSITY = ENCHANTMENTS.register("density",
+            () -> new MaceEnchantment(Enchantment.Rarity.UNCOMMON, 5, 5, 8, false));
 
-    @SubscribeEvent
-    public static void registerEnchantments(RegistryEvent.Register<Enchantment> event) {
-        event.getRegistry().registerAll(DENSITY, BREACH, WIND_BURST);
+    public static final RegistryObject<Enchantment> BREACH = ENCHANTMENTS.register("breach",
+            () -> new MaceEnchantment(Enchantment.Rarity.RARE, 4, 15, 9, false));
+
+    public static final RegistryObject<Enchantment> WIND_BURST = ENCHANTMENTS.register("wind_burst",
+            () -> new MaceEnchantment(Enchantment.Rarity.RARE, 3, 15, 9, true));
+
+    private ModEnchantments() {
     }
 }

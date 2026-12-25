@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:pale_garden"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:pale_oak_fence"
+          ]
+        },
+        "criteria": {
+          "has_pale_oak_planks": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:pale_oak_planks",
+                  "items": [
+                    "onetwentyone:pale_oak_planks"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:pale_oak_fence"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_pale_oak_planks",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

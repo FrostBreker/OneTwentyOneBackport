@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "copper_ingot",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "onetwentyone:copper_nugget"
+    }
+  },
+  "result": {
+    "item": "cavesandcliffs:copper_ingot"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "cavesandcliffs:copper_ingot"
+    }
+  ]
+}

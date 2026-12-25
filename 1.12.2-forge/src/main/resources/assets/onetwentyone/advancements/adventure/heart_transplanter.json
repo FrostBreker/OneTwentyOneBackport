@@ -1,0 +1,19 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.adventure.heart_transplanter.description"
+    },
+    "icon": {
+      "item": "onetwentyone:creaking_heart"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.adventure.heart_transplanter.title"
+    }
+  },
+  "criteria": {
+    "heart_transplanter": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

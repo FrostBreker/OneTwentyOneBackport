@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:mounts_of_mayhem"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:diamond_spear"
+          ]
+        },
+        "criteria": {
+          "has_diamond": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:diamond",
+                  "items": [
+                    "minecraft:diamond"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:diamond_spear"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_diamond",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

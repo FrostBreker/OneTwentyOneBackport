@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:paper"
+    },
+    {
+      "item": "minecraft:brick_block",
+      "data": 0
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:field_masoned_banner_pattern"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:bundles_of_bravery"
+    }
+  ]
+}

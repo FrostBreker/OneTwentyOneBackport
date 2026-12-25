@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/flowerbed_3",
+  "textures": {
+    "flowerbed": "onetwentyone:block/wildflowers",
+    "stem": "onetwentyone:block/wildflowers_stem"
+  }
+}

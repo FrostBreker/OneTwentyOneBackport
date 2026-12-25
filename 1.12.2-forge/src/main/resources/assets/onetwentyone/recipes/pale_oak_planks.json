@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "planks",
+  "ingredients": [
+    {
+      "type": "forge:ore_dict",
+      "ore": "onetwentyonePaleOakLog"
+    }
+  ],
+  "result": {
+    "item": "onetwentyone:pale_oak_planks",
+    "count": 4
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ]
+}

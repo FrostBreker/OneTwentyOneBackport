@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:waxed_copper_lantern_from_honeycomb"
+    ]
+  },
+  "criteria": {
+    "has_copper_lantern": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:copper_lantern"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:waxed_copper_lantern_from_honeycomb"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_copper_lantern",
+      "has_the_recipe"
+    ]
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/flower_pot_cross_emissive",
+  "textures": {
+    "cross_emissive": "onetwentyone:block/open_eyeblossom_emissive",
+    "plant": "onetwentyone:block/open_eyeblossom"
+  }
+}

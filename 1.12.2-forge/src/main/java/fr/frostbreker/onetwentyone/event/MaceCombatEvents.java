@@ -2,7 +2,7 @@ package fr.frostbreker.onetwentyone.event;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.init.ModEnchantments;
-import fr.frostbreker.onetwentyone.item.ItemMace;
+import fr.frostbreker.onetwentyone.item.MaceItem;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -19,11 +19,16 @@ import java.util.Map;
 import java.util.WeakHashMap;
 
 /**
- * Mace damage as in vanilla 1.21: the smash bonus is added to the melee hit itself
- * (crit-scaled, no second hurt call), and Breach lowers armor effectiveness by 0.15 per level.
+ * Mace damage as in vanilla 1.21.
+ * <ul>
+ *   <li>The smash bonus is added to the melee hit itself (one hurt call, no i-frame loss) and,
+ *       like vanilla, is multiplied by the critical-hit modifier.</li>
+ *   <li>Breach lowers armor effectiveness by 0.15 per level (CombatRules) instead of dealing extra damage.</li>
+ * </ul>
  */
 @Mod.EventBusSubscriber(modid = OneTwentyOneMod.MOD_ID)
 public final class MaceCombatEvents {
+    /** Crit multiplier of the player's current melee attack, set just before the target is hurt. */
     private static final Map<EntityPlayer, Float> CRIT_MULTIPLIER = new WeakHashMap<>();
 
     private MaceCombatEvents() {}
@@ -31,7 +36,7 @@ public final class MaceCombatEvents {
     @SubscribeEvent
     public static void onCriticalHit(CriticalHitEvent event) {
         EntityPlayer player = event.getEntityPlayer();
-        if (!(player.getHeldItemMainhand().getItem() instanceof ItemMace)) return;
+        if (!(player.getHeldItemMainhand().getItem() instanceof MaceItem)) return;
         boolean crit = event.getResult() == Event.Result.ALLOW
                 || (event.getResult() == Event.Result.DEFAULT && event.isVanillaCritical());
         CRIT_MULTIPLIER.put(player, crit ? event.getDamageModifier() : 1.0F);
@@ -43,16 +48,16 @@ public final class MaceCombatEvents {
         if (!(source.getImmediateSource() instanceof EntityLivingBase) || source.getImmediateSource() != source.getTrueSource()) return;
         EntityLivingBase attacker = (EntityLivingBase) source.getImmediateSource();
         ItemStack stack = attacker.getHeldItemMainhand();
-        if (!(stack.getItem() instanceof ItemMace)) return;
+        if (!(stack.getItem() instanceof MaceItem)) return;
         EntityLivingBase target = event.getEntityLiving();
 
         float amount = event.getAmount();
-        if (attacker.fallDistance > 1.5F && !attacker.isElytraFlying()) {
+        if (MaceItem.canSmash(attacker)) {
             Float crit = attacker instanceof EntityPlayer ? CRIT_MULTIPLIER.remove(attacker) : null;
-            amount += ItemMace.getSmashBonus(stack, attacker.fallDistance) * (crit != null ? crit : 1.0F);
+            amount += MaceItem.getSmashBonus(stack, attacker.fallDistance) * (crit != null ? crit : 1.0F);
         }
 
-        int breach = EnchantmentHelper.getEnchantmentLevel(ModEnchantments.BREACH, stack);
+        int breach = EnchantmentHelper.getEnchantmentLevel(ModEnchantments.BREACH.get(), stack);
         if (breach > 0 && !source.isUnblockable()) {
             amount = applyBreach(amount, target.getTotalArmorValue(),
                     (float) target.getEntityAttribute(SharedMonsterAttributes.ARMOR_TOUGHNESS).getAttributeValue(), breach);
@@ -60,12 +65,15 @@ public final class MaceCombatEvents {
         event.setAmount(amount);
     }
 
-    /** Pre-armor damage that, after normal armor, equals vanilla 1.21 damage with Breach. */
+    /**
+     * Returns the pre-armor damage that, after the normal armor reduction, equals the vanilla
+     * 1.21 result where armor effectiveness is lowered by 0.15 per Breach level.
+     */
     static float applyBreach(float damage, float armor, float toughness, int level) {
         if (armor <= 0.0F) return damage;
         float wanted = damage * (1.0F - Math.max(0.0F, armorFraction(damage, armor, toughness) - 0.15F * level));
         float low = damage;
-        float high = damage * 5.0F;
+        float high = damage * 5.0F; // armor never removes more than 80 %
         for (int i = 0; i < 40; i++) {
             float mid = (low + high) * 0.5F;
             if (mid * (1.0F - armorFraction(mid, armor, toughness)) < wanted) low = mid; else high = mid;

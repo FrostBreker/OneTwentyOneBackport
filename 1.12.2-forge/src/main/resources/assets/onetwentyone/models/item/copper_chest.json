@@ -1,0 +1,6 @@
+{
+  "parent": "item/chest",
+  "textures": {
+    "particle": "onetwentyone:block/chiseled_copper"
+  }
+}

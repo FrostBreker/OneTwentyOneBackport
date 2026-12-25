@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:bundles_of_bravery"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:lime_bundle"
+          ]
+        },
+        "criteria": {
+          "has_lime_dye": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:lime_dye",
+                  "items": [
+                    "minecraft:lime_dye"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:lime_bundle"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_lime_dye",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

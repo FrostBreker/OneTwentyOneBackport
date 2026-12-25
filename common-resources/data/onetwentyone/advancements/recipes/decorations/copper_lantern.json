@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_age"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:copper_lantern"
+          ]
+        },
+        "criteria": {
+          "has_copper_torch": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_torch",
+                  "items": [
+                    "onetwentyone:copper_torch"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:copper_lantern"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_copper_torch",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

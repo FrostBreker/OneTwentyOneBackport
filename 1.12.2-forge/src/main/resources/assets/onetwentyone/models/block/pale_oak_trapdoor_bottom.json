@@ -1,0 +1,6 @@
+{
+  "parent": "onetwentyone:block/vanilla/template_orientable_trapdoor_bottom",
+  "textures": {
+    "texture": "onetwentyone:block/pale_oak_trapdoor"
+  }
+}

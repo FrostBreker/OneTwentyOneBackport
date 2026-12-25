@@ -1,5 +1,17 @@
 {
-  "type": "forge:ore_shaped",
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "T",
+    "T"
+  ],
+  "key": {
+    "T": {
+      "item": "onetwentyone:tuff_slab"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:chiseled_tuff"
+  },
   "conditions": [
     {
       "type": "frostbackport:feature_enabled",
@@ -7,21 +19,7 @@
     },
     {
       "type": "frostbackport:oredict_present",
-      "ore": "stoneTuff"
+      "ore": "tuff"
     }
-  ],
-  "pattern": [
-    "T",
-    "T"
-  ],
-  "key": {
-    "T": {
-      "type": "forge:ore_dict",
-      "ore": "stoneTuff"
-    }
-  },
-  "result": {
-    "item": "onetwentyone:chiseled_tuff",
-    "count": 2
-  }
+  ]
 }

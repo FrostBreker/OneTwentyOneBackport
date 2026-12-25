@@ -1,11 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "conditions": [
-    {
-      "type": "frostbackport:feature_enabled",
-      "feature": "onetwentyone:armadillo"
-    }
-  ],
   "pattern": [
     "S  ",
     "SSS",
@@ -18,5 +12,11 @@
   },
   "result": {
     "item": "onetwentyone:wolf_armor"
-  }
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:armadillo"
+    }
+  ]
 }

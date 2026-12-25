@@ -1,0 +1,192 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:chase_the_skies"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:dye_light_blue_harness"
+    ]
+  },
+  "criteria": {
+    "has_black_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:black_harness"
+          }
+        ]
+      }
+    },
+    "has_blue_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:blue_harness"
+          }
+        ]
+      }
+    },
+    "has_brown_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:brown_harness"
+          }
+        ]
+      }
+    },
+    "has_cyan_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:cyan_harness"
+          }
+        ]
+      }
+    },
+    "has_gray_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:gray_harness"
+          }
+        ]
+      }
+    },
+    "has_green_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:green_harness"
+          }
+        ]
+      }
+    },
+    "has_light_gray_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:light_gray_harness"
+          }
+        ]
+      }
+    },
+    "has_lime_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:lime_harness"
+          }
+        ]
+      }
+    },
+    "has_magenta_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:magenta_harness"
+          }
+        ]
+      }
+    },
+    "has_orange_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:orange_harness"
+          }
+        ]
+      }
+    },
+    "has_pink_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:pink_harness"
+          }
+        ]
+      }
+    },
+    "has_purple_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:purple_harness"
+          }
+        ]
+      }
+    },
+    "has_red_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:red_harness"
+          }
+        ]
+      }
+    },
+    "has_yellow_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:yellow_harness"
+          }
+        ]
+      }
+    },
+    "has_white_harness": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:white_harness"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:dye_light_blue_harness"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_black_harness",
+      "has_blue_harness",
+      "has_brown_harness",
+      "has_cyan_harness",
+      "has_gray_harness",
+      "has_green_harness",
+      "has_light_gray_harness",
+      "has_lime_harness",
+      "has_magenta_harness",
+      "has_orange_harness",
+      "has_pink_harness",
+      "has_purple_harness",
+      "has_red_harness",
+      "has_yellow_harness",
+      "has_white_harness",
+      "has_the_recipe"
+    ]
+  ]
+}

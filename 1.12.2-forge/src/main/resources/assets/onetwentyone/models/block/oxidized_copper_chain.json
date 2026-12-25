@@ -1,0 +1,6 @@
+{
+  "parent": "onetwentyone:block/template_chain",
+  "textures": {
+    "texture": "onetwentyone:block/oxidized_copper_chain"
+  }
+}

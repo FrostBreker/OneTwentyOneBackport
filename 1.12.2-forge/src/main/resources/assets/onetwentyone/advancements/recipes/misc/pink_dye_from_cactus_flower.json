@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:spring_to_life"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:pink_dye_from_cactus_flower"
+    ]
+  },
+  "criteria": {
+    "has_cactus_flower": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:cactus_flower"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:pink_dye_from_cactus_flower"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_cactus_flower",
+      "has_the_recipe"
+    ]
+  ]
+}

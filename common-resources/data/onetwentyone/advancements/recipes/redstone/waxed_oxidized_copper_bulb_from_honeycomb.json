@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_blocks"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:waxed_oxidized_copper_bulb_from_honeycomb"
+          ]
+        },
+        "criteria": {
+          "has_oxidized_copper_bulb": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:oxidized_copper_bulb",
+                  "items": [
+                    "onetwentyone:oxidized_copper_bulb"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:waxed_oxidized_copper_bulb_from_honeycomb"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_oxidized_copper_bulb",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

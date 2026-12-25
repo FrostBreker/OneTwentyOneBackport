@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "onetwentyone:oredict_present",
+      "ore": "ingotCopper"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:copper_trapdoor"
+    ]
+  },
+  "criteria": {
+    "has_ingotcopper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "type": "forge:ore_dict",
+            "ore": "ingotCopper"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:copper_trapdoor"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_ingotcopper",
+      "has_the_recipe"
+    ]
+  ]
+}

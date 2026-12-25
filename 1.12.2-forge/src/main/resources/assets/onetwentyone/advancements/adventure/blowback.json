@@ -1,0 +1,23 @@
+{
+  "parent": "onetwentyone:adventure/minecraft_trials_edition",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.adventure.blowback.description"
+    },
+    "frame": "challenge",
+    "icon": {
+      "item": "onetwentyone:wind_charge"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.adventure.blowback.title"
+    }
+  },
+  "criteria": {
+    "blowback": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "rewards": {
+    "experience": 40
+  }
+}

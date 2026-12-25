@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:bundles_of_bravery"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:blue_bundle"
+          ]
+        },
+        "criteria": {
+          "has_blue_dye": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:blue_dye",
+                  "items": [
+                    "minecraft:blue_dye"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:blue_bundle"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_blue_dye",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

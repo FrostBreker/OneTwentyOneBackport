@@ -1,0 +1,20 @@
+{
+  "parent": "onetwentyone:adventure/under_lock_and_key",
+  "display": {
+    "description": {
+      "translate": "advancements.onetwentyone.adventure.revaulting.description"
+    },
+    "frame": "goal",
+    "icon": {
+      "item": "onetwentyone:ominous_trial_key"
+    },
+    "title": {
+      "translate": "advancements.onetwentyone.adventure.revaulting.title"
+    }
+  },
+  "criteria": {
+    "revaulting": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

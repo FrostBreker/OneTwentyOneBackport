@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_blocks"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:exposed_copper_bulb"
+          ]
+        },
+        "criteria": {
+          "has_exposed_copper": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:exposed_copper",
+                  "items": [
+                    "minecraft:exposed_copper"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:exposed_copper_bulb"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_exposed_copper",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

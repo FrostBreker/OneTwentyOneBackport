@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_blocks"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:waxed_weathered_copper_bulb"
+          ]
+        },
+        "criteria": {
+          "has_waxed_weathered_copper": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:waxed_weathered_copper",
+                  "items": [
+                    "minecraft:waxed_weathered_copper"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:waxed_weathered_copper_bulb"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_waxed_weathered_copper",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

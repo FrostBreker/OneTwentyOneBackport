@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:generic",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "weight": 4,
+          "name": "onetwentyone:equipment/trial_chamber_2"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "weight": 2,
+          "name": "onetwentyone:equipment/trial_chamber_3"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "name": "onetwentyone:equipment/trial_chamber_4"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

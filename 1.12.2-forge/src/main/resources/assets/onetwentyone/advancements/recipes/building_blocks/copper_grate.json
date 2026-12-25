@@ -1,0 +1,43 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "onetwentyone:oredict_present",
+      "ore": "blockCopper"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:copper_grate"
+    ]
+  },
+  "criteria": {
+    "has_blockcopper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "type": "forge:ore_dict",
+            "ore": "blockCopper"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:copper_grate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_blockcopper",
+      "has_the_recipe"
+    ]
+  ]
+}

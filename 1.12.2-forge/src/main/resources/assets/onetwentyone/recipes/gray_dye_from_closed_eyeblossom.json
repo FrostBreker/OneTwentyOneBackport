@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "gray_dye",
+  "ingredients": [
+    {
+      "item": "onetwentyone:closed_eyeblossom"
+    }
+  ],
+  "result": {
+    "item": "minecraft:dye",
+    "data": 8
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ]
+}

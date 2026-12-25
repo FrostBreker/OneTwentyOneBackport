@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_blocks"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:waxed_copper_trapdoor_from_honeycomb"
+          ]
+        },
+        "criteria": {
+          "has_copper_trapdoor": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_trapdoor",
+                  "items": [
+                    "onetwentyone:copper_trapdoor"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:waxed_copper_trapdoor_from_honeycomb"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_copper_trapdoor",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

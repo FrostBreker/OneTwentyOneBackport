@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "cavesandcliffs:weathered_copper"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:weathered_copper_grate"
+    ]
+  },
+  "criteria": {
+    "has_weathered_copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "cavesandcliffs:weathered_copper"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:weathered_copper_grate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_weathered_copper",
+      "has_the_recipe"
+    ]
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:mounts_of_mayhem"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "minecraft:netherite_upgrade_smithing_template"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:netherite_horse_armor_smithing"
+          ]
+        },
+        "criteria": {
+          "has_diamond_horse_armor": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:diamond_horse_armor",
+                  "items": [
+                    "minecraft:diamond_horse_armor"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_netherite_ingot": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:netherite_ingot",
+                  "items": [
+                    "minecraft:netherite_ingot"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_netherite_upgrade_smithing_template": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:netherite_upgrade_smithing_template",
+                  "items": [
+                    "minecraft:netherite_upgrade_smithing_template"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:netherite_horse_armor_smithing"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_diamond_horse_armor",
+            "has_netherite_ingot",
+            "has_netherite_upgrade_smithing_template",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  X",
+    " # ",
+    "#  "
+  ],
+  "key": {
+    "#": {
+      "item": "minecraft:stick"
+    },
+    "X": {
+      "item": "cavesandcliffs:copper_ingot"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:copper_spear"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:mounts_of_mayhem"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "cavesandcliffs:copper_ingot"
+    }
+  ]
+}

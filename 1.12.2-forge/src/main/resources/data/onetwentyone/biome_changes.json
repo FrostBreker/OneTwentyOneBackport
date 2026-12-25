@@ -1,0 +1,424 @@
+[
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:badlands",
+      "minecraft:eroded_badlands",
+      "minecraft:wooded_badlands"
+    ],
+    "entity": "minecraft:chicken",
+    "weight": 10,
+    "min": 4,
+    "max": 4
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:badlands",
+      "minecraft:eroded_badlands",
+      "minecraft:wooded_badlands"
+    ],
+    "entity": "minecraft:cow",
+    "weight": 8,
+    "min": 4,
+    "max": 4
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:badlands",
+      "minecraft:eroded_badlands",
+      "minecraft:wooded_badlands"
+    ],
+    "entity": "minecraft:pig",
+    "weight": 10,
+    "min": 4,
+    "max": 4
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:badlands",
+      "minecraft:eroded_badlands",
+      "minecraft:wooded_badlands"
+    ],
+    "entity": "minecraft:sheep",
+    "weight": 12,
+    "min": 4,
+    "max": 4,
+    "creature_spawn_probability": 0.03
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:cold_ocean",
+      "minecraft:deep_cold_ocean",
+      "minecraft:frozen_ocean",
+      "minecraft:deep_frozen_ocean"
+    ],
+    "entity": "onetwentyone:nautilus",
+    "weight": 2,
+    "min": 1,
+    "max": 1
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:desert",
+    "entity": "onetwenty:camel",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:desert"
+    ],
+    "entity": "onetwentyone:parched",
+    "weight": 50,
+    "min": 4,
+    "max": 4
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:desert",
+    "entity": "minecraft:rabbit",
+    "weight": 12,
+    "min": 2,
+    "max": 3
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:desert"
+    ],
+    "entity": "minecraft:skeleton",
+    "weight": 50,
+    "min": 4,
+    "max": 4
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:grove",
+    "entity": "minecraft:chicken",
+    "weight": 0,
+    "min": 1,
+    "max": 1
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:grove",
+    "entity": "minecraft:cow",
+    "weight": 0,
+    "min": 1,
+    "max": 1
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:grove",
+    "entity": "minecraft:fox",
+    "weight": 4,
+    "min": 2,
+    "max": 4
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:grove",
+    "entity": "minecraft:pig",
+    "weight": 0,
+    "min": 1,
+    "max": 1
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:grove",
+    "entity": "minecraft:rabbit",
+    "weight": 8,
+    "min": 2,
+    "max": 3
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:grove",
+    "entity": "minecraft:sheep",
+    "weight": 0,
+    "min": 1,
+    "max": 1
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:grove",
+    "entity": "minecraft:wolf",
+    "weight": 1,
+    "min": 1,
+    "max": 1
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:ocean",
+      "minecraft:deep_ocean",
+      "minecraft:lukewarm_ocean",
+      "minecraft:deep_lukewarm_ocean",
+      "minecraft:warm_ocean"
+    ],
+    "entity": "onetwentyone:nautilus",
+    "weight": 5,
+    "min": 1,
+    "max": 1
+  },
+  {
+    "type": "forge:add_features",
+    "biomes": "#minecraft:is_overworld",
+    "features": "onetwentyone:ore_diamond_medium",
+    "step": "underground_ores"
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:plains",
+      "minecraft:sunflower_plains",
+      "minecraft:snowy_plains",
+      "minecraft:savanna",
+      "minecraft:savanna_plateau",
+      "minecraft:windswept_savanna"
+    ],
+    "entity": "minecraft:zombie",
+    "weight": 90,
+    "min": 4,
+    "max": 4
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:plains",
+      "minecraft:sunflower_plains",
+      "minecraft:snowy_plains",
+      "minecraft:savanna",
+      "minecraft:savanna_plateau",
+      "minecraft:windswept_savanna"
+    ],
+    "entity": "minecraft:zombie_horse",
+    "weight": 5,
+    "min": 1,
+    "max": 1
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:savanna_plateau",
+    "entity": "minecraft:wolf",
+    "weight": 8,
+    "min": 4,
+    "max": 8
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:sparse_jungle",
+    "entity": "minecraft:wolf",
+    "weight": 8,
+    "min": 2,
+    "max": 4
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:birch_forest",
+      "minecraft:forest",
+      "minecraft:frozen_river",
+      "minecraft:old_growth_birch_forest",
+      "minecraft:plains",
+      "minecraft:river",
+      "minecraft:windswept_forest",
+      "minecraft:windswept_gravelly_hills",
+      "minecraft:windswept_hills"
+    ],
+    "feature": "onetwentyone:patch_bush"
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:badlands",
+      "minecraft:eroded_badlands",
+      "minecraft:wooded_badlands"
+    ],
+    "feature": "onetwentyone:patch_dry_grass_badlands"
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:desert"
+    ],
+    "feature": "onetwentyone:patch_dry_grass_desert"
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:badlands",
+      "minecraft:bamboo_jungle",
+      "minecraft:beach",
+      "minecraft:birch_forest",
+      "minecraft:cold_ocean",
+      "minecraft:dark_forest",
+      "minecraft:deep_cold_ocean",
+      "minecraft:deep_frozen_ocean",
+      "minecraft:deep_lukewarm_ocean",
+      "minecraft:deep_ocean",
+      "minecraft:eroded_badlands",
+      "minecraft:flower_forest",
+      "minecraft:forest",
+      "minecraft:frozen_ocean",
+      "minecraft:frozen_river",
+      "minecraft:ice_spikes",
+      "minecraft:jungle",
+      "minecraft:lukewarm_ocean",
+      "minecraft:mushroom_fields",
+      "minecraft:ocean",
+      "minecraft:old_growth_birch_forest",
+      "minecraft:old_growth_pine_taiga",
+      "minecraft:old_growth_spruce_taiga",
+      "minecraft:plains",
+      "minecraft:river",
+      "minecraft:savanna",
+      "minecraft:savanna_plateau",
+      "minecraft:snowy_beach",
+      "minecraft:snowy_plains",
+      "minecraft:snowy_taiga",
+      "minecraft:sparse_jungle",
+      "minecraft:stony_shore",
+      "minecraft:sunflower_plains",
+      "minecraft:taiga",
+      "minecraft:warm_ocean",
+      "minecraft:windswept_forest",
+      "minecraft:windswept_gravelly_hills",
+      "minecraft:windswept_hills",
+      "minecraft:windswept_savanna",
+      "minecraft:wooded_badlands",
+      "onetwentyone:pale_garden"
+    ],
+    "feature": "onetwentyone:patch_firefly_bush_near_water"
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:swamp"
+    ],
+    "feature": "onetwentyone:patch_firefly_bush_near_water_swamp"
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:swamp"
+    ],
+    "feature": "onetwentyone:patch_firefly_bush_swamp"
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:meadow"
+    ],
+    "feature": "onetwentyone:patch_grass_meadow"
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:dark_forest"
+    ],
+    "feature": "onetwentyone:patch_leaf_litter"
+  },
+  {
+    "type": "onetwentyone:replace_features",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "features": {
+      "minecraft:birch_tall": "onetwentyone:birch_tall",
+      "minecraft:dark_forest_vegetation": "onetwentyone:dark_forest_vegetation",
+      "minecraft:patch_cactus_decorated": "onetwentyone:patch_cactus_decorated",
+      "minecraft:patch_cactus_desert": "onetwentyone:patch_cactus_desert",
+      "minecraft:trees_badlands": "onetwentyone:trees_badlands",
+      "minecraft:trees_birch": "onetwentyone:trees_birch",
+      "minecraft:trees_flower_forest": "onetwentyone:trees_flower_forest",
+      "minecraft:trees_jungle": "onetwentyone:trees_jungle",
+      "minecraft:trees_old_growth_pine_taiga": "onetwentyone:trees_old_growth_pine_taiga",
+      "minecraft:trees_old_growth_spruce_taiga": "onetwentyone:trees_old_growth_spruce_taiga",
+      "minecraft:trees_plains": "onetwentyone:trees_plains",
+      "minecraft:trees_savanna": "onetwentyone:trees_savanna",
+      "minecraft:trees_snowy": "onetwentyone:trees_snowy",
+      "minecraft:trees_sparse_jungle": "onetwentyone:trees_sparse_jungle",
+      "minecraft:trees_taiga": "onetwentyone:trees_taiga",
+      "minecraft:trees_windswept_forest": "onetwentyone:trees_windswept_forest",
+      "minecraft:trees_windswept_hills": "onetwentyone:trees_windswept_hills",
+      "minecraft:trees_windswept_savanna": "onetwentyone:trees_windswept_savanna",
+      "minecraft:trees_birch_and_oak": "onetwentyone:trees_birch_and_oak_leaf_litter"
+    }
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:birch_forest",
+      "minecraft:old_growth_birch_forest"
+    ],
+    "feature": "onetwentyone:wildflowers_birch_forest"
+  },
+  {
+    "type": "onetwentyone:insert_feature",
+    "enabled_by": "onetwentyone:spring_to_life",
+    "biomes": [
+      "minecraft:meadow"
+    ],
+    "feature": "onetwentyone:wildflowers_meadow"
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:swamp"
+    ],
+    "entity": "minecraft:skeleton",
+    "weight": 70,
+    "min": 4,
+    "max": 4
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "minecraft:wooded_badlands",
+    "entity": "minecraft:wolf",
+    "weight": 2,
+    "min": 4,
+    "max": 8,
+    "creature_spawn_probability": 0.04
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "#minecraft:is_savanna",
+    "entity": "onetwentyone:armadillo",
+    "weight": 10,
+    "min": 2,
+    "max": 3
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": "#minecraft:is_badlands",
+    "entity": "onetwentyone:armadillo",
+    "weight": 6,
+    "min": 1,
+    "max": 2
+  },
+  {
+    "type": "onetwentyone:set_spawn",
+    "biomes": [
+      "minecraft:swamp",
+      "minecraft:mangrove_swamp"
+    ],
+    "entity": "onetwentyone:bogged",
+    "weight": 30,
+    "min": 4,
+    "max": 4
+  }
+]

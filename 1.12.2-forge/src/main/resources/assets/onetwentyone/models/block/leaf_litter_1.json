@@ -1,0 +1,6 @@
+{
+  "parent": "onetwentyone:block/template_leaf_litter_1",
+  "textures": {
+    "texture": "onetwentyone:block/leaf_litter"
+  }
+}

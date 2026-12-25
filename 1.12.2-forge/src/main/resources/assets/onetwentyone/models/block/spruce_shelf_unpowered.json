@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_shelf_unpowered",
+  "textures": {
+    "all": "onetwentyone:block/spruce_shelf",
+    "particle": "onetwentyone:block/spruce_shelf"
+  }
+}

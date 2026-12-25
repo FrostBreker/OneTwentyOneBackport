@@ -1,0 +1,7 @@
+{
+  "parent": "block/cube_column",
+  "textures": {
+    "end": "onetwentyone:block/pale_oak_log",
+    "side": "onetwentyone:block/pale_oak_log"
+  }
+}

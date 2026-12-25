@@ -1,0 +1,51 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_blocks"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "minecraft:waxed_cut_copper_slab"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:waxed_chiseled_copper"
+          ]
+        },
+        "criteria": {
+          "has_waxed_cut_copper_slab": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:waxed_cut_copper_slab",
+                  "items": [
+                    "minecraft:waxed_cut_copper_slab"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:waxed_chiseled_copper"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_waxed_cut_copper_slab",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

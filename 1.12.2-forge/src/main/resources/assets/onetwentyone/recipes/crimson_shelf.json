@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "shelf",
+  "pattern": [
+    "###",
+    "   ",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "netherite:stripped_crimson_stem"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:crimson_shelf",
+    "count": 6
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "netherite:stripped_crimson_stem"
+    }
+  ]
+}

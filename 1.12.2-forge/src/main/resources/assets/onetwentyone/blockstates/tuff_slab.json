@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "onetwentyone:tuff_slab"
+    },
+    "type=top": {
+      "model": "onetwentyone:tuff_slab_top"
+    },
+    "type=double": {
+      "model": "onetwentyone:tuff_double"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:pale_garden"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:resin_brick_slab"
+          ]
+        },
+        "criteria": {
+          "has_resin_bricks": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:resin_bricks",
+                  "items": [
+                    "onetwentyone:resin_bricks"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:resin_brick_slab"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_resin_bricks",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

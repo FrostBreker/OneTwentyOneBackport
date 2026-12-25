@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:waxed_exposed_chiseled_copper_from_honeycomb"
+    ]
+  },
+  "criteria": {
+    "has_exposed_chiseled_copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:exposed_chiseled_copper"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:waxed_exposed_chiseled_copper_from_honeycomb"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_exposed_chiseled_copper",
+      "has_the_recipe"
+    ]
+  ]
+}

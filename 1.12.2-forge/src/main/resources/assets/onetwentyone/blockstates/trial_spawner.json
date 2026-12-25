@@ -1,15 +1,39 @@
 {
   "variants": {
-    "active=false,ominous=false": {
-      "model": "onetwentyone:trial_spawner_inactive"
-    },
-    "active=true,ominous=false": {
+    "ominous=false,trial_spawner_state=active": {
       "model": "onetwentyone:trial_spawner_active"
     },
-    "active=false,ominous=true": {
+    "ominous=false,trial_spawner_state=cooldown": {
+      "model": "onetwentyone:trial_spawner"
+    },
+    "ominous=false,trial_spawner_state=ejecting_reward": {
+      "model": "onetwentyone:trial_spawner_ejecting_reward"
+    },
+    "ominous=false,trial_spawner_state=inactive": {
+      "model": "onetwentyone:trial_spawner"
+    },
+    "ominous=false,trial_spawner_state=waiting_for_players": {
+      "model": "onetwentyone:trial_spawner_active"
+    },
+    "ominous=false,trial_spawner_state=waiting_for_reward_ejection": {
+      "model": "onetwentyone:trial_spawner_active"
+    },
+    "ominous=true,trial_spawner_state=active": {
+      "model": "onetwentyone:trial_spawner_active_ominous"
+    },
+    "ominous=true,trial_spawner_state=cooldown": {
       "model": "onetwentyone:trial_spawner_inactive_ominous"
     },
-    "active=true,ominous=true": {
+    "ominous=true,trial_spawner_state=ejecting_reward": {
+      "model": "onetwentyone:trial_spawner_ejecting_reward_ominous"
+    },
+    "ominous=true,trial_spawner_state=inactive": {
+      "model": "onetwentyone:trial_spawner_inactive_ominous"
+    },
+    "ominous=true,trial_spawner_state=waiting_for_players": {
+      "model": "onetwentyone:trial_spawner_active_ominous"
+    },
+    "ominous=true,trial_spawner_state=waiting_for_reward_ejection": {
       "model": "onetwentyone:trial_spawner_active_ominous"
     }
   }

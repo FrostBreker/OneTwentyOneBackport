@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/door_bottom_right",
+  "textures": {
+    "bottom": "onetwentyone:block/pale_oak_door_bottom",
+    "top": "onetwentyone:block/pale_oak_door_top"
+  }
+}

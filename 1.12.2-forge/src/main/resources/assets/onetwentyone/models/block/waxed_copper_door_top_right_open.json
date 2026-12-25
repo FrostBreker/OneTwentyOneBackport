@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_door_top_right_open",
+  "textures": {
+    "bottom": "onetwentyone:block/copper_door_bottom",
+    "top": "onetwentyone:block/copper_door_top"
+  }
+}

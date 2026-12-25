@@ -11,8 +11,8 @@
     }
   ],
   "pattern": [
-    "CCC",
-    "CCC"
+    "CC",
+    "CC"
   ],
   "key": {
     "C": {
@@ -21,6 +21,6 @@
   },
   "result": {
     "item": "onetwentyone:copper_trapdoor",
-    "count": 2
+    "count": 1
   }
 }

@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:trims"
+    },
+    {
+      "type": "onetwentyone:oredict_present",
+      "ore": "blockCopper"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:bolt_armor_trim_smithing_template"
+    ]
+  },
+  "criteria": {
+    "has_bolt_armor_trim_smithing_template": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:bolt_armor_trim_smithing_template"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:bolt_armor_trim_smithing_template"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_bolt_armor_trim_smithing_template",
+      "has_the_recipe"
+    ]
+  ]
+}

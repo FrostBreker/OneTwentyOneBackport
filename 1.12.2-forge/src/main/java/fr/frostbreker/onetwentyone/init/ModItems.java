@@ -1,49 +1,88 @@
 package fr.frostbreker.onetwentyone.init;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
-import fr.frostbreker.onetwentyone.item.ItemMace;
-import fr.frostbreker.onetwentyone.item.ItemOminousBottle;
-import fr.frostbreker.onetwentyone.item.ItemRecord121;
-import fr.frostbreker.onetwentyone.item.ItemSimple121;
-import fr.frostbreker.onetwentyone.item.ItemWindCharge;
-import fr.frostbreker.onetwentyone.item.ItemWolfArmor;
+import fr.frostbreker.onetwentyone.common.compat.DeferredRegister;
+import fr.frostbreker.onetwentyone.common.compat.ItemProps;
+import fr.frostbreker.onetwentyone.common.compat.RegistryObject;
+import fr.frostbreker.onetwentyone.common.item.ModItem;
+import fr.frostbreker.onetwentyone.common.item.ModRecord;
+import fr.frostbreker.onetwentyone.common.item.ModSpawnEgg;
+import fr.frostbreker.onetwentyone.bundle.BannerPatternItem;
+import fr.frostbreker.onetwentyone.item.MaceItem;
+import fr.frostbreker.onetwentyone.item.OminousBottleItem;
+import fr.frostbreker.onetwentyone.item.TrimTemplateItem;
+import fr.frostbreker.onetwentyone.item.WindChargeItem;
+import fr.frostbreker.onetwentyone.item.WolfArmorItem;
+import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
-import java.util.ArrayList;
-import java.util.List;
-
-@Mod.EventBusSubscriber(modid = OneTwentyOneMod.MOD_ID)
 public final class ModItems {
-    public static final List<Item> ALL_ITEMS = new ArrayList<>();
+    public static final DeferredRegister<Item> ITEMS =
+            DeferredRegister.create(Item.class);
 
-    public static final Item BREEZE_ROD = add(new ItemSimple121("breeze_rod"));
-    public static final Item WIND_CHARGE = add(new ItemWindCharge());
-    public static final Item MACE = add(new ItemMace());
-    public static final Item TRIAL_KEY = add(new ItemSimple121("trial_key"));
-    public static final Item OMINOUS_TRIAL_KEY = add(new ItemSimple121("ominous_trial_key"));
-    public static final Item OMINOUS_BOTTLE = add(new ItemOminousBottle());
-    public static final Item ARMADILLO_SCUTE = add(new ItemSimple121("armadillo_scute"));
-    public static final Item WOLF_ARMOR = add(new ItemWolfArmor());
-    public static final Item BOLT_TRIM_TEMPLATE = add(new ItemSimple121("bolt_armor_trim_smithing_template"));
-    public static final Item FLOW_TRIM_TEMPLATE = add(new ItemSimple121("flow_armor_trim_smithing_template"));
-    public static final Item FLOW_POTTERY_SHERD = add(new ItemSimple121("flow_pottery_sherd"));
-    public static final Item GUSTER_POTTERY_SHERD = add(new ItemSimple121("guster_pottery_sherd"));
-    public static final Item SCRAPE_POTTERY_SHERD = add(new ItemSimple121("scrape_pottery_sherd"));
-    public static final Item MUSIC_DISC_CREATOR = add(new ItemRecord121("music_disc_creator", ModSounds.MUSIC_DISC_CREATOR));
-    public static final Item MUSIC_DISC_CREATOR_MUSIC_BOX = add(new ItemRecord121("music_disc_creator_music_box", ModSounds.MUSIC_DISC_CREATOR_MUSIC_BOX));
-    public static final Item MUSIC_DISC_PRECIPICE = add(new ItemRecord121("music_disc_precipice", ModSounds.MUSIC_DISC_PRECIPICE));
-    public static final Item FLOW_BANNER_PATTERN = add(new ItemSimple121("flow_banner_pattern").setMaxStackSize(1));
-    public static final Item GUSTER_BANNER_PATTERN = add(new ItemSimple121("guster_banner_pattern").setMaxStackSize(1));
+    // Combat & Trial Chambers items
+    public static final RegistryObject<Item> BREEZE_ROD = ITEMS.register("breeze_rod",
+            () -> new ModItem(new ItemProps()));
 
-    private ModItems() {}
+    public static final RegistryObject<Item> WIND_CHARGE = ITEMS.register("wind_charge",
+            () -> new WindChargeItem(new ItemProps()));
 
-    private static Item add(Item i) { ALL_ITEMS.add(i); return i; }
+    public static final RegistryObject<Item> MACE = ITEMS.register("mace",
+            () -> new MaceItem(new ItemProps().durability(500).rarity(EnumRarity.EPIC)));
 
-    @SubscribeEvent
-    public static void registerItems(RegistryEvent.Register<Item> event) {
-        event.getRegistry().registerAll(ALL_ITEMS.toArray(new Item[0]));
+    public static final RegistryObject<Item> TRIAL_KEY = ITEMS.register("trial_key",
+            () -> new ModItem(new ItemProps()));
+
+    public static final RegistryObject<Item> OMINOUS_TRIAL_KEY = ITEMS.register("ominous_trial_key",
+            () -> new ModItem(new ItemProps().rarity(EnumRarity.UNCOMMON)));
+
+    public static final RegistryObject<Item> FLOW_BANNER_PATTERN = ITEMS.register("flow_banner_pattern",
+            () -> new BannerPatternItem(ModBannerPatterns.FLOW, new ItemProps().stacksTo(1).rarity(EnumRarity.RARE)));
+
+    public static final RegistryObject<Item> GUSTER_BANNER_PATTERN = ITEMS.register("guster_banner_pattern",
+            () -> new BannerPatternItem(ModBannerPatterns.GUSTER, new ItemProps().stacksTo(1).rarity(EnumRarity.RARE)));
+
+    public static final RegistryObject<Item> OMINOUS_BOTTLE = ITEMS.register("ominous_bottle",
+            () -> new OminousBottleItem(new ItemProps().rarity(EnumRarity.UNCOMMON)));
+
+    // Armadillo & Wolf Armor
+    public static final RegistryObject<Item> ARMADILLO_SCUTE = ITEMS.register("armadillo_scute",
+            () -> new ModItem(new ItemProps()));
+
+    public static final RegistryObject<Item> WOLF_ARMOR = ITEMS.register("wolf_armor",
+            () -> new WolfArmorItem(new ItemProps().durability(64)));
+
+    // 1.21 Armor Trim Smithing Templates (Bolt & Flow)
+    public static final RegistryObject<Item> BOLT_ARMOR_TRIM_SMITHING_TEMPLATE = ITEMS.register("bolt_armor_trim_smithing_template",
+            () -> new TrimTemplateItem("bolt"));
+
+    public static final RegistryObject<Item> FLOW_ARMOR_TRIM_SMITHING_TEMPLATE = ITEMS.register("flow_armor_trim_smithing_template",
+            () -> new TrimTemplateItem("flow"));
+
+    // 1.21 Pottery Sherds (Flow, Guster, Scrape)
+    public static final RegistryObject<Item> FLOW_POTTERY_SHERD = ITEMS.register("flow_pottery_sherd",
+            () -> new ModItem(new ItemProps()));
+    public static final RegistryObject<Item> GUSTER_POTTERY_SHERD = ITEMS.register("guster_pottery_sherd",
+            () -> new ModItem(new ItemProps()));
+    public static final RegistryObject<Item> SCRAPE_POTTERY_SHERD = ITEMS.register("scrape_pottery_sherd",
+            () -> new ModItem(new ItemProps()));
+
+    // 1.21 Music Discs
+    public static final RegistryObject<Item> MUSIC_DISC_CREATOR = ITEMS.register("music_disc_creator",
+            () -> new ModRecord("creator", ModSounds.MUSIC_DISC_CREATOR.get()));
+    public static final RegistryObject<Item> MUSIC_DISC_CREATOR_MUSIC_BOX = ITEMS.register("music_disc_creator_music_box",
+            () -> new ModRecord("creator_music_box", ModSounds.MUSIC_DISC_CREATOR_MUSIC_BOX.get()).rarity(EnumRarity.UNCOMMON));
+    public static final RegistryObject<Item> MUSIC_DISC_PRECIPICE = ITEMS.register("music_disc_precipice",
+            () -> new ModRecord("precipice", ModSounds.MUSIC_DISC_PRECIPICE.get()).rarity(EnumRarity.UNCOMMON));
+
+    // Spawn Eggs
+    public static final RegistryObject<Item> BREEZE_SPAWN_EGG = ITEMS.register("breeze_spawn_egg",
+            () -> new ModSpawnEgg(OneTwentyOneMod.id("breeze")));
+    public static final RegistryObject<Item> BOGGED_SPAWN_EGG = ITEMS.register("bogged_spawn_egg",
+            () -> new ModSpawnEgg(OneTwentyOneMod.id("bogged")));
+    public static final RegistryObject<Item> ARMADILLO_SPAWN_EGG = ITEMS.register("armadillo_spawn_egg",
+            () -> new ModSpawnEgg(OneTwentyOneMod.id("armadillo")));
+
+    private ModItems() {
     }
 }

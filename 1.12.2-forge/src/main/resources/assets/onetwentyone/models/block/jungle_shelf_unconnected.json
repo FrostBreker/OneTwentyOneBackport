@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_shelf_unconnected",
+  "textures": {
+    "all": "onetwentyone:block/jungle_shelf",
+    "particle": "onetwentyone:block/jungle_shelf"
+  }
+}

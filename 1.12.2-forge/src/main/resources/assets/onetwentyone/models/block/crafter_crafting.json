@@ -1,12 +1,9 @@
 {
-  "parent": "block/cube",
+  "parent": "onetwentyone:block/crafter_triggered",
   "textures": {
-    "particle": "onetwentyone:block/crafter_north_crafting",
+    "top": "onetwentyone:block/crafter_top_crafting",
     "north": "onetwentyone:block/crafter_north_crafting",
-    "south": "onetwentyone:block/crafter_south_triggered",
     "east": "onetwentyone:block/crafter_east_crafting",
-    "west": "onetwentyone:block/crafter_west_crafting",
-    "up": "onetwentyone:block/crafter_top_crafting",
-    "down": "onetwentyone:block/crafter_bottom"
+    "west": "onetwentyone:block/crafter_west_crafting"
   }
 }

@@ -1,0 +1,48 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_blocks"
+        },
+        {
+          "type": "forge:item_exists",
+          "item": "cavesandcliffs:waxed_weathered_copper"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:waxed_weathered_chiseled_copper_from_stonecutting"
+          ]
+        },
+        "criteria": {
+          "has_waxed_weathered_copper": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "cavesandcliffs:waxed_weathered_copper"
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:waxed_weathered_chiseled_copper_from_stonecutting"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_waxed_weathered_copper",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

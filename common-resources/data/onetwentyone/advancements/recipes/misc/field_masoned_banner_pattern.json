@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:bundles_of_bravery"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:field_masoned_banner_pattern"
+          ]
+        },
+        "criteria": {
+          "has_bricks": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:bricks",
+                  "items": [
+                    "minecraft:bricks"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:field_masoned_banner_pattern"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_bricks",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

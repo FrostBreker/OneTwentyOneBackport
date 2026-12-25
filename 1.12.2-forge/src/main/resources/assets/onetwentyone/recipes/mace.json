@@ -1,11 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "conditions": [
-    {
-      "type": "frostbackport:feature_enabled",
-      "feature": "onetwentyone:mace"
-    }
-  ],
   "pattern": [
     "H",
     "B"
@@ -20,5 +14,11 @@
   },
   "result": {
     "item": "onetwentyone:mace"
-  }
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:mace"
+    }
+  ]
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_shelf_left",
+  "textures": {
+    "all": "onetwentyone:block/acacia_shelf",
+    "particle": "onetwentyone:block/acacia_shelf"
+  }
+}

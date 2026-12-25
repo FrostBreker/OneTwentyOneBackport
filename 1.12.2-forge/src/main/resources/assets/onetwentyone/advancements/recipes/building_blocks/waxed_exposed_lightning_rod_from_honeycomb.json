@@ -1,0 +1,38 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:waxed_exposed_lightning_rod_from_honeycomb"
+    ]
+  },
+  "criteria": {
+    "has_exposed_lightning_rod": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:exposed_lightning_rod"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:waxed_exposed_lightning_rod_from_honeycomb"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_exposed_lightning_rod",
+      "has_the_recipe"
+    ]
+  ]
+}

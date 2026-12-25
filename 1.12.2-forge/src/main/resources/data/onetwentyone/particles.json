@@ -1,0 +1,119 @@
+{
+  "block_crumble": [],
+  "copper_fire_flame": [
+    "onetwentyone:copper_fire_flame"
+  ],
+  "dust_pillar": [],
+  "dust_plume": [
+    "onetwentyone:generic_7",
+    "onetwentyone:generic_6",
+    "onetwentyone:generic_5",
+    "onetwentyone:generic_4",
+    "onetwentyone:generic_3",
+    "onetwentyone:generic_2",
+    "onetwentyone:generic_1",
+    "onetwentyone:generic_0"
+  ],
+  "firefly": [
+    "onetwentyone:firefly"
+  ],
+  "gust": [
+    "onetwentyone:gust_0",
+    "onetwentyone:gust_1",
+    "onetwentyone:gust_2",
+    "onetwentyone:gust_3",
+    "onetwentyone:gust_4",
+    "onetwentyone:gust_5",
+    "onetwentyone:gust_6",
+    "onetwentyone:gust_7",
+    "onetwentyone:gust_8",
+    "onetwentyone:gust_9",
+    "onetwentyone:gust_10",
+    "onetwentyone:gust_11"
+  ],
+  "gust_emitter_large": [],
+  "gust_emitter_small": [],
+  "infested": [
+    "onetwentyone:infested"
+  ],
+  "item_cobweb": [],
+  "ominous_spawning": [
+    "onetwentyone:ominous_spawning"
+  ],
+  "pale_oak_leaves": [
+    "onetwentyone:pale_oak_0",
+    "onetwentyone:pale_oak_1",
+    "onetwentyone:pale_oak_2",
+    "onetwentyone:pale_oak_3",
+    "onetwentyone:pale_oak_4",
+    "onetwentyone:pale_oak_5",
+    "onetwentyone:pale_oak_6",
+    "onetwentyone:pale_oak_7",
+    "onetwentyone:pale_oak_8",
+    "onetwentyone:pale_oak_9",
+    "onetwentyone:pale_oak_10",
+    "onetwentyone:pale_oak_11"
+  ],
+  "raid_omen": [
+    "onetwentyone:raid_omen"
+  ],
+  "small_gust": [
+    "onetwentyone:small_gust_0",
+    "onetwentyone:small_gust_1",
+    "onetwentyone:small_gust_2",
+    "onetwentyone:small_gust_3",
+    "onetwentyone:small_gust_4",
+    "onetwentyone:small_gust_5",
+    "onetwentyone:small_gust_6"
+  ],
+  "soul_fire_flame": [
+    "onetwentyone:soul_fire_flame"
+  ],
+  "tinted_leaves": [
+    "onetwentyone:leaf_0",
+    "onetwentyone:leaf_1",
+    "onetwentyone:leaf_2",
+    "onetwentyone:leaf_3",
+    "onetwentyone:leaf_4",
+    "onetwentyone:leaf_5",
+    "onetwentyone:leaf_6",
+    "onetwentyone:leaf_7",
+    "onetwentyone:leaf_8",
+    "onetwentyone:leaf_9",
+    "onetwentyone:leaf_10",
+    "onetwentyone:leaf_11"
+  ],
+  "trail": [
+    "onetwentyone:generic_0"
+  ],
+  "trial_omen": [
+    "onetwentyone:trial_omen"
+  ],
+  "trial_spawner_detection": [
+    "onetwentyone:trial_spawner_detection_0",
+    "onetwentyone:trial_spawner_detection_1",
+    "onetwentyone:trial_spawner_detection_2",
+    "onetwentyone:trial_spawner_detection_3",
+    "onetwentyone:trial_spawner_detection_4"
+  ],
+  "trial_spawner_detection_ominous": [
+    "onetwentyone:trial_spawner_detection_ominous_0",
+    "onetwentyone:trial_spawner_detection_ominous_1",
+    "onetwentyone:trial_spawner_detection_ominous_2",
+    "onetwentyone:trial_spawner_detection_ominous_3",
+    "onetwentyone:trial_spawner_detection_ominous_4"
+  ],
+  "vault_connection": [
+    "onetwentyone:vault_connection"
+  ],
+  "white_smoke": [
+    "onetwentyone:generic_7",
+    "onetwentyone:generic_6",
+    "onetwentyone:generic_5",
+    "onetwentyone:generic_4",
+    "onetwentyone:generic_3",
+    "onetwentyone:generic_2",
+    "onetwentyone:generic_1",
+    "onetwentyone:generic_0"
+  ]
+}

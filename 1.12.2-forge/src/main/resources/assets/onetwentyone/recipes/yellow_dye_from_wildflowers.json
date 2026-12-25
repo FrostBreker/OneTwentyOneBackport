@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "yellow_dye",
+  "ingredients": [
+    {
+      "item": "onetwentyone:wildflowers"
+    }
+  ],
+  "result": {
+    "item": "minecraft:dye",
+    "data": 11
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:spring_to_life"
+    }
+  ]
+}

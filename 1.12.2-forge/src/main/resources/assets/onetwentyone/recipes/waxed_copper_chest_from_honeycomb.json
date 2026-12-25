@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "waxed_copper_chest",
+  "ingredients": [
+    {
+      "item": "onetwentyone:copper_chest"
+    },
+    [
+      {
+        "item": "minecraft:slime_ball"
+      },
+      {
+        "type": "forge:ore_dict",
+        "ore": "honeycomb"
+      }
+    ]
+  ],
+  "result": {
+    "item": "onetwentyone:waxed_copper_chest"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ]
+}

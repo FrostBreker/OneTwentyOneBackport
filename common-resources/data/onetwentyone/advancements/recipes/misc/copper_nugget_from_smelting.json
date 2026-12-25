@@ -1,0 +1,201 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_age"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:copper_nugget_from_smelting"
+          ]
+        },
+        "criteria": {
+          "has_copper_pickaxe": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_pickaxe",
+                  "items": [
+                    "onetwentyone:copper_pickaxe"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_shovel": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_shovel",
+                  "items": [
+                    "onetwentyone:copper_shovel"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_axe": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_axe",
+                  "items": [
+                    "onetwentyone:copper_axe"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_hoe": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_hoe",
+                  "items": [
+                    "onetwentyone:copper_hoe"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_sword": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_sword",
+                  "items": [
+                    "onetwentyone:copper_sword"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_helmet": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_helmet",
+                  "items": [
+                    "onetwentyone:copper_helmet"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_chestplate": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_chestplate",
+                  "items": [
+                    "onetwentyone:copper_chestplate"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_leggings": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_leggings",
+                  "items": [
+                    "onetwentyone:copper_leggings"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_boots": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_boots",
+                  "items": [
+                    "onetwentyone:copper_boots"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_horse_armor": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_horse_armor",
+                  "items": [
+                    "onetwentyone:copper_horse_armor"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_spear": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_spear",
+                  "items": [
+                    "onetwentyone:copper_spear"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_copper_nautilus_armor": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:copper_nautilus_armor",
+                  "items": [
+                    "onetwentyone:copper_nautilus_armor"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:copper_nugget_from_smelting"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_copper_pickaxe",
+            "has_copper_shovel",
+            "has_copper_axe",
+            "has_copper_hoe",
+            "has_copper_sword",
+            "has_copper_helmet",
+            "has_copper_chestplate",
+            "has_copper_leggings",
+            "has_copper_boots",
+            "has_copper_horse_armor",
+            "has_copper_spear",
+            "has_copper_nautilus_armor",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

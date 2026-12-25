@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "netherite:chain"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:pale_oak_hanging_sign"
+    ]
+  },
+  "criteria": {
+    "has_stripped_pale_oak_log": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "onetwentyone:stripped_pale_oak_log"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:pale_oak_hanging_sign"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_stripped_pale_oak_log",
+      "has_the_recipe"
+    ]
+  ]
+}

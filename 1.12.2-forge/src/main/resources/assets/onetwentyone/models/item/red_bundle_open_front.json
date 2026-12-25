@@ -1,0 +1,6 @@
+{
+  "parent": "onetwentyone:item/template_bundle_open_front",
+  "textures": {
+    "layer0": "onetwentyone:item/red_bundle_open_front"
+  }
+}

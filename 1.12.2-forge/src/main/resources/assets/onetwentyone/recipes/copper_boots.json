@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "X X",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "cavesandcliffs:copper_ingot"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:copper_boots"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "cavesandcliffs:copper_ingot"
+    }
+  ]
+}

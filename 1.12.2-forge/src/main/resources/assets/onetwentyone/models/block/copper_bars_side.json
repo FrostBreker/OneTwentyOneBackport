@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_bars_side",
+  "textures": {
+    "bars": "onetwentyone:block/copper_bars",
+    "edge": "onetwentyone:block/copper_bars"
+  }
+}

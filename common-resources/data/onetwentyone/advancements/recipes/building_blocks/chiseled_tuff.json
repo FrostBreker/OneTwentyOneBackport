@@ -1,0 +1,51 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:tuff_blocks"
+        },
+        {
+          "type": "frostbackport:tag_present",
+          "tag": "backport:tuff"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:chiseled_tuff"
+          ]
+        },
+        "criteria": {
+          "has_tuff_slab": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:tuff_slab",
+                  "items": [
+                    "onetwentyone:tuff_slab"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:chiseled_tuff"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_tuff_slab",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

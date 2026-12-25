@@ -1,0 +1,75 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:chase_the_skies"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:cyan_harness"
+          ]
+        },
+        "criteria": {
+          "has_cyan_wool": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:cyan_wool",
+                  "items": [
+                    "minecraft:cyan_wool"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_glass": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:glass",
+                  "items": [
+                    "minecraft:glass"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_leather": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:leather",
+                  "items": [
+                    "minecraft:leather"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:cyan_harness"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_cyan_wool",
+            "has_glass",
+            "has_leather",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

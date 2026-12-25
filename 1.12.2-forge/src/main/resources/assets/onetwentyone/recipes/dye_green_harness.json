@@ -1,0 +1,66 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "harness_dye",
+  "ingredients": [
+    {
+      "item": "minecraft:dye",
+      "data": 2
+    },
+    [
+      {
+        "item": "onetwentyone:black_harness"
+      },
+      {
+        "item": "onetwentyone:blue_harness"
+      },
+      {
+        "item": "onetwentyone:brown_harness"
+      },
+      {
+        "item": "onetwentyone:cyan_harness"
+      },
+      {
+        "item": "onetwentyone:gray_harness"
+      },
+      {
+        "item": "onetwentyone:light_blue_harness"
+      },
+      {
+        "item": "onetwentyone:light_gray_harness"
+      },
+      {
+        "item": "onetwentyone:lime_harness"
+      },
+      {
+        "item": "onetwentyone:magenta_harness"
+      },
+      {
+        "item": "onetwentyone:orange_harness"
+      },
+      {
+        "item": "onetwentyone:pink_harness"
+      },
+      {
+        "item": "onetwentyone:purple_harness"
+      },
+      {
+        "item": "onetwentyone:red_harness"
+      },
+      {
+        "item": "onetwentyone:yellow_harness"
+      },
+      {
+        "item": "onetwentyone:white_harness"
+      }
+    ]
+  ],
+  "result": {
+    "item": "onetwentyone:green_harness"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:chase_the_skies"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:chase_the_skies"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:dye_red_harness"
+          ]
+        },
+        "criteria": {
+          "has_red_dye": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:red_dye",
+                  "items": [
+                    "minecraft:red_dye"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:dye_red_harness"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_red_dye",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

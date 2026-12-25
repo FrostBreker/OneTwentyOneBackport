@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "DTD",
+    "DCD",
+    "DDD"
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "onetwentyone:bolt_armor_trim_smithing_template"
+    },
+    "C": {
+      "type": "forge:ore_dict",
+      "ore": "blockCopper"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:bolt_armor_trim_smithing_template",
+    "count": 2
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:trims"
+    },
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "blockCopper"
+    }
+  ]
+}

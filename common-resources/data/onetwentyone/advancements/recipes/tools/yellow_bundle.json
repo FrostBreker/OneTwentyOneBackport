@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:bundles_of_bravery"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:yellow_bundle"
+          ]
+        },
+        "criteria": {
+          "has_yellow_dye": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:yellow_dye",
+                  "items": [
+                    "minecraft:yellow_dye"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:yellow_bundle"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_yellow_dye",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

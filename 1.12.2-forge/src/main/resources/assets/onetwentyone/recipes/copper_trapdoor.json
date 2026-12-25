@@ -1,18 +1,8 @@
 {
-  "type": "forge:ore_shaped",
-  "conditions": [
-    {
-      "type": "frostbackport:feature_enabled",
-      "feature": "onetwentyone:copper_blocks"
-    },
-    {
-      "type": "frostbackport:oredict_present",
-      "ore": "ingotCopper"
-    }
-  ],
+  "type": "minecraft:crafting_shaped",
   "pattern": [
-    "CCC",
-    "CCC"
+    "CC",
+    "CC"
   ],
   "key": {
     "C": {
@@ -22,6 +12,16 @@
   },
   "result": {
     "item": "onetwentyone:copper_trapdoor",
-    "count": 2
-  }
+    "count": 1
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "frostbackport:oredict_present",
+      "ore": "ingotCopper"
+    }
+  ]
 }

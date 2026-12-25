@@ -1,0 +1,39 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:jungle_shelf"
+    ]
+  },
+  "criteria": {
+    "has_log_3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "minecraft:log",
+            "data": 3
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:jungle_shelf"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_log_3",
+      "has_the_recipe"
+    ]
+  ]
+}

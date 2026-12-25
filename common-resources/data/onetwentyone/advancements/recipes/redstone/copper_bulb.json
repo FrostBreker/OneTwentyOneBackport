@@ -1,0 +1,76 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_blocks"
+        },
+        {
+          "type": "frostbackport:tag_present",
+          "tag": "forge:storage_blocks/copper"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:copper_bulb"
+          ]
+        },
+        "criteria": {
+          "has_storage_blocks_copper": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "tag": "forge:storage_blocks/copper"
+                }
+              ]
+            }
+          },
+          "has_blaze_rod": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:blaze_rod",
+                  "items": [
+                    "minecraft:blaze_rod"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_redstone": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:redstone",
+                  "items": [
+                    "minecraft:redstone"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:copper_bulb"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_storage_blocks_copper",
+            "has_blaze_rod",
+            "has_redstone",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

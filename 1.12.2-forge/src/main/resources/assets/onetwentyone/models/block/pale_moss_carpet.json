@@ -1,0 +1,6 @@
+{
+  "parent": "block/carpet",
+  "textures": {
+    "wool": "onetwentyone:block/pale_moss_carpet"
+  }
+}

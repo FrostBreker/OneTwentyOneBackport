@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "cavesandcliffs:waxed_exposed_copper"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:waxed_exposed_copper_grate"
+    ]
+  },
+  "criteria": {
+    "has_waxed_exposed_copper": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "cavesandcliffs:waxed_exposed_copper"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:waxed_exposed_copper_grate"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_waxed_exposed_copper",
+      "has_the_recipe"
+    ]
+  ]
+}

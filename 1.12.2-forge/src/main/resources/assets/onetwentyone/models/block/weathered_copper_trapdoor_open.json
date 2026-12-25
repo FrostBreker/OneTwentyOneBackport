@@ -1,5 +1,5 @@
 {
-  "parent": "block/trapdoor_open",
+  "parent": "onetwentyone:block/vanilla/template_orientable_trapdoor_open",
   "textures": {
     "texture": "onetwentyone:block/weathered_copper_trapdoor"
   }

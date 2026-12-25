@@ -1,0 +1,48 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "weight": 8,
+          "name": "onetwentyone:chests/trial_chambers/reward_ominous_rare"
+        },
+        {
+          "type": "minecraft:loot_table",
+          "weight": 2,
+          "name": "onetwentyone:chests/trial_chambers/reward_ominous_common"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "onetwentyone:chests/trial_chambers/reward_ominous_common"
+        }
+      ],
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 3,
+        "min": 1
+      }
+    },
+    {
+      "conditions": [
+        {
+          "chance": 0.75,
+          "condition": "minecraft:random_chance"
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:loot_table",
+          "name": "onetwentyone:chests/trial_chambers/reward_ominous_unique"
+        }
+      ],
+      "rolls": 1
+    }
+  ]
+}

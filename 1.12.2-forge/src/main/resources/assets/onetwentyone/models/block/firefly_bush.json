@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/cross_emissive",
+  "textures": {
+    "cross": "onetwentyone:block/firefly_bush",
+    "cross_emissive": "onetwentyone:block/firefly_bush_emissive"
+  }
+}

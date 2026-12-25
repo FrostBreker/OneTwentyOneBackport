@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " L ",
+    " R ",
+    " L "
+  ],
+  "key": {
+    "L": {
+      "item": "onetwentyone:pale_oak_log"
+    },
+    "R": {
+      "item": "onetwentyone:resin_block"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:creaking_heart"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    }
+  ]
+}

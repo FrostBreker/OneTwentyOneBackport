@@ -1,5 +1,5 @@
 {
-  "parent": "block/wall_side",
+  "parent": "onetwentyone:block/vanilla/template_wall_side",
   "textures": {
     "wall": "onetwentyone:block/polished_tuff"
   }

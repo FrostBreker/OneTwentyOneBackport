@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "waxed_lightning_rod",
+  "ingredients": [
+    {
+      "item": "onetwentyone:exposed_lightning_rod"
+    },
+    [
+      {
+        "item": "minecraft:slime_ball"
+      },
+      {
+        "type": "forge:ore_dict",
+        "ore": "honeycomb"
+      }
+    ]
+  ],
+  "result": {
+    "item": "onetwentyone:waxed_exposed_lightning_rod"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ]
+}

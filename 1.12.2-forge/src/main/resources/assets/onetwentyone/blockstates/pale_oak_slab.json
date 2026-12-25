@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "onetwentyone:pale_oak_slab"
+    },
+    "type=double": {
+      "model": "onetwentyone:pale_oak_planks"
+    },
+    "type=top": {
+      "model": "onetwentyone:pale_oak_slab_top"
+    }
+  }
+}

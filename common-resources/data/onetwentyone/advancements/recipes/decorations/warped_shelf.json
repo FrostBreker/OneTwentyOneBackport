@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:copper_age"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:warped_shelf"
+          ]
+        },
+        "criteria": {
+          "has_stripped_warped_stem": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:stripped_warped_stem",
+                  "items": [
+                    "minecraft:stripped_warped_stem"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:warped_shelf"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_stripped_warped_stem",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

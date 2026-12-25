@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:crafter"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:crafter"
+          ]
+        },
+        "criteria": {
+          "has_dropper": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:dropper",
+                  "items": [
+                    "minecraft:dropper"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:crafter"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_dropper",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

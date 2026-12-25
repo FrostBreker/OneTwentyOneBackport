@@ -1,0 +1,31 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "hanging_sign",
+  "pattern": [
+    "X X",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": {
+      "item": "onetwentyone:stripped_pale_oak_log"
+    },
+    "X": {
+      "item": "netherite:chain"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:pale_oak_hanging_sign",
+    "count": 6
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:pale_garden"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "netherite:chain"
+    }
+  ]
+}

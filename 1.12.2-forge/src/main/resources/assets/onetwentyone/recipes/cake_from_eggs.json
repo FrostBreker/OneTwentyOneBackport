@@ -1,0 +1,40 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AAA",
+    "BEB",
+    "CCC"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:milk_bucket"
+    },
+    "B": {
+      "item": "minecraft:sugar"
+    },
+    "C": {
+      "item": "minecraft:wheat"
+    },
+    "E": [
+      {
+        "item": "minecraft:egg"
+      },
+      {
+        "item": "onetwentyone:blue_egg"
+      },
+      {
+        "item": "onetwentyone:brown_egg"
+      }
+    ]
+  },
+  "result": {
+    "item": "minecraft:cake",
+    "data": 0
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:spring_to_life"
+    }
+  ]
+}

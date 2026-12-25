@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/template_shelf_right",
+  "textures": {
+    "all": "onetwentyone:block/cherry_shelf",
+    "particle": "onetwentyone:block/stripped_cherry_log"
+  }
+}

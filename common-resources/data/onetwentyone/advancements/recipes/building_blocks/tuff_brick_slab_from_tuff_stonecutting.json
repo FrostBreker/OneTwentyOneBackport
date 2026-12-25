@@ -1,0 +1,48 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:tuff_blocks"
+        },
+        {
+          "type": "frostbackport:tag_present",
+          "tag": "backport:tuff"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:tuff_brick_slab_from_tuff_stonecutting"
+          ]
+        },
+        "criteria": {
+          "has_tuff": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "tag": "backport:tuff"
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:tuff_brick_slab_from_tuff_stonecutting"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_tuff",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

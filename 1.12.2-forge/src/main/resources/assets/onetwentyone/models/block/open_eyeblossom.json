@@ -1,0 +1,7 @@
+{
+  "parent": "onetwentyone:block/cross_emissive",
+  "textures": {
+    "cross": "onetwentyone:block/open_eyeblossom",
+    "cross_emissive": "onetwentyone:block/open_eyeblossom_emissive"
+  }
+}

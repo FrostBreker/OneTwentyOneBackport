@@ -1,0 +1,148 @@
+{
+  "ores": {
+    "logWood": [
+      "onetwentyone:pale_oak_log",
+      "onetwentyone:pale_oak_wood",
+      "onetwentyone:stripped_pale_oak_log",
+      "onetwentyone:stripped_pale_oak_wood"
+    ],
+    "onetwentyonePaleOakLog": [
+      "onetwentyone:pale_oak_log",
+      "onetwentyone:pale_oak_wood",
+      "onetwentyone:stripped_pale_oak_log",
+      "onetwentyone:stripped_pale_oak_wood"
+    ],
+    "plankWood": [
+      "onetwentyone:pale_oak_planks"
+    ],
+    "slabWood": [
+      "onetwentyone:pale_oak_slab"
+    ],
+    "stairWood": [
+      "onetwentyone:pale_oak_stairs"
+    ],
+    "fenceWood": [
+      "onetwentyone:pale_oak_fence"
+    ],
+    "fenceGateWood": [
+      "onetwentyone:pale_oak_fence_gate"
+    ],
+    "doorWood": [
+      "onetwentyone:pale_oak_door"
+    ],
+    "treeSapling": [
+      "onetwentyone:pale_oak_sapling"
+    ],
+    "treeLeaves": [
+      "onetwentyone:pale_oak_leaves"
+    ],
+    "nuggetCopper": [
+      "onetwentyone:copper_nugget"
+    ],
+    "egg": [
+      "onetwentyone:blue_egg",
+      "onetwentyone:brown_egg"
+    ],
+    "torch": [
+      "onetwentyone:copper_torch"
+    ],
+    "record": [
+      "onetwentyone:music_disc_creator",
+      "onetwentyone:music_disc_creator_music_box",
+      "onetwentyone:music_disc_precipice",
+      "onetwentyone:music_disc_tears",
+      "onetwentyone:music_disc_lava_chicken"
+    ],
+    "POTTERY_SHERDS": [
+      "onetwentyone:flow_pottery_sherd",
+      "onetwentyone:guster_pottery_sherd",
+      "onetwentyone:scrape_pottery_sherd"
+    ],
+    "ARMOR_TRIM_TEMPLATES": [
+      "onetwentyone:flow_armor_trim_smithing_template",
+      "onetwentyone:bolt_armor_trim_smithing_template"
+    ]
+  },
+  "fuels": {
+    "onetwentyone:pale_oak_log": 300,
+    "onetwentyone:pale_oak_wood": 300,
+    "onetwentyone:pale_oak_planks": 300,
+    "onetwentyone:pale_oak_stairs": 300,
+    "onetwentyone:pale_oak_slab": 150,
+    "onetwentyone:pale_oak_fence": 300,
+    "onetwentyone:pale_oak_fence_gate": 300,
+    "onetwentyone:pale_oak_door": 200,
+    "onetwentyone:pale_oak_trapdoor": 300,
+    "onetwentyone:pale_oak_pressure_plate": 300,
+    "onetwentyone:pale_oak_button": 100,
+    "onetwentyone:pale_oak_sapling": 100,
+    "onetwentyone:pale_oak_sign": 200,
+    "onetwentyone:pale_oak_hanging_sign": 800,
+    "onetwentyone:pale_oak_boat": 1200,
+    "onetwentyone:pale_oak_chest_boat": 1200,
+    "onetwentyone:stripped_pale_oak_log": 300,
+    "onetwentyone:stripped_pale_oak_wood": 300,
+    "onetwentyone:wooden_spear": 200
+  },
+  "smelting": [
+    {
+      "feature": "onetwentyone:copper_age",
+      "ingredients": [
+        "onetwentyone:copper_pickaxe",
+        "onetwentyone:copper_shovel",
+        "onetwentyone:copper_axe",
+        "onetwentyone:copper_hoe",
+        "onetwentyone:copper_sword",
+        "onetwentyone:copper_helmet",
+        "onetwentyone:copper_chestplate",
+        "onetwentyone:copper_leggings",
+        "onetwentyone:copper_boots",
+        "onetwentyone:copper_horse_armor",
+        "onetwentyone:copper_spear",
+        "onetwentyone:copper_nautilus_armor"
+      ],
+      "result": "onetwentyone:copper_nugget",
+      "experience": 0.1
+    },
+    {
+      "feature": "onetwentyone:mounts_of_mayhem",
+      "ingredients": [
+        "onetwentyone:golden_spear",
+        "onetwentyone:golden_nautilus_armor"
+      ],
+      "result": "minecraft:gold_nugget",
+      "experience": 0.1
+    },
+    {
+      "feature": "onetwentyone:mounts_of_mayhem",
+      "ingredients": [
+        "onetwentyone:iron_spear",
+        "onetwentyone:iron_nautilus_armor"
+      ],
+      "result": "minecraft:iron_nugget",
+      "experience": 0.1
+    },
+    {
+      "feature": "onetwentyone:spring_to_life",
+      "ingredients": [
+        "minecraft:jungle_leaves",
+        "minecraft:oak_leaves",
+        "minecraft:spruce_leaves",
+        "minecraft:dark_oak_leaves",
+        "minecraft:acacia_leaves",
+        "minecraft:birch_leaves",
+        "onetwentyone:pale_oak_leaves"
+      ],
+      "result": "onetwentyone:leaf_litter",
+      "experience": 0.1
+    },
+    {
+      "feature": "onetwentyone:pale_garden",
+      "ingredients": [
+        "onetwentyone:resin_clump"
+      ],
+      "result": "onetwentyone:resin_brick",
+      "experience": 0.1
+    }
+  ]
+}

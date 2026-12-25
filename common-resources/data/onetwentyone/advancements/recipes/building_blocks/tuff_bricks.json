@@ -1,0 +1,51 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:tuff_blocks"
+        },
+        {
+          "type": "frostbackport:tag_present",
+          "tag": "backport:tuff"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:tuff_bricks"
+          ]
+        },
+        "criteria": {
+          "has_polished_tuff": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:polished_tuff",
+                  "items": [
+                    "onetwentyone:polished_tuff"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:tuff_bricks"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_polished_tuff",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

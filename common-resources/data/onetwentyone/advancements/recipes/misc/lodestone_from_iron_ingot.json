@@ -1,0 +1,61 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:spring_to_life"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:lodestone_from_iron_ingot"
+          ]
+        },
+        "criteria": {
+          "has_iron_ingot": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:iron_ingot",
+                  "items": [
+                    "minecraft:iron_ingot"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_chiseled_stone_bricks": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "minecraft:chiseled_stone_bricks",
+                  "items": [
+                    "minecraft:chiseled_stone_bricks"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:lodestone_from_iron_ingot"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_iron_ingot",
+            "has_chiseled_stone_bricks",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

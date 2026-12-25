@@ -1,0 +1,47 @@
+{
+  "advancements": [
+    {
+      "conditions": [
+        {
+          "type": "frostbackport:feature_enabled",
+          "feature": "onetwentyone:spring_to_life"
+        }
+      ],
+      "advancement": {
+        "parent": "minecraft:recipes/root",
+        "rewards": {
+          "recipes": [
+            "onetwentyone:yellow_dye_from_wildflowers"
+          ]
+        },
+        "criteria": {
+          "has_wildflowers": {
+            "trigger": "minecraft:inventory_changed",
+            "conditions": {
+              "items": [
+                {
+                  "item": "onetwentyone:wildflowers",
+                  "items": [
+                    "onetwentyone:wildflowers"
+                  ]
+                }
+              ]
+            }
+          },
+          "has_the_recipe": {
+            "trigger": "minecraft:recipe_unlocked",
+            "conditions": {
+              "recipe": "onetwentyone:yellow_dye_from_wildflowers"
+            }
+          }
+        },
+        "requirements": [
+          [
+            "has_wildflowers",
+            "has_the_recipe"
+          ]
+        ]
+      }
+    }
+  ]
+}

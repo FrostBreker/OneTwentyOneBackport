@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "group": "waxed_copper_golem_statue",
+  "ingredients": [
+    {
+      "item": "onetwentyone:oxidized_copper_golem_statue"
+    },
+    [
+      {
+        "item": "minecraft:slime_ball"
+      },
+      {
+        "type": "forge:ore_dict",
+        "ore": "honeycomb"
+      }
+    ]
+  ],
+  "result": {
+    "item": "onetwentyone:waxed_oxidized_copper_golem_statue"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ]
+}

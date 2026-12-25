@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "X#X",
+    "XXX"
+  ],
+  "key": {
+    "#": {
+      "item": "onetwentyone:copper_torch"
+    },
+    "X": {
+      "item": "onetwentyone:copper_nugget"
+    }
+  },
+  "result": {
+    "item": "onetwentyone:copper_lantern"
+  },
+  "conditions": [
+    {
+      "type": "frostbackport:feature_enabled",
+      "feature": "onetwentyone:copper_age"
+    }
+  ]
+}

@@ -1,127 +1,126 @@
 package fr.frostbreker.onetwentyone.init;
 
-import fr.frostbreker.onetwentyone.OneTwentyOneMod;
-import fr.frostbreker.onetwentyone.block.BlockCopperBulb;
-import fr.frostbreker.onetwentyone.block.BlockCopperGrate;
-import fr.frostbreker.onetwentyone.block.BlockCopperTrapdoor;
-import fr.frostbreker.onetwentyone.block.BlockCrafter;
-import fr.frostbreker.onetwentyone.block.BlockHeavyCore;
-import fr.frostbreker.onetwentyone.block.BlockSimple121;
-import fr.frostbreker.onetwentyone.block.BlockStairs121;
-import fr.frostbreker.onetwentyone.block.BlockTrialSpawner;
-import fr.frostbreker.onetwentyone.block.BlockVault;
-import fr.frostbreker.onetwentyone.block.BlockWall121;
-import fr.frostbreker.onetwentyone.block.CopperWeatheringHelper;
+import fr.frostbreker.onetwentyone.block.CopperBulbBlock;
+import fr.frostbreker.onetwentyone.block.CopperDoorBlock;
+import fr.frostbreker.onetwentyone.block.CopperGrateBlock;
+import fr.frostbreker.onetwentyone.block.CopperTrapdoorBlock;
+import fr.frostbreker.onetwentyone.block.CrafterBlock;
+import fr.frostbreker.onetwentyone.block.HeavyCoreBlock;
+import fr.frostbreker.onetwentyone.block.TrialSpawnerBlock;
+import fr.frostbreker.onetwentyone.block.VaultBlock;
+import fr.frostbreker.onetwentyone.common.block.ItemModSlab;
+import fr.frostbreker.onetwentyone.common.block.LaterBlock;
+import fr.frostbreker.onetwentyone.common.block.LaterItemBlock;
+import fr.frostbreker.onetwentyone.common.block.ModSlab;
+import fr.frostbreker.onetwentyone.common.block.ModStairs;
+import fr.frostbreker.onetwentyone.common.block.ModWall;
+import fr.frostbreker.onetwentyone.common.compat.DeferredRegister;
+import fr.frostbreker.onetwentyone.common.compat.Props;
+import fr.frostbreker.onetwentyone.common.compat.RegistryObject;
+import fr.frostbreker.onetwentyone.compat.Cliffs;
+import fr.frostbreker.onetwentyone.compat.WeatheringCopper.WeatherState;
+import fr.frostbreker.onetwentyone.copper.AgingBulbBlock;
+import fr.frostbreker.onetwentyone.copper.AgingDoorBlock;
+import fr.frostbreker.onetwentyone.copper.AgingFullBlock;
+import fr.frostbreker.onetwentyone.copper.AgingGrateBlock;
+import fr.frostbreker.onetwentyone.copper.AgingTrapdoorBlock;
+import fr.frostbreker.onetwentyone.copper.CopperFamily;
 import net.minecraft.block.Block;
 import net.minecraft.block.SoundType;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
+import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemBlock;
-import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraft.item.ItemDoor;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
-@Mod.EventBusSubscriber(modid = OneTwentyOneMod.MOD_ID)
 public final class ModBlocks {
-    public static final List<Block> ALL_BLOCKS = new ArrayList<>();
+    public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Block.class);
 
-    public static final Block COPPER_BULB = add(new BlockCopperBulb("copper_bulb", 15, true));
-    public static final Block EXPOSED_COPPER_BULB = add(new BlockCopperBulb("exposed_copper_bulb", 12, true));
-    public static final Block WEATHERED_COPPER_BULB = add(new BlockCopperBulb("weathered_copper_bulb", 8, true));
-    public static final Block OXIDIZED_COPPER_BULB = add(new BlockCopperBulb("oxidized_copper_bulb", 4, true));
-    public static final Block WAXED_COPPER_BULB = add(new BlockCopperBulb("waxed_copper_bulb", 15, false));
-    public static final Block WAXED_EXPOSED_COPPER_BULB = add(new BlockCopperBulb("waxed_exposed_copper_bulb", 12, false));
-    public static final Block WAXED_WEATHERED_COPPER_BULB = add(new BlockCopperBulb("waxed_weathered_copper_bulb", 8, false));
-    public static final Block WAXED_OXIDIZED_COPPER_BULB = add(new BlockCopperBulb("waxed_oxidized_copper_bulb", 4, false));
+    // --- copper: four ages, each with and without wax ---
+    public static final CopperFamily COPPER_BULBS = new CopperFamily("copper_bulb", ModBlocks::bulb, AgingBulbBlock::new, CopperBulbBlock::new);
+    public static final CopperFamily COPPER_GRATES = new CopperFamily("copper_grate", ModBlocks::grate, AgingGrateBlock::new, CopperGrateBlock::new);
+    public static final CopperFamily CHISELED_COPPER = new CopperFamily("chiseled_copper", ModBlocks::copper, AgingFullBlock::new, LaterBlock::new);
+    public static final CopperFamily COPPER_DOORS = new CopperFamily("copper_door", null, ModBlocks::door, AgingDoorBlock::new, (age, props) -> new CopperDoorBlock(props), ItemDoor::new);
+    public static final CopperFamily COPPER_TRAPDOORS = new CopperFamily("copper_trapdoor", ModBlocks::door, AgingTrapdoorBlock::new, CopperTrapdoorBlock::new);
 
-    public static final Block COPPER_GRATE = add(new BlockCopperGrate("copper_grate", true));
-    public static final Block EXPOSED_COPPER_GRATE = add(new BlockCopperGrate("exposed_copper_grate", true));
-    public static final Block WEATHERED_COPPER_GRATE = add(new BlockCopperGrate("weathered_copper_grate", true));
-    public static final Block OXIDIZED_COPPER_GRATE = add(new BlockCopperGrate("oxidized_copper_grate", true));
-    public static final Block WAXED_COPPER_GRATE = add(new BlockCopperGrate("waxed_copper_grate", false));
-    public static final Block WAXED_EXPOSED_COPPER_GRATE = add(new BlockCopperGrate("waxed_exposed_copper_grate", false));
-    public static final Block WAXED_WEATHERED_COPPER_GRATE = add(new BlockCopperGrate("waxed_weathered_copper_grate", false));
-    public static final Block WAXED_OXIDIZED_COPPER_GRATE = add(new BlockCopperGrate("waxed_oxidized_copper_grate", false));
+    // --- tuff ---
+    public static final RegistryObject<Block> TUFF_STAIRS = registerBlock("tuff_stairs", () -> new ModStairs(tuff(Cliffs.TUFF)));
+    public static final RegistryObject<Block> TUFF_SLAB = registerBlock("tuff_slab", () -> new ModSlab(tuff(Cliffs.TUFF)), ItemModSlab::new);
+    public static final RegistryObject<Block> TUFF_WALL = registerBlock("tuff_wall", () -> new ModWall(tuff(Cliffs.TUFF)));
+    public static final RegistryObject<Block> CHISELED_TUFF = registerBlock("chiseled_tuff", () -> new LaterBlock(tuff(Cliffs.TUFF)));
+    public static final RegistryObject<Block> POLISHED_TUFF = registerBlock("polished_tuff", () -> new LaterBlock(tuff(ModSounds.POLISHED_TUFF_TYPE)));
+    public static final RegistryObject<Block> POLISHED_TUFF_STAIRS = registerBlock("polished_tuff_stairs", () -> new ModStairs(tuff(ModSounds.POLISHED_TUFF_TYPE)));
+    public static final RegistryObject<Block> POLISHED_TUFF_SLAB = registerBlock("polished_tuff_slab", () -> new ModSlab(tuff(ModSounds.POLISHED_TUFF_TYPE)), ItemModSlab::new);
+    public static final RegistryObject<Block> POLISHED_TUFF_WALL = registerBlock("polished_tuff_wall", () -> new ModWall(tuff(ModSounds.POLISHED_TUFF_TYPE)));
+    public static final RegistryObject<Block> TUFF_BRICKS = registerBlock("tuff_bricks", () -> new LaterBlock(tuff(ModSounds.TUFF_BRICKS_TYPE)));
+    public static final RegistryObject<Block> TUFF_BRICK_STAIRS = registerBlock("tuff_brick_stairs", () -> new ModStairs(tuff(ModSounds.TUFF_BRICKS_TYPE)));
+    public static final RegistryObject<Block> TUFF_BRICK_SLAB = registerBlock("tuff_brick_slab", () -> new ModSlab(tuff(ModSounds.TUFF_BRICKS_TYPE)), ItemModSlab::new);
+    public static final RegistryObject<Block> TUFF_BRICK_WALL = registerBlock("tuff_brick_wall", () -> new ModWall(tuff(ModSounds.TUFF_BRICKS_TYPE)));
+    public static final RegistryObject<Block> CHISELED_TUFF_BRICKS = registerBlock("chiseled_tuff_bricks", () -> new LaterBlock(tuff(ModSounds.TUFF_BRICKS_TYPE)));
 
-    public static final Block CHISELED_COPPER = add(new BlockSimple121("chiseled_copper", Material.IRON, SoundType.METAL, 3.0F, 6.0F, true));
-    public static final Block EXPOSED_CHISELED_COPPER = add(new BlockSimple121("exposed_chiseled_copper", Material.IRON, SoundType.METAL, 3.0F, 6.0F, true));
-    public static final Block WEATHERED_CHISELED_COPPER = add(new BlockSimple121("weathered_chiseled_copper", Material.IRON, SoundType.METAL, 3.0F, 6.0F, true));
-    public static final Block OXIDIZED_CHISELED_COPPER = add(new BlockSimple121("oxidized_chiseled_copper", Material.IRON, SoundType.METAL, 3.0F, 6.0F, true));
-    public static final Block WAXED_CHISELED_COPPER = add(new BlockSimple121("waxed_chiseled_copper", Material.IRON, SoundType.METAL, 3.0F, 6.0F, false));
-    public static final Block WAXED_EXPOSED_CHISELED_COPPER = add(new BlockSimple121("waxed_exposed_chiseled_copper", Material.IRON, SoundType.METAL, 3.0F, 6.0F, false));
-    public static final Block WAXED_WEATHERED_CHISELED_COPPER = add(new BlockSimple121("waxed_weathered_chiseled_copper", Material.IRON, SoundType.METAL, 3.0F, 6.0F, false));
-    public static final Block WAXED_OXIDIZED_CHISELED_COPPER = add(new BlockSimple121("waxed_oxidized_chiseled_copper", Material.IRON, SoundType.METAL, 3.0F, 6.0F, false));
+    // --- crafter and trial chambers ---
+    public static final RegistryObject<Block> CRAFTER = registerBlock("crafter",
+            () -> new CrafterBlock(Props.of(Material.ROCK, MapColor.STONE).strength(1.5F, 3.5F)));
+    public static final RegistryObject<Block> HEAVY_CORE = registerBlock("heavy_core",
+            () -> new HeavyCoreBlock(Props.of(Material.IRON, MapColor.IRON).sound(ModSounds.HEAVY_CORE_TYPE).strength(10.0F, 1200.0F).noOcclusion()),
+            block -> new LaterItemBlock(block).rarity(EnumRarity.EPIC));
+    public static final RegistryObject<Block> TRIAL_SPAWNER = registerBlock("trial_spawner",
+            () -> new TrialSpawnerBlock(Props.of(Material.ROCK, MapColor.STONE).lightLevel(state -> state.getValue(TrialSpawnerBlock.STATE).lightLevel())
+                    .strength(50.0F).sound(ModSounds.TRIAL_SPAWNER_TYPE).noOcclusion()));
+    public static final RegistryObject<Block> VAULT = registerBlock("vault",
+            () -> new VaultBlock(Props.of(Material.ROCK, MapColor.STONE).lightLevel(VaultBlock::lightLevel)
+                    .strength(50.0F).sound(ModSounds.VAULT_TYPE).noOcclusion()));
 
-    public static final Block COPPER_TRAPDOOR = add(new BlockCopperTrapdoor("copper_trapdoor", true));
-    public static final Block EXPOSED_COPPER_TRAPDOOR = add(new BlockCopperTrapdoor("exposed_copper_trapdoor", true));
-    public static final Block WEATHERED_COPPER_TRAPDOOR = add(new BlockCopperTrapdoor("weathered_copper_trapdoor", true));
-    public static final Block OXIDIZED_COPPER_TRAPDOOR = add(new BlockCopperTrapdoor("oxidized_copper_trapdoor", true));
-    public static final Block WAXED_COPPER_TRAPDOOR = add(new BlockCopperTrapdoor("waxed_copper_trapdoor", false));
-    public static final Block WAXED_EXPOSED_COPPER_TRAPDOOR = add(new BlockCopperTrapdoor("waxed_exposed_copper_trapdoor", false));
-    public static final Block WAXED_WEATHERED_COPPER_TRAPDOOR = add(new BlockCopperTrapdoor("waxed_weathered_copper_trapdoor", false));
-    public static final Block WAXED_OXIDIZED_COPPER_TRAPDOOR = add(new BlockCopperTrapdoor("waxed_oxidized_copper_trapdoor", false));
+    private ModBlocks() {
+    }
 
-    public static final Block POLISHED_TUFF = add(new BlockSimple121("polished_tuff", Material.ROCK, SoundType.STONE, 1.5F, 6.0F, false));
-    public static final Block TUFF_BRICKS = add(new BlockSimple121("tuff_bricks", Material.ROCK, SoundType.STONE, 1.5F, 6.0F, false));
-    public static final Block CHISELED_TUFF = add(new BlockSimple121("chiseled_tuff", Material.ROCK, SoundType.STONE, 1.5F, 6.0F, false));
-    public static final Block CHISELED_TUFF_BRICKS = add(new BlockSimple121("chiseled_tuff_bricks", Material.ROCK, SoundType.STONE, 1.5F, 6.0F, false));
-    public static final Block TUFF_STAIRS = add(new BlockStairs121("tuff_stairs", POLISHED_TUFF.getDefaultState()));
-    public static final Block POLISHED_TUFF_STAIRS = add(new BlockStairs121("polished_tuff_stairs", POLISHED_TUFF.getDefaultState()));
-    public static final Block TUFF_BRICK_STAIRS = add(new BlockStairs121("tuff_brick_stairs", TUFF_BRICKS.getDefaultState()));
-    public static final Block TUFF_WALL = add(new BlockWall121("tuff_wall", POLISHED_TUFF));
-    public static final Block POLISHED_TUFF_WALL = add(new BlockWall121("polished_tuff_wall", POLISHED_TUFF));
-    public static final Block TUFF_BRICK_WALL = add(new BlockWall121("tuff_brick_wall", TUFF_BRICKS));
+    private static Props copper(WeatherState age) {
+        return Props.of(Material.IRON, CopperFamily.colorOf(age)).strength(3.0F, 6.0F).sound(Cliffs.COPPER).requiresCorrectToolForDrops();
+    }
 
-    public static final Block CRAFTER = add(new BlockCrafter());
-    public static final Block HEAVY_CORE = add(new BlockHeavyCore());
-    public static final Block TRIAL_SPAWNER = add(new BlockTrialSpawner());
-    public static final Block VAULT = add(new BlockVault());
+    /** A bulb shines less when it is older. */
+    private static Props bulb(WeatherState age) {
+        int light = switch (age) {
+            case UNAFFECTED -> 15;
+            case EXPOSED -> 12;
+            case WEATHERED -> 8;
+            case OXIDIZED -> 4;
+        };
+        return copper(age).sound(ModSounds.COPPER_BULB_TYPE).noRedstoneConductor().lightLevel(state -> state.getValue(CopperBulbBlock.LIT) ? light : 0);
+    }
 
-    private ModBlocks() {}
+    private static Props grate(WeatherState age) {
+        return copper(age).sound(ModSounds.COPPER_GRATE_TYPE).noOcclusion();
+    }
 
-    private static Block add(Block b) {
-        ALL_BLOCKS.add(b);
-        return b;
+    private static Props door(WeatherState age) {
+        return copper(age).noOcclusion();
+    }
+
+    private static Props tuff(SoundType sound) {
+        return Props.of(Material.ROCK, MapColor.GRAY).strength(1.5F, 6.0F).sound(sound).requiresCorrectToolForDrops();
+    }
+
+    private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> supplier) {
+        return registerBlock(name, supplier, LaterItemBlock::new);
+    }
+
+    private static <T extends Block> RegistryObject<T> registerBlock(String name, Supplier<T> supplier, Function<Block, Item> item) {
+        RegistryObject<T> block = BLOCKS.register(name, supplier);
+        ModItems.ITEMS.register(name, () -> item.apply(block.get()));
+        return block;
+    }
+
+    public static List<CopperFamily> copperFamilies() {
+        return Arrays.asList(COPPER_BULBS, COPPER_GRATES, CHISELED_COPPER, COPPER_DOORS, COPPER_TRAPDOORS);
     }
 
     public static void initCopperWeathering() {
-        CopperWeatheringHelper.registerChain(COPPER_BULB, EXPOSED_COPPER_BULB, WEATHERED_COPPER_BULB, OXIDIZED_COPPER_BULB);
-        CopperWeatheringHelper.registerChain(COPPER_GRATE, EXPOSED_COPPER_GRATE, WEATHERED_COPPER_GRATE, OXIDIZED_COPPER_GRATE);
-        CopperWeatheringHelper.registerChain(CHISELED_COPPER, EXPOSED_CHISELED_COPPER, WEATHERED_CHISELED_COPPER, OXIDIZED_CHISELED_COPPER);
-        CopperWeatheringHelper.registerChain(COPPER_TRAPDOOR, EXPOSED_COPPER_TRAPDOOR, WEATHERED_COPPER_TRAPDOOR, OXIDIZED_COPPER_TRAPDOOR);
-
-        CopperWeatheringHelper.registerWaxable(COPPER_BULB, WAXED_COPPER_BULB);
-        CopperWeatheringHelper.registerWaxable(EXPOSED_COPPER_BULB, WAXED_EXPOSED_COPPER_BULB);
-        CopperWeatheringHelper.registerWaxable(WEATHERED_COPPER_BULB, WAXED_WEATHERED_COPPER_BULB);
-        CopperWeatheringHelper.registerWaxable(OXIDIZED_COPPER_BULB, WAXED_OXIDIZED_COPPER_BULB);
-        CopperWeatheringHelper.registerWaxable(COPPER_GRATE, WAXED_COPPER_GRATE);
-        CopperWeatheringHelper.registerWaxable(EXPOSED_COPPER_GRATE, WAXED_EXPOSED_COPPER_GRATE);
-        CopperWeatheringHelper.registerWaxable(WEATHERED_COPPER_GRATE, WAXED_WEATHERED_COPPER_GRATE);
-        CopperWeatheringHelper.registerWaxable(OXIDIZED_COPPER_GRATE, WAXED_OXIDIZED_COPPER_GRATE);
-        CopperWeatheringHelper.registerWaxable(CHISELED_COPPER, WAXED_CHISELED_COPPER);
-        CopperWeatheringHelper.registerWaxable(EXPOSED_CHISELED_COPPER, WAXED_EXPOSED_CHISELED_COPPER);
-        CopperWeatheringHelper.registerWaxable(WEATHERED_CHISELED_COPPER, WAXED_WEATHERED_CHISELED_COPPER);
-        CopperWeatheringHelper.registerWaxable(OXIDIZED_CHISELED_COPPER, WAXED_OXIDIZED_CHISELED_COPPER);
-        CopperWeatheringHelper.registerWaxable(COPPER_TRAPDOOR, WAXED_COPPER_TRAPDOOR);
-        CopperWeatheringHelper.registerWaxable(EXPOSED_COPPER_TRAPDOOR, WAXED_EXPOSED_COPPER_TRAPDOOR);
-        CopperWeatheringHelper.registerWaxable(WEATHERED_COPPER_TRAPDOOR, WAXED_WEATHERED_COPPER_TRAPDOOR);
-        CopperWeatheringHelper.registerWaxable(OXIDIZED_COPPER_TRAPDOOR, WAXED_OXIDIZED_COPPER_TRAPDOOR);
-    }
-
-    @SubscribeEvent
-    public static void registerBlocks(RegistryEvent.Register<Block> event) {
-        event.getRegistry().registerAll(ALL_BLOCKS.toArray(new Block[0]));
-    }
-
-    @SubscribeEvent
-    public static void registerItemBlocks(RegistryEvent.Register<Item> event) {
-        for (Block b : ALL_BLOCKS) {
-            ItemBlock ib = new ItemBlock(b);
-            ib.setRegistryName(b.getRegistryName());
-            event.getRegistry().register(ib);
-        }
+        copperFamilies().forEach(CopperFamily::link);
     }
 }

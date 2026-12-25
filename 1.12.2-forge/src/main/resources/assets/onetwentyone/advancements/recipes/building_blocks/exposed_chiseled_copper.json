@@ -1,0 +1,42 @@
+{
+  "conditions": [
+    {
+      "type": "onetwentyone:feature_enabled",
+      "feature": "onetwentyone:copper_blocks"
+    },
+    {
+      "type": "minecraft:item_exists",
+      "item": "cavesandcliffs:exposed_cut_copper_slab"
+    }
+  ],
+  "parent": "minecraft:recipes/root",
+  "rewards": {
+    "recipes": [
+      "onetwentyone:exposed_chiseled_copper"
+    ]
+  },
+  "criteria": {
+    "has_exposed_cut_copper_slab": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "item": "cavesandcliffs:exposed_cut_copper_slab"
+          }
+        ]
+      }
+    },
+    "has_the_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "onetwentyone:exposed_chiseled_copper"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_exposed_cut_copper_slab",
+      "has_the_recipe"
+    ]
+  ]
+}
