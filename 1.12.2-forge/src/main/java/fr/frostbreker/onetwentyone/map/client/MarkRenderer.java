@@ -18,6 +18,8 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 /** The drawing of maps of the game, where the marks of the new explorer maps get pictures of their own. */
 @SideOnly(Side.CLIENT)
 public final class MarkRenderer extends MapItemRenderer {
+    /** The mark is the first of the sixteen by sixteen pictures of its file. */
+    private static final double PICTURE = 1.0D / 16.0D;
     private final TextureManager textures;
 
     private MarkRenderer(TextureManager textures) {
@@ -58,9 +60,9 @@ public final class MarkRenderer extends MapItemRenderer {
             BufferBuilder buffer = tessellator.getBuffer();
             double depth = index * -0.001D;
             buffer.begin(7, DefaultVertexFormats.POSITION_TEX);
-            buffer.pos(-1.0D, 1.0D, depth).tex(0.0D, 1.0D).endVertex();
-            buffer.pos(1.0D, 1.0D, depth).tex(1.0D, 1.0D).endVertex();
-            buffer.pos(1.0D, -1.0D, depth).tex(1.0D, 0.0D).endVertex();
+            buffer.pos(-1.0D, 1.0D, depth).tex(0.0D, PICTURE).endVertex();
+            buffer.pos(1.0D, 1.0D, depth).tex(PICTURE, PICTURE).endVertex();
+            buffer.pos(1.0D, -1.0D, depth).tex(PICTURE, 0.0D).endVertex();
             buffer.pos(-1.0D, -1.0D, depth).tex(0.0D, 0.0D).endVertex();
             tessellator.draw();
             GlStateManager.popMatrix();
