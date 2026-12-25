@@ -60,7 +60,7 @@ import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
-@Mod(modid = OneTwentyOneMod.MOD_ID, name = "OneTwentyOne Backport", version = "1.0.3-1.12.2", dependencies = "required-after:frostbackport@[1.0.2,);after:cavesandcliffs;after:wildupdate;after:netherite;after:onetwenty")
+@Mod(modid = OneTwentyOneMod.MOD_ID, name = "OneTwentyOne Backport", version = "1.1.0-1.12.2", dependencies = "required-after:frostbackport@[1.0.2,);after:cavesandcliffs;after:wildupdate;after:netherite;after:onetwenty")
 public class OneTwentyOneMod {
     public static final String MOD_ID = "onetwentyone";
     public static final Logger LOGGER = LogManager.getLogger(MOD_ID);
