@@ -24,6 +24,7 @@ import fr.frostbreker.onetwentyone.item.BrushDispenseBehavior;
 import fr.frostbreker.onetwentyone.item.WindChargeItem;
 import fr.frostbreker.onetwentyone.locator.LocatorBar;
 import fr.frostbreker.onetwentyone.loot.KnownItemEntry;
+import fr.frostbreker.onetwentyone.mixin.GossipTypeAccessor;
 import fr.frostbreker.onetwentyone.mixin.ItemAccessor;
 import fr.frostbreker.onetwentyone.mixin.ParrotAccessor;
 import fr.frostbreker.onetwentyone.mounts.MountsOfMayhem;
@@ -35,6 +36,7 @@ import fr.frostbreker.onetwentyone.util.Siblings;
 import fr.frostbreker.onetwentyone.water.WaterLife;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.entity.ai.gossip.GossipType;
 import net.minecraft.world.level.block.DispenserBlock;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -116,6 +118,8 @@ public class OneTwentyOneMod {
             MountsOfMayhem.registerSpawnRules();
             SpringEvents.registerSpawnRules();
             ModNetwork.register();
+            // Since 1.20.2 a villager gives the discount for its cure only once.
+            ((GossipTypeAccessor) (Object) GossipType.MAJOR_POSITIVE).setMax(20);
             ModCreativeTabs.setup();
             ModBlocks.initCopperWeathering();
             ModEffects.registerBrewingRecipes();

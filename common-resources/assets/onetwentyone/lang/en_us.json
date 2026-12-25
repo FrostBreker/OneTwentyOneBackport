@@ -735,5 +735,7 @@
   "gamerule.spawnMonsters.description": "Controls whether monsters naturally spawn.",
   "gamerule.spawnerBlocksEnabled": "Enable Spawner Blocks",
   "gamerule.fireSpreadRadiusAroundPlayer": "Fire spread radius",
-  "gamerule.fireSpreadRadiusAroundPlayer.description": "The radius in blocks around a player in which fire can spread"
+  "gamerule.fireSpreadRadiusAroundPlayer.description": "The radius in blocks around a player in which fire can spread",
+  "entity.onetwentyone.mannequin": "Mannequin",
+  "entity.onetwentyone.mannequin.label": "NPC"
 }

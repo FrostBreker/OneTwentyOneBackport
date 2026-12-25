@@ -7,6 +7,7 @@ import fr.frostbreker.onetwentyone.entity.BreezeEntity;
 import fr.frostbreker.onetwentyone.entity.BreezeWindCharge;
 import fr.frostbreker.onetwentyone.entity.OminousItemSpawner;
 import fr.frostbreker.onetwentyone.entity.WindCharge;
+import fr.frostbreker.onetwentyone.mannequin.Mannequin;
 import net.minecraft.entity.EntityClassification;
 import net.minecraft.entity.EntityType;
 import net.minecraftforge.eventbus.api.IEventBus;
@@ -55,6 +56,13 @@ public final class ModEntities {
                     .sized(0.7F, 0.65F)
                     .clientTrackingRange(10)
                     .build("armadillo"));
+
+    public static final RegistryObject<EntityType<Mannequin>> MANNEQUIN =
+            ENTITIES.register("mannequin", () -> EntityType.Builder.<Mannequin>of(Mannequin::new, EntityClassification.MISC)
+                    .sized(0.6F, 1.8F)
+                    .clientTrackingRange(32)
+                    .updateInterval(2)
+                    .build("mannequin"));
 
     private ModEntities() {
     }

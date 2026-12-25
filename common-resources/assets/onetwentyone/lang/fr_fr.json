@@ -734,5 +734,7 @@
   "gamerule.spawnMonsters.description": "Détermine si les monstres apparaissent naturellement.",
   "gamerule.spawnerBlocksEnabled": "Générateurs activés",
   "gamerule.fireSpreadRadiusAroundPlayer": "Rayon de propagation du feu",
-  "gamerule.fireSpreadRadiusAroundPlayer.description": "Le rayon (en blocs) autour d'un joueur dans lequel le feu peut se propager."
+  "gamerule.fireSpreadRadiusAroundPlayer.description": "Le rayon (en blocs) autour d'un joueur dans lequel le feu peut se propager.",
+  "entity.onetwentyone.mannequin": "Mannequin",
+  "entity.onetwentyone.mannequin.label": "PNJ"
 }

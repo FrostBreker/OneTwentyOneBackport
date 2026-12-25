@@ -35,6 +35,7 @@
     "EntityTypeAccessor",
     "FireBlockInvoker",
     "FireBlockMixin",
+    "GossipTypeAccessor",
     "HuskMixin",
     "IntegerRuleInvoker",
     "ItemAccessor",

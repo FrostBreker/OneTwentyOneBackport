@@ -2,10 +2,12 @@ package fr.frostbreker.onetwentyone.client;
 
 import fr.frostbreker.onetwentyone.OneTwentyOneMod;
 import fr.frostbreker.onetwentyone.client.model.ArmadilloModel;
+import fr.frostbreker.onetwentyone.client.model.BatModel;
 import fr.frostbreker.onetwentyone.client.model.BoggedModel;
 import fr.frostbreker.onetwentyone.client.model.BreezeModel;
 import fr.frostbreker.onetwentyone.client.model.WindChargeModel;
 import fr.frostbreker.onetwentyone.client.renderer.ArmadilloRenderer;
+import fr.frostbreker.onetwentyone.client.renderer.BatRenderer;
 import fr.frostbreker.onetwentyone.client.renderer.BoggedRenderer;
 import fr.frostbreker.onetwentyone.client.renderer.BreezeRenderer;
 import fr.frostbreker.onetwentyone.client.renderer.OminousItemSpawnerRenderer;
@@ -20,6 +22,7 @@ import fr.frostbreker.onetwentyone.init.ModBlockEntities;
 import fr.frostbreker.onetwentyone.init.ModEntities;
 import fr.frostbreker.onetwentyone.init.ModItems;
 import fr.frostbreker.onetwentyone.init.ModMenuTypes;
+import fr.frostbreker.onetwentyone.mannequin.client.MannequinRenderer;
 import fr.frostbreker.onetwentyone.util.J8;
 import net.minecraft.client.gui.ScreenManager;
 import net.minecraft.client.renderer.Atlases;
@@ -67,6 +70,7 @@ public final class ClientSetup {
     public static void onRegisterLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(ArmadilloModel.LAYER_LOCATION, ArmadilloModel::createBodyLayer);
         event.registerLayerDefinition(BoggedModel.LAYER_LOCATION, BoggedModel::createBodyLayer);
+        event.registerLayerDefinition(BatModel.LAYER_LOCATION, BatModel::createBodyLayer);
         event.registerLayerDefinition(WolfArmorLayer.LAYER_LOCATION, WolfArmorLayer::createLayer);
         event.registerLayerDefinition(BreezeModel.LAYER_LOCATION, BreezeModel::createBodyLayer);
         event.registerLayerDefinition(WindChargeModel.LAYER_LOCATION, WindChargeModel::createBodyLayer);
@@ -83,6 +87,8 @@ public final class ClientSetup {
         event.registerEntityRenderer(ModEntities.BREEZE.get(), BreezeRenderer::new);
         event.registerEntityRenderer(ModEntities.BOGGED.get(), BoggedRenderer::new);
         event.registerEntityRenderer(ModEntities.ARMADILLO.get(), ArmadilloRenderer::new);
+        event.registerEntityRenderer(ModEntities.MANNEQUIN.get(), MannequinRenderer::new);
+        event.registerEntityRenderer(EntityType.BAT, BatRenderer::new);
     }
 
     @SubscribeEvent
