@@ -1,9 +1,10 @@
 package fr.frostbreker.onetwentyone;
 
-import fr.frostbreker.onetwentyone.leash.Leashes;
 import fr.frostbreker.frostbackport.api.ArmorTrimApi;
 import fr.frostbreker.frostbackport.api.BackportCapabilities;
 import fr.frostbreker.onetwentyone.bundle.Bundles;
+import fr.frostbreker.onetwentyone.command.RandomCommand;
+import fr.frostbreker.onetwentyone.command.RotateCommand;
 import fr.frostbreker.onetwentyone.common.HarvestTools;
 import fr.frostbreker.onetwentyone.common.ItemMaps;
 import fr.frostbreker.onetwentyone.common.block.PottedPlantBlock;
@@ -28,6 +29,7 @@ import fr.frostbreker.onetwentyone.init.ModSounds;
 import fr.frostbreker.onetwentyone.init.ModStructures;
 import fr.frostbreker.onetwentyone.item.BrushDispenseBehavior;
 import fr.frostbreker.onetwentyone.item.WindChargeItem;
+import fr.frostbreker.onetwentyone.leash.Leashes;
 import fr.frostbreker.onetwentyone.locator.LocatorBar;
 import fr.frostbreker.onetwentyone.locator.WaypointCommand;
 import fr.frostbreker.onetwentyone.loot.LootEvents;
@@ -165,6 +167,8 @@ public class OneTwentyOneMod {
     @Mod.EventHandler
     public void onServerStarting(FMLServerStartingEvent event) {
         event.registerServerCommand(new WaypointCommand());
+        event.registerServerCommand(new RandomCommand());
+        event.registerServerCommand(new RotateCommand());
     }
 
     public static ResourceLocation id(String path) {

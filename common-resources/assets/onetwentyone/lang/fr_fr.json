@@ -736,5 +736,12 @@
   "gamerule.fireSpreadRadiusAroundPlayer": "Rayon de propagation du feu",
   "gamerule.fireSpreadRadiusAroundPlayer.description": "Le rayon (en blocs) autour d'un joueur dans lequel le feu peut se propager.",
   "entity.onetwentyone.mannequin": "Mannequin",
-  "entity.onetwentyone.mannequin.label": "PNJ"
+  "entity.onetwentyone.mannequin.label": "PNJ",
+  "commands.random.error.range_too_large": "L'intervalle de la valeur aléatoire doit être au maximum de 2147483647",
+  "commands.random.error.range_too_small": "L'intervalle de la valeur aléatoire doit être d'au moins 1",
+  "commands.random.reset.all.success": "Réinitialisation de %s séquence(s) aléatoire(s)",
+  "commands.random.reset.success": "Réinitialisation de la séquence aléatoire %s",
+  "commands.random.roll": "%s a obtenu %s (entre %s et %s)",
+  "commands.random.sample.success": "Valeur aléatoire : %s",
+  "commands.rotate.success": "%s a été pivoté(e)"
 }

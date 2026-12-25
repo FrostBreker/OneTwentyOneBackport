@@ -737,5 +737,12 @@
   "gamerule.fireSpreadRadiusAroundPlayer": "Fire spread radius",
   "gamerule.fireSpreadRadiusAroundPlayer.description": "The radius in blocks around a player in which fire can spread",
   "entity.onetwentyone.mannequin": "Mannequin",
-  "entity.onetwentyone.mannequin.label": "NPC"
+  "entity.onetwentyone.mannequin.label": "NPC",
+  "commands.random.error.range_too_large": "The range of the random value must be at most 2147483646",
+  "commands.random.error.range_too_small": "The range of the random value must be at least 2",
+  "commands.random.reset.all.success": "Reset %s random sequence(s)",
+  "commands.random.reset.success": "Reset random sequence %s",
+  "commands.random.roll": "%s rolled %s (from %s to %s)",
+  "commands.random.sample.success": "Randomized value: %s",
+  "commands.rotate.success": "Rotated %s"
 }
